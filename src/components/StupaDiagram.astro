@@ -8,7 +8,7 @@ const shapes = [
     d: `M92 ${G} C140 330 150 290 160 240 C175 175 345 175 360 240 C370 290 380 330 428 ${G} Z` },
   { id: 'pot', name: 'Pot', term: 'ghatakara', top: 186, ex: 'A recognised classical type',
     d: `M122 ${G} C88 300 95 230 150 205 C210 180 310 180 370 205 C425 230 432 300 398 ${G} Z` },
-  { id: 'paddy', name: 'Heap of paddy', term: 'dhanyakara', top: 200, ex: 'The early giants — Jetavana, Abhayagiri, Mirisaveti — began like this',
+  { id: 'paddy', name: 'Heap of paddy', term: 'dhanyakara', top: 200, ex: 'The early giants, Jetavana, Abhayagiri and Mirisaveti, began like this',
     d: `M84 ${G} C150 300 205 206 260 200 C315 206 370 300 436 ${G} Z` },
   { id: 'lotus', name: 'Lotus', term: 'padmakara', top: 207, ex: 'A recognised classical type',
     d: `M108 ${G} C120 326 132 320 142 318 C142 170 378 170 378 318 C388 320 400 326 412 ${G} Z` },
@@ -20,7 +20,7 @@ const parts = [
   { id: 'kerella', name: 'Koth kerella', si: 'කොත් කැරැල්ල', text: 'The tapering spire, ringed like a stack of parasols.' },
   { id: 'devatha', name: 'Devatha kotuwa', si: 'දේවතා කොටුව', text: 'The cylindrical neck, sometimes carved with figures of deities.' },
   { id: 'hatharas', name: 'Hatharas kotuwa', si: 'හතරැස් කොටුව', text: 'The square “tee” block that sits on top of the dome.' },
-  { id: 'garbha', name: 'Garbha', si: 'ගර්භය', text: 'The dome itself — solid brick. The relic chamber lies sealed deep inside; a stupa is not a building you enter.' },
+  { id: 'garbha', name: 'Garbha', si: 'ගර්භය', text: 'The dome itself, all solid brick. The relic chamber lies sealed deep inside; a stupa is not a building you enter.' },
   { id: 'pesa', name: 'Pesa valalu', si: 'පේසා වළලු', text: 'Three diminishing terraces at the base. Walk them clockwise, keeping the stupa on your right.' },
 ];
 const s0 = shapes[0];
@@ -54,7 +54,7 @@ const s0 = shapes[0];
   </div>
 
   <div class="st-side">
-    <p class="label">Anatomy — tap a part</p>
+    <p class="label">Anatomy · tap a part</p>
     <ul class="st-parts">
       {parts.map((p) => (
         <li><button type="button" data-part-btn={p.id} aria-pressed="false"><span>{p.name}</span> <span class="si" lang="si">{p.si}</span></button></li>
@@ -68,7 +68,7 @@ const s0 = shapes[0];
         <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-shape={s.id} data-d={s.d} data-top={s.top} data-ex={s.ex} data-term={s.term}>{s.name}</button>
       ))}
     </div>
-    <p class="st-shape-note"><em class="st-term">{s0.term}</em> — <span class="st-ex">{s0.ex}</span></p>
+    <p class="st-shape-note"><em class="st-term">{s0.term}</em>: <span class="st-ex">{s0.ex}</span></p>
   </div>
 </figure>
 
@@ -116,7 +116,7 @@ const s0 = shapes[0];
       kerella: 'The tapering spire, ringed like a stack of parasols.',
       devatha: 'The cylindrical neck, sometimes carved with figures of deities.',
       hatharas: 'The square “tee” block that sits on top of the dome.',
-      garbha: 'The dome itself — solid brick. The relic chamber lies sealed deep inside; a stupa is not a building you enter.',
+      garbha: 'The dome itself, all solid brick. The relic chamber lies sealed deep inside; a stupa is not a building you enter.',
       pesa: 'Three diminishing terraces at the base. Walk them clockwise, keeping the stupa on your right.',
     };
     function setPart(id: string) {

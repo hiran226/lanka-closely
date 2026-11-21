@@ -39,4 +39,7 @@ export const platePhotos: Record<string, string[]> = {
   gopuram: ['gopuram'],
   'voc-gate': ['voc-gate', 'galle-ramparts'],
   'line-rooms': ['line-rooms', 'tea-estate'],
+  'buddha-image': ['buddha-statue', 'buddha-mudra'],
+  bodhighara: ['bodhighara'],
+  mosque: ['mosque', 'mosque-2'],
 };

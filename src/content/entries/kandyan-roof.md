@@ -7,7 +7,7 @@ romanised: "pethi ulu"
 kicker: "Steep tiles and stone plinths, built for heavy rain."
 layer: "Royal"
 period: "Kandyan period, to 1815"
-summary: "Steep, often two-tiered hipped roofs of small flat clay tiles on timber pillars and stone plinths. Learn the roof and you can read shrines, pavilions and wayside rests across the hill country."
+summary: "Steep, often two-tiered hipped roofs of small flat clay tiles on timber pillars and stone plinths. Learn the roof and you can recognise shrines, pavilions and wayside rests across the hill country."
 lookFor:
   - "Two tiers of steep hipped roof, one stacked above the other"
   - "Small, flat clay tiles laid in overlapping rows"

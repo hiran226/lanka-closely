@@ -18,6 +18,7 @@
 
   --layer-buddhist: #b98222;
   --layer-hindu: #b23a48;
+  --layer-muslim: #1d7a55;
   --layer-royal: #3d4f7a;
   --layer-water: #2c6c6a;
   --layer-colonial: #6f675d;
@@ -53,6 +54,8 @@
     --focus: #e0805c;
     --layer-buddhist: #d9a74b;
     --layer-hindu: #e06b78;
+  --layer-muslim: #5cc29a;
+    --layer-muslim: #5cc29a;
     --layer-royal: #95a8d8;
     --layer-water: #6fb7b3;
     --layer-colonial: #b3a99b;
@@ -76,6 +79,7 @@
   --focus: #e0805c;
   --layer-buddhist: #d9a74b;
   --layer-hindu: #e06b78;
+  --layer-muslim: #5cc29a;
   --layer-royal: #95a8d8;
   --layer-water: #6fb7b3;
   --layer-colonial: #b3a99b;
@@ -177,6 +181,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 [data-layer='Buddhist'] { --layer-c: var(--layer-buddhist); }
 [data-layer='Hindu'] { --layer-c: var(--layer-hindu); }
+[data-layer='Muslim'] { --layer-c: var(--layer-muslim); }
 [data-layer='Royal'] { --layer-c: var(--layer-royal); }
 [data-layer='Water'] { --layer-c: var(--layer-water); }
 [data-layer='Colonial'] { --layer-c: var(--layer-colonial); }
@@ -196,3 +201,12 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* print: a clean field card */
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  body::before, .site-head, .site-foot, .pager, .filters, .ms-nav, .st-shapes, .offline, .theme-btn, .skip { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  a { text-decoration: none; }
+  .field-notes { position: static !important; }
+}

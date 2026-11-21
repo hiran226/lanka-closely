@@ -94,13 +94,13 @@ const petals: string[] = [];
 
 const rings = [
   { id: 'flames', n: 1, name: 'Flames', si: 'ගිනිදැල්', r0: 250, r1: 296,
-    reading: 'The outer edge burns. In Paranavitana’s reading these are the fires of saṃsāra — the cycle of birth, death and rebirth that every visitor steps across first.' },
+    reading: 'The outer edge burns. In Paranavitana’s reading these are the fires of saṃsāra, the cycle of birth, death and rebirth that every visitor steps across first.' },
   { id: 'beasts', n: 2, name: 'The four beasts', si: 'සිව්පාවුන්', r0: 202, r1: 250,
     reading: 'Elephant, lion, horse and bull chase one another round the ring and never arrive. Read as the four sorrows: birth, decay, disease and death.' },
   { id: 'creeper', n: 3, name: 'The creeper', si: 'ලියවැල', r0: 160, r1: 202,
-    reading: 'A liyavel vine that winds and curls back on itself — taṇhā, craving: the desire that keeps the wheel turning.' },
+    reading: 'A liyavel vine that winds and curls back on itself. It stands for taṇhā, or craving: the desire that keeps the wheel turning.' },
   { id: 'geese', n: 4, name: 'The geese', si: 'හංසයෝ', r0: 118, r1: 160,
-    reading: 'Hamsa were said to separate milk from water. Here they stand for discernment — telling the good from the bad.' },
+    reading: 'Hamsa were said to separate milk from water. Here they stand for discernment, the skill of telling good from bad.' },
   { id: 'lotus', n: 5, name: 'The lotus', si: 'පියුම', r0: 0, r1: 118,
     reading: 'At the centre, a half-lotus: purity and release. It sits exactly where your foot meets the first step into the shrine.' },
 ];
@@ -170,7 +170,7 @@ const rings = [
   <figcaption class="ms-panel" id="ms-panel" role="tabpanel" aria-live="polite">
     {rings.map((r, i) => (
       <div class="ms-read" data-read={r.id} hidden={i !== 0}>
-        <p class="label">Ring {r.n} of 5 · reading outside in</p>
+        <p class="label">Ring {r.n} of 5 · outside in</p>
         <h3>{r.name} <span class="si" lang="si">{r.si}</span></h3>
         <p>{r.reading}</p>
       </div>
@@ -178,7 +178,7 @@ const rings = [
     <div class="ms-nav">
       <button type="button" class="ms-step" data-step="-1" aria-label="Previous ring">←</button>
       <button type="button" class="ms-step" data-step="1" aria-label="Next ring">→</button>
-      <p class="ms-caveat">After Senarath Paranavitana. It is the best-known reading, not a settled one — other scholars see only auspicious ornament.</p>
+      <p class="ms-caveat">After Senarath Paranavitana. It is the best-known reading, not a settled one. Other scholars see only auspicious ornament.</p>
     </div>
   </figcaption>
 </figure>

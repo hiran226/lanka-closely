@@ -10,7 +10,7 @@ const entries = defineCollection({
     nativeLang: z.enum(['si', 'ta']),
     romanised: z.string(),
     kicker: z.string(),
-    layer: z.enum(['Buddhist', 'Hindu', 'Royal', 'Water', 'Colonial', 'Plantation']),
+    layer: z.enum(['Buddhist', 'Hindu', 'Muslim', 'Royal', 'Water', 'Colonial', 'Plantation']),
     period: z.string(),
     summary: z.string(),
     lookFor: z.array(z.string()),

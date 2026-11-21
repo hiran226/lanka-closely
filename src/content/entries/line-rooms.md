@@ -6,7 +6,7 @@ nativeLang: "ta"
 romanised: "layam"
 kicker: "The tea country's homes, not its scenery."
 layer: "Plantation"
-period: "1820s – present"
+period: "1820s to the present"
 summary: "Long rows of attached single-room dwellings built for plantation workers, home to Malaiyaha Tamil families whose labour, first in coffee and then tea, made the hill country's most famous export. They are lived in today."
 lookFor:
   - "A long, low terrace of identical doorways along an estate road"

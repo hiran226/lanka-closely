@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import OfflineSave from '../components/OfflineSave.astro';
 
 interface Props {
   title?: string;
@@ -8,10 +9,10 @@ interface Props {
 }
 const {
   title,
-  description = 'A field guide to reading Sri Lanka — the moonstones, guardstones, stupas, tanks, gopurams and gateways that make its places mean something.',
+  description = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
   image,
 } = Astro.props;
-const fullTitle = title ? `${title} · Lanka, Closely` : 'Lanka, Closely — a field guide to reading Sri Lanka';
+const fullTitle = title ? `${title} · Lanka, Closely` : "Lanka, Closely: a field guide to Sri Lanka's details";
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Plates', match: (p: string) => p === '/' || p.startsWith('/plates') },
@@ -32,10 +33,15 @@ const canonical = new URL(path, Astro.site).toString();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lanka, Closely" />
+    <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site).toString()} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="google-site-verification" content="z3ai35IuMVA-oTRwrksXyqF0P3wjNxdvcs17Vsmoszg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +62,7 @@ const canonical = new URL(path, Astro.site).toString();
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap head-inner">
-        <a href="/" class="brand" aria-label="Lanka, Closely — home">
+        <a href="/" class="brand" aria-label="Lanka, Closely home page">
           <svg class="brand-mark" viewBox="0 0 40 22" aria-hidden="true">
             <path d="M1 21a19 19 0 0 1 38 0" fill="none" stroke="currentColor" stroke-width="1.4" />
             <path d="M6 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6" />
@@ -88,7 +94,8 @@ const canonical = new URL(path, Astro.site).toString();
       <div class="wrap foot-inner">
         <div class="foot-brand">
           <p class="foot-title">Lanka, <em>Closely</em></p>
-          <p class="foot-line">A field guide to the details that make Sri Lanka's places legible. Read it before you go; open it when you're standing there.</p>
+          <p class="foot-line">A field guide to the details that make Sri Lanka's places legible. Look through it before you go; open it when you're standing there.</p>
+          <OfflineSave variant="inline" />
         </div>
         <div class="foot-cols">
           <ul>

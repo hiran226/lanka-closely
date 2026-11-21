@@ -1,0 +1,85 @@
+// Lanka, Closely: offline support.
+// Pages: network first, falling back to the saved copy. Hashed assets and fonts: cache first.
+const PAGES = 'lc-pages-v1';
+const ASSETS = 'lc-assets-v1';
+
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+
+const pageKey = (url) => {
+  let p = url.pathname;
+  if (!p.endsWith('/') && !p.split('/').pop().includes('.')) p += '/';
+  return p;
+};
+
+async function putInCache(name, key, res) {
+  try { const c = await caches.open(name); await c.put(key, res); } catch (e) {}
+}
+
+// When offline, an image may have been saved at a different size: use any saved sibling.
+async function siblingImage(url) {
+  const file = url.pathname.split('/').pop() || '';
+  const cut = file.lastIndexOf('_');
+  if (cut < 1) return Response.error();
+  const prefix = '/_astro/' + file.slice(0, cut + 1);
+  const c = await caches.open(ASSETS);
+  for (const k of await c.keys()) {
+    if (new URL(k.url).pathname.startsWith(prefix)) return c.match(k);
+  }
+  return Response.error();
+}
+
+const offlinePage = () =>
+  new Response(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Lanka, Closely</title><body style="font-family:Georgia,serif;background:#f3ecdf;color:#1d1814;padding:40px 20px;max-width:34rem;margin:auto"><h1 style="font-weight:400">You’re offline.</h1><p>This page wasn’t saved on this device. Pages you have opened before, or saved with “Save for offline”, still work.</p><p><a href="/">Back to the plates</a></p></body>',
+    { headers: { 'content-type': 'text/html; charset=utf-8' } }
+  );
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (url.origin === self.location.origin) {
+    if (req.mode === 'navigate') {
+      const key = pageKey(url);
+      event.respondWith(
+        fetch(req)
+          .then((res) => {
+            if (res.ok) putInCache(PAGES, key, res.clone());
+            return res;
+          })
+          .catch(async () => (await caches.match(key)) || offlinePage())
+      );
+      return;
+    }
+    if (url.pathname.startsWith('/_astro/') || url.pathname === '/favicon.svg') {
+      event.respondWith(
+        caches.match(req).then(
+          (hit) =>
+            hit ||
+            fetch(req)
+              .then((res) => {
+                if (res.ok) putInCache(ASSETS, req, res.clone());
+                return res;
+              })
+              .catch(() => siblingImage(url))
+        )
+      );
+    }
+    return;
+  }
+
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            putInCache(ASSETS, req, res.clone());
+            return res;
+          })
+      )
+    );
+  }
+});

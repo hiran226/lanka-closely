@@ -5,10 +5,16 @@ import Moonstone from '../components/Moonstone.astro';
 import PlateCard from '../components/PlateCard.astro';
 import Photo from '../components/Photo.astro';
 import IslandMap from '../components/IslandMap.astro';
+import OfflineSave from '../components/OfflineSave.astro';
 import { allPlaces } from '../lib/places';
+import { getImage } from 'astro:assets';
+import { photo } from '../lib/photos';
+
+const hero = photo('hero');
+const heroImg = hero ? (await getImage({ src: hero.img, width: 1200, format: 'jpg' })).src : undefined;
 
 const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
-const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
+const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
 const totalCues = entries.reduce((n, e) => n + e.data.lookFor.length, 0);
 
 const pins = allPlaces.map((pl) => {
@@ -16,12 +22,12 @@ const pins = allPlaces.map((pl) => {
   return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/where-to-look/#place-${pl.slug}` };
 }).filter((p) => p.count > 0);
 ---
-<Base>
+<Base image={heroImg}>
   <section class="hero wrap">
-    <p class="label hero-label">A field guide · {entries.length} plates · {pins.length} places</p>
-    <h1 class="hero-title">Learn to <em>read</em><br /> Sri Lanka.</h1>
+    <p class="label hero-label">A field guide to Sri Lanka · {entries.length} plates · {pins.length} places</p>
+    <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
     <div class="hero-sub">
-      <p class="lede">Guidebooks tell you where to go. This one teaches you what you're looking at when you get there — the carved thresholds, guardian stones, brick mountains, ancient tanks and painted towers that repeat across the island, and what they meant to the people who made them.</p>
+      <p class="lede">Guidebooks tell you where to go in Sri Lanka. This one shows you what you're looking at when you get there: the carved thresholds, guardian stones, brick mountains, ancient tanks, painted towers and quiet details that repeat across the island, and what they meant to the people who made them.</p>
       <p class="hero-links"><a href="#begin" class="btn">Start at the bottom step</a> <a href="#plates" class="text-link">Browse the plates</a></p>
     </div>
   </section>
@@ -34,7 +40,7 @@ const pins = allPlaces.map((pl) => {
     <div class="begin-head">
       <p class="label">Plate 01 · a first lesson</p>
       <h2 id="begin-h">Every staircase begins with a&nbsp;lesson.</h2>
-      <p class="begin-intro">At the foot of the steps into an ancient shrine you'll find a carved half-moon: the <em>sandakada pahana</em>, or moonstone. Most visitors photograph it and walk on. Read it instead — from the outside in, the way your feet approach it.</p>
+      <p class="begin-intro">At the foot of the steps into an ancient shrine you'll find a carved half-moon: the <em>sandakada pahana</em>, or moonstone. Most visitors photograph it and walk on. Look closer instead, ring by ring from the outside in, the way your feet approach it.</p>
     </div>
     <Moonstone />
     <p class="begin-more"><a href="/plates/moonstone/" class="text-link">The full moonstone plate, with the best places to see one →</a></p>
@@ -44,7 +50,7 @@ const pins = allPlaces.map((pl) => {
     <div class="wrap">
       <div class="plates-head">
         <h2 id="plates-h">The plates</h2>
-        <p>Eleven details that recur across the island. Each plate covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
+        <p>{entries.length} details that recur across the island. Each plate covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter plates by layer">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
@@ -66,9 +72,11 @@ const pins = allPlaces.map((pl) => {
     <div class="why-text reveal">
       <h2 id="why-h" class="label">Why this guide exists</h2>
       <p>Sri Lanka's travel websites are organised by place: what to see in Kandy, or ten things to do in Galle. Interpretation is left to signboards and hired guides, and studies of visitors at the ancient cities keep finding the same gap. People enjoy these sites more when they understand them.</p>
-      <p>So this guide is organised by <em>detail</em>. Learn a moonstone once and you can read it at Anuradhapura, Polonnaruwa and a village temple you didn't plan to visit. The aim is to give the island's Buddhist, Hindu, colonial and plantation histories their own vocabulary, so that none of them is flattened into a single "heritage".</p>
+      <p>So this guide is organised by <em>detail</em>. Learn a moonstone once and you'll recognise it at Anuradhapura, Polonnaruwa and a village temple you didn't plan to visit. The aim is to give the island's Buddhist, Hindu, Muslim, colonial and plantation histories their own vocabulary, so that none of them is flattened into a single "heritage".</p>
     </div>
   </section>
+
+  <section class="wrap take" aria-label="Save for offline"><OfflineSave /></section>
 
   <section class="wrap map-teaser" aria-labelledby="map-h">
     <div class="mt-text">
@@ -134,6 +142,7 @@ const pins = allPlaces.map((pl) => {
   .why-text h2 { margin-bottom: 14px; }
   .why-text p { color: var(--ink-2); }
 
+  .take { margin-top: clamp(64px, 9vw, 120px); }
   .map-teaser { margin-top: clamp(80px, 11vw, 160px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); gap: 40px 72px; align-items: center; }
   .mt-text h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); font-weight: 340; margin: 10px 0 18px; }
   .mt-text > p:not(.label) { color: var(--ink-2); max-width: 44ch; }

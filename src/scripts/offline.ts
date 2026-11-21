@@ -1,0 +1,97 @@
+// "Save for offline": store every page, plus one sensible size of each image, on this device.
+const PAGES = 'lc-pages-v1';
+const ASSETS = 'lc-assets-v1';
+const FLAG = 'lc-offline-saved';
+
+const supported = 'serviceWorker' in navigator && 'caches' in window;
+
+export function registerSW() {
+  if (!supported) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+function pickFromSrcset(srcset: string, target = 900): string | null {
+  const opts = srcset
+    .split(',')
+    .map((s) => s.trim().split(/\s+/))
+    .map(([u, w]) => ({ u, w: parseInt(w) || 0 }))
+    .filter((o) => o.u);
+  if (!opts.length) return null;
+  opts.sort((a, b) => Math.abs(a.w - target) - Math.abs(b.w - target));
+  return opts[0].u;
+}
+
+async function saveAll(onProgress: (done: number, total: number) => void) {
+  const { pages } = await fetch('/offline.json', { cache: 'no-store' }).then((r) => r.json());
+  const pageCache = await caches.open(PAGES);
+  const assetCache = await caches.open(ASSETS);
+  const assets = new Set<string>(['/favicon.svg']);
+  let done = 0;
+  const total = pages.length;
+  for (const p of pages as string[]) {
+    const res = await fetch(p, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(p);
+    await pageCache.put(p, res.clone());
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href^="/"]').forEach((l) => assets.add(l.getAttribute('href')!));
+    doc.querySelectorAll<HTMLScriptElement>('script[src^="/"]').forEach((s) => assets.add(s.getAttribute('src')!));
+    doc.querySelectorAll('img').forEach((img) => {
+      const u = (img.getAttribute('srcset') && pickFromSrcset(img.getAttribute('srcset')!)) || img.getAttribute('src');
+      if (u && u.startsWith('/')) assets.add(u);
+    });
+    onProgress(++done, total + 1);
+  }
+  const list = [...assets];
+  for (const a of list) {
+    if (await assetCache.match(a)) continue;
+    try {
+      const r = await fetch(a);
+      if (r.ok) await assetCache.put(a, r);
+    } catch {}
+  }
+  onProgress(total + 1, total + 1);
+}
+
+export function initOfflineButtons() {
+  const boxes = document.querySelectorAll<HTMLElement>('[data-offline]');
+  if (!boxes.length) return;
+  boxes.forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('button');
+    const status = box.querySelector<HTMLElement>('[data-offline-status]');
+    if (!btn || !status) return;
+    if (!supported) {
+      btn.disabled = true;
+      status.textContent = 'This browser can’t save pages for offline use.';
+      return;
+    }
+    let saved = false;
+    try { saved = localStorage.getItem(FLAG) === '1'; } catch {}
+    if (saved) {
+      status.textContent = 'Saved on this device. Tap again to refresh it.';
+      box.classList.add('is-saved');
+    }
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      box.classList.remove('is-saved');
+      try {
+        await navigator.serviceWorker.register('/sw.js');
+      } catch {
+        status.textContent = 'This browser won’t let websites work offline (private mode can block it).';
+        btn.disabled = false;
+        return;
+      }
+      try {
+        await saveAll((d, t) => (status.textContent = `Saving… ${Math.round((d / t) * 100)}%`));
+        try { localStorage.setItem(FLAG, '1'); } catch {}
+        status.textContent = 'Saved. The whole guide now works without a signal.';
+        box.classList.add('is-saved');
+      } catch {
+        status.textContent = 'Couldn’t finish saving. Check your connection and try again.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+}

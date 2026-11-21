@@ -6,7 +6,7 @@ nativeLang: "ta"
 romanised: "gopuram"
 kicker: "A threshold visible from the end of the street."
 layer: "Hindu"
-period: "18th century – present (Nallur)"
+period: "18th century to the present (Nallur)"
 summary: "The tiered gateway tower of a Dravidian temple, stacked with painted deities. It marks the step from street to sacred precinct, and its colours tell you who lives inside and which stories are being told."
 lookFor:
   - "Stacked registers of sculpted figures, narrowing towards the top"

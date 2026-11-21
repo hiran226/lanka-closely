@@ -242,5 +242,65 @@
       "right": 82.3
     },
     "boundsSource": "en.wikipedia Module:Location map/data/Sri Lanka (image used by Template:Location map Sri Lanka)"
+  },
+  "buddha-statue": {
+    "file": "photos/buddha-statue.jpg",
+    "commonsTitle": "File:Gal Vihara Polonnaruwa 1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gal_Vihara_Polonnaruwa_1.jpg",
+    "author": "Philip Nalangan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "width": 1800,
+    "height": 1182,
+    "alt": "Close view of the head of the 14-metre reclining Buddha at Gal Vihara, carved from banded granite, resting on the right hand over a cylindrical pillow with a lotus medallion at its end",
+    "caption": "Reclining Buddha, Gal Vihara, Polonnaruwa"
+  },
+  "buddha-mudra": {
+    "file": "photos/buddha-mudra.jpg",
+    "commonsTitle": "File:20230116 Avukana Buddha Statue (1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20230116_Avukana_Buddha_Statue_(1).jpg",
+    "author": "Plpm2021",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1350,
+    "alt": "The standing Avukana Buddha cut from a granite boulder, its right hand raised at the shoulder in the asisa mudra and its left hand holding the robe, framed by the stone walls of the ruined image house",
+    "caption": "Avukana Buddha, near Kekirawa"
+  },
+  "bodhighara": {
+    "file": "photos/bodhighara.jpg",
+    "commonsTitle": "File:Sri Maha Bodhi, Anuradhapura.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Maha_Bodhi,_Anuradhapura.jpg",
+    "author": "Hirushini Dematagoda",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1283,
+    "alt": "A spreading bo tree in front of the stone-faced terrace wall of the Jaya Sri Maha Bodhi shrine, with gilded railings and Buddhist flags visible on the terrace above",
+    "caption": "Terrace of the Jaya Sri Maha Bodhi, Anuradhapura"
+  },
+  "mosque": {
+    "file": "photos/mosque.jpg",
+    "commonsTitle": "File:Jami-Ul-Alfar Mosque Pettah.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jami-Ul-Alfar_Mosque_Pettah.jpg",
+    "author": "McKay Savage from London, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 1800,
+    "height": 1350,
+    "alt": "The Jami Ul-Alfar Mosque on a busy street, its facade, domes and clock tower painted in red and white stripes and chequers above a row of shops",
+    "caption": "Jami Ul-Alfar (Red) Mosque, Pettah, Colombo"
+  },
+  "mosque-2": {
+    "file": "photos/mosque-2.jpg",
+    "commonsTitle": "File:Ketchimalai Mosque- Beruwala, Sri Lanka.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ketchimalai_Mosque-_Beruwala,_Sri_Lanka.jpg",
+    "author": "yimhafiz",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 1800,
+    "height": 1249,
+    "alt": "The white Kechimalai Mosque with its domed tower and ornate parapets, seen past two coconut palms behind a low perforated wall",
+    "caption": "Kechimalai Mosque, Beruwala"
   }
 }

@@ -29,3 +29,8 @@ if ('IntersectionObserver' in window) {
 } else {
   els.forEach((el) => el.classList.add('is-in'));
 }
+
+// Offline support
+import { registerSW, initOfflineButtons } from './offline';
+registerSW();
+initOfflineButtons();
