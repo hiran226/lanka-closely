@@ -1,6 +1,6 @@
 // "Save for offline": store every page, plus one sensible size of each image, on this device.
-const PAGES = 'lc-pages-v1';
-const ASSETS = 'lc-assets-v1';
+const PAGES = 'lc-pages-v2';
+const ASSETS = 'lc-assets-v2';
 const FLAG = 'lc-offline-saved';
 
 const supported = 'serviceWorker' in navigator && 'caches' in window;
@@ -27,7 +27,7 @@ async function saveAll(onProgress: (done: number, total: number) => void) {
   const { pages } = await fetch('/offline.json', { cache: 'no-store' }).then((r) => r.json());
   const pageCache = await caches.open(PAGES);
   const assetCache = await caches.open(ASSETS);
-  const assets = new Set<string>(['/favicon.svg']);
+  const assets = new Set<string>();
   let done = 0;
   const total = pages.length;
   for (const p of pages as string[]) {

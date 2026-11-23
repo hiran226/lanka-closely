@@ -1,10 +1,16 @@
 // Sri Lanka in Detail: offline support.
 // Pages: network first, falling back to the saved copy. Hashed assets and fonts: cache first.
-const PAGES = 'lc-pages-v1';
-const ASSETS = 'lc-assets-v1';
+const PAGES = 'lc-pages-v2';
+const ASSETS = 'lc-assets-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('lc-') && k !== PAGES && k !== ASSETS).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  )
+);
 
 const pageKey = (url) => {
   let p = url.pathname;
@@ -53,7 +59,7 @@ self.addEventListener('fetch', (event) => {
       );
       return;
     }
-    if (url.pathname.startsWith('/_astro/') || url.pathname === '/favicon.svg') {
+    if (url.pathname.startsWith('/_astro/')) {
       event.respondWith(
         caches.match(req).then(
           (hit) =>
