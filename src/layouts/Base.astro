@@ -12,7 +12,7 @@ const {
   description = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
   image,
 } = Astro.props;
-const fullTitle = title ? `${title} · Lanka, Closely` : "Lanka, Closely: a field guide to Sri Lanka's details";
+const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Detail: a field guide to the island's heritage";
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Plates', match: (p: string) => p === '/' || p.startsWith('/plates') },
@@ -33,7 +33,7 @@ const canonical = new URL(path, Astro.site).toString();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lanka, Closely" />
+    <meta property="og:site_name" content="Sri Lanka in Detail" />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site).toString()} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
@@ -62,14 +62,14 @@ const canonical = new URL(path, Astro.site).toString();
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap head-inner">
-        <a href="/" class="brand" aria-label="Lanka, Closely home page">
+        <a href="/" class="brand" aria-label="Sri Lanka in Detail home page">
           <svg class="brand-mark" viewBox="0 0 40 22" aria-hidden="true">
             <path d="M1 21a19 19 0 0 1 38 0" fill="none" stroke="currentColor" stroke-width="1.4" />
             <path d="M6 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 1.6" />
             <path d="M11 21a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="1" />
             <path d="M15.5 21a4.5 4.5 0 0 1 9 0Z" fill="currentColor" />
           </svg>
-          <span class="brand-word">Lanka, <em>Closely</em></span>
+          <span class="brand-word">Sri Lanka <em>in Detail</em></span>
         </a>
         <nav aria-label="Main" class="nav">
           <ul>
@@ -93,7 +93,7 @@ const canonical = new URL(path, Astro.site).toString();
     <footer class="site-foot">
       <div class="wrap foot-inner">
         <div class="foot-brand">
-          <p class="foot-title">Lanka, <em>Closely</em></p>
+          <p class="foot-title">Sri Lanka <em>in Detail</em></p>
           <p class="foot-line">A field guide to the details that make Sri Lanka's places legible. Look through it before you go; open it when you're standing there.</p>
           <OfflineSave variant="inline" />
         </div>

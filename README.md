@@ -1,4 +1,4 @@
-# Lanka, Closely
+# Sri Lanka in Detail
 
 **Live:** https://lanka-closely.hiran26personal.workers.dev
 

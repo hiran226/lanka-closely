@@ -1,4 +1,4 @@
-// Lanka, Closely: offline support.
+// Sri Lanka in Detail: offline support.
 // Pages: network first, falling back to the saved copy. Hashed assets and fonts: cache first.
 const PAGES = 'lc-pages-v1';
 const ASSETS = 'lc-assets-v1';
@@ -31,7 +31,7 @@ async function siblingImage(url) {
 
 const offlinePage = () =>
   new Response(
-    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Lanka, Closely</title><body style="font-family:Georgia,serif;background:#f3ecdf;color:#1d1814;padding:40px 20px;max-width:34rem;margin:auto"><h1 style="font-weight:400">You’re offline.</h1><p>This page wasn’t saved on this device. Pages you have opened before, or saved with “Save for offline”, still work.</p><p><a href="/">Back to the plates</a></p></body>',
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Sri Lanka in Detail</title><body style="font-family:Georgia,serif;background:#f3ecdf;color:#1d1814;padding:40px 20px;max-width:34rem;margin:auto"><h1 style="font-weight:400">You’re offline.</h1><p>This page wasn’t saved on this device. Pages you have opened before, or saved with “Save for offline”, still work.</p><p><a href="/">Back to the plates</a></p></body>',
     { headers: { 'content-type': 'text/html; charset=utf-8' } }
   );
 
