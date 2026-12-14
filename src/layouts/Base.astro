@@ -7,11 +7,13 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 const {
   title,
   description = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
   image,
+  noindex = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Detail: a field guide to the island's heritage";
 const path = Astro.url.pathname;
@@ -43,7 +45,7 @@ const canonical = new URL(path, Astro.site).toString();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="robots" content="noindex, nofollow" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="google-site-verification" content="z3ai35IuMVA-oTRwrksXyqF0P3wjNxdvcs17Vsmoszg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
