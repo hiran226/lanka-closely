@@ -1,0 +1,199 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import IslandMap from '../../components/IslandMap.astro';
+import { photo, plateKeys } from '../../lib/photos';
+import { getPlaces, distanceKm, isTamilScript } from '../../lib/places';
+
+export async function getStaticPaths() {
+  const places = await getCollection('places');
+  return places.map((place) => ({ params: { slug: place.id }, props: { place } }));
+}
+const { place } = Astro.props;
+const d = place.data;
+const { Content } = await render(place);
+const all = await getPlaces();
+const self = all.find((p) => p.slug === place.id)!;
+const lang = isTamilScript(d.nativeName) ? 'ta' : 'si';
+
+// Plates that name this place
+const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
+const finds = entries.flatMap((e) =>
+  e.data.places.filter((p) => p.placeSlug === place.id).map((p) => ({ entry: e, ...p }))
+);
+const layers = [...new Set(finds.map((f) => f.entry.data.layer))];
+
+// Nearest other places
+const nearby = all
+  .filter((p) => p.slug !== place.id)
+  .map((p) => ({ ...p, km: distanceKm(self, p) }))
+  .sort((a, b) => a.km - b.km)
+  .slice(0, 4);
+
+const lead = d.photo && photo(d.photo) ? d.photo : photo(`place-${place.id}`) ? `place-${place.id}` : undefined;
+const fallback = !lead && finds.length ? plateKeys(finds[0].entry.id)[0] : undefined;
+const shownPhoto = lead ?? fallback;
+const pins = [
+  { slug: self.slug, name: self.name, lat: self.lat, lon: self.lon, layers: layers.length ? layers : ['Royal'], count: finds.length, href: `/places/${self.slug}/` },
+  ...nearby.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, layers: ['Colonial'], count: 0, href: `/places/${p.slug}/` })),
+];
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;
+const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
+---
+<Base title={d.name} description={d.blurb} image={ogImage}>
+  <article class="place-page" data-layer={layers[0] ?? 'Royal'}>
+    <header class="wrap place-head">
+      <p class="crumbs label"><a href="/where-to-look/">Places</a> <span aria-hidden="true">/</span> {d.region} province</p>
+      <div class="head-grid">
+        <div>
+          <p class:list={['native', lang]} lang={lang}>{d.nativeName}</p>
+          <h1>{d.name}</h1>
+        </div>
+        <div class="head-meta">
+          <p class="blurb">{d.blurb}</p>
+          <dl class="facts">
+            <div><dt class="label">What</dt><dd>{d.kind}</dd></div>
+            <div><dt class="label">When</dt><dd>{d.period}</dd></div>
+            <div><dt class="label">Where</dt><dd>{d.region} province · <a href={mapsUrl} rel="noopener">open in maps</a></dd></div>
+            {d.unesco && <div><dt class="label">Status</dt><dd>UNESCO World Heritage</dd></div>}
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    {shownPhoto && (
+      <div class="wrap lead">
+        <Photo k={shownPhoto} eager sizes="(max-width: 1240px) 100vw, 1200px" widths={[600, 900, 1300, 1800]} />
+      </div>
+    )}
+
+    <div class="wrap body-grid">
+      <aside class="side">
+        {finds.length > 0 && (
+          <section class="card" aria-labelledby="det-h">
+            <h2 id="det-h" class="label">Details to find here</h2>
+            <ul class="finds">
+              {finds.map((f) => (
+                <li data-layer={f.entry.data.layer}>
+                  <a href={`/plates/${f.entry.id}/`}>
+                    <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
+                    <span class="f-where">{f.where}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {d.tips.length > 0 && (
+          <section class="card tips" aria-labelledby="tips-h">
+            <h2 id="tips-h" class="label">Before you go</h2>
+            <ul>{d.tips.map((t) => <li>{t}</li>)}</ul>
+            <a href="/how-to-look/" class="more-link">How to look respectfully →</a>
+          </section>
+        )}
+      </aside>
+
+      <div class="main">
+        <div class="prose"><Content /></div>
+        {d.highlights.length > 0 && (
+          <section class="highlights" aria-labelledby="hl-h">
+            <h2 id="hl-h" class="sec-h"><span class="label">On the ground</span> What to see</h2>
+            <ol>
+              {d.highlights.map((h) => {
+                const i = h.indexOf(':');
+                return i > 0 && i < 80
+                  ? <li><strong>{h.slice(0, i)}</strong>{h.slice(i + 1)}</li>
+                  : <li>{h}</li>;
+              })}
+            </ol>
+          </section>
+        )}
+      </div>
+    </div>
+
+    <section class="wrap near" aria-labelledby="near-h">
+      <h2 id="near-h" class="sec-h"><span class="label">Close by</span> Nearby places</h2>
+      <div class="near-grid">
+        <ul class="near-list">
+          {nearby.map((p) => (
+            <li>
+              <a href={`/places/${p.slug}/`}>
+                <span class="n-name">{p.name}</span>
+                <span class="n-meta label">{p.kind} · about {Math.max(5, Math.round(p.km / 5) * 5)} km away</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="mini-map"><IslandMap pins={pins} small label={`${d.name} and nearby places`} /></div>
+      </div>
+      <p class="km-note">Distances are straight-line, not by road.</p>
+    </section>
+
+    {d.sources.length > 0 && (
+      <section class="wrap sources" aria-labelledby="src-h">
+        <h2 id="src-h" class="label">Sources</h2>
+        <ul>{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .place-page { --accent: var(--layer-c); }
+  .place-head { padding-top: clamp(28px, 5vw, 64px); }
+  .crumbs a { color: inherit; }
+  .head-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 48px; align-items: end; margin-top: 18px; padding-bottom: 28px; border-bottom: 1px solid var(--rule-strong); }
+  .native { margin: 0 0 0.1em; font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); color: var(--accent); }
+  h1 { font-size: clamp(2.8rem, 1.4rem + 5.6vw, 6.6rem); line-height: 0.94; font-weight: 350; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .blurb { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); font-style: italic; line-height: 1.3; margin: 0 0 18px; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; }
+  .facts div { display: contents; }
+  .facts dt { padding-top: 0.3em; }
+  .facts dd { margin: 0; }
+  .lead { margin-top: 28px; }
+  .lead :global(.photo-frame) { aspect-ratio: 16 / 9; }
+
+  .body-grid { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
+  .side { display: grid; gap: 22px; position: sticky; top: 84px; }
+  .card { border: 1px solid var(--rule-strong); padding: 18px; background: var(--paper); box-shadow: 6px 6px 0 var(--paper-3); }
+  .card h2 { margin: 0 0 10px; }
+  .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .finds a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 11px; background: var(--paper-2); border-left: 3px solid var(--layer-c); }
+  .finds a:hover { background: var(--paper-3); }
+  .f-title { font-size: 1.1rem; }
+  .f-where { font-size: 0.88rem; color: var(--ink-2); }
+  .star { color: var(--ochre); }
+  .tips ul { margin: 0 0 12px; padding-left: 1.1em; }
+  .tips li { margin: 5px 0; font-size: 0.98rem; }
+  .more-link { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .highlights { margin-top: 48px; }
+  .highlights ol { margin: 0; padding: 0; list-style: none; counter-reset: h; }
+  .highlights li { counter-increment: h; padding: 14px 0 14px 44px; border-top: 1px solid var(--rule); position: relative; font-size: 1.08rem; }
+  .highlights li::before { content: counter(h, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--accent); }
+  .highlights strong { font-weight: 600; }
+  .sec-h { font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+  .near { margin-top: clamp(56px, 8vw, 100px); }
+  .near-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.7fr); gap: 48px; align-items: start; }
+  .near-list { list-style: none; margin: 0; padding: 0; }
+  .near-list a { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+  .n-name { font-family: var(--f-display); font-size: 1.6rem; line-height: 1.1; }
+  .near-list a:hover .n-name { color: var(--laterite-ink); }
+  .mini-map { max-width: 280px; width: 100%; justify-self: center; }
+  .km-note { font-size: 0.8rem; color: var(--ink-3); }
+
+  .sources { margin-top: 48px; }
+  .sources ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--ink-2); font-size: 0.9rem; columns: 2; column-gap: 40px; }
+  .sources li { break-inside: avoid; margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .head-grid, .body-grid, .near-grid { grid-template-columns: 1fr; }
+    .side { position: static; order: 2; }
+    .main { order: 1; }
+    .lead :global(.photo-frame) { aspect-ratio: 4 / 3; }
+    .mini-map { max-width: 220px; }
+    .sources ul { columns: 1; }
+  }
+</style>

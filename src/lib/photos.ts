@@ -26,7 +26,7 @@ export const allCredits = Object.entries(credits as Record<string, any>)
   .map(([key, c]) => ({ key, ...(c as Credit) }));
 export const mapCredit = (credits as any)._map;
 
-/** Photos for each plate: first is the lead image. */
+/** Photos for each plate: first is the lead image. Plates not listed use `<id>` and `<id>-2` if present. */
 export const platePhotos: Record<string, string[]> = {
   moonstone: ['moonstone', 'moonstone-polonnaruwa'],
   guardstone: ['guardstone'],
@@ -43,3 +43,7 @@ export const platePhotos: Record<string, string[]> = {
   bodhighara: ['bodhighara'],
   mosque: ['mosque', 'mosque-2'],
 };
+
+export function plateKeys(id: string): string[] {
+  return platePhotos[id] ?? [id, `${id}-2`, `${id}-3`].filter((k) => photo(k));
+}

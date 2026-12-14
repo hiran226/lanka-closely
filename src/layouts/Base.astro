@@ -19,7 +19,7 @@ const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Deta
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Plates', match: (p: string) => p === '/' || p.startsWith('/plates') },
-  { href: '/where-to-look/', label: 'Where to look', match: (p: string) => p.startsWith('/where-to-look') },
+  { href: '/where-to-look/', label: 'Places', match: (p: string) => p.startsWith('/where-to-look') || p.startsWith('/places') },
   { href: '/how-to-look/', label: 'How to look', match: (p: string) => p.startsWith('/how-to-look') },
   { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
 ];

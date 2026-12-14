@@ -19,7 +19,7 @@ const side: Record<string, 'l' | 'r'> = {
       const { x, y } = toPct(p.lat, p.lon);
       return (
         <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? 'r'} data-quiet={side[p.slug] ? undefined : ''}>
-          <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={`${p.name}: ${p.count} detail${p.count === 1 ? '' : 's'}`}>
+          <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={p.count ? `${p.name}: ${p.count} detail${p.count === 1 ? '' : 's'}` : p.name}>
             <span class="dot" />
             <span class="pin-label">{p.name.replace(/ \(.+\)$/, '')}</span>
           </a>

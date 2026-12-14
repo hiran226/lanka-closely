@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import { photo, platePhotos } from '../lib/photos';
+import { photo, plateKeys } from '../lib/photos';
 interface Props { entry: any; eager?: boolean }
 const { entry, eager = false } = Astro.props;
 const d = entry.data;
-const p = photo(platePhotos[entry.id]?.[0] ?? entry.id);
+const p = photo(plateKeys(entry.id)[0] ?? entry.id);
 const no = String(d.number).padStart(2, '0');
 ---
 <li class="plate reveal" data-layer={d.layer} data-filter-item={d.layer}>

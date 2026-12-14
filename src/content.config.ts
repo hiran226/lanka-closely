@@ -28,4 +28,25 @@ const entries = defineCollection({
   }),
 });
 
-export const collections = { entries };
+const src = z.object({ label: z.string(), url: z.string().optional() });
+
+const places = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/places' }),
+  schema: z.object({
+    name: z.string(),
+    nativeName: z.string(),
+    region: z.enum(['Northern', 'North Central', 'North Western', 'Eastern', 'Central', 'Uva', 'Sabaragamuwa', 'Southern', 'Western']),
+    lat: z.number(),
+    lon: z.number(),
+    kind: z.string(),
+    period: z.string(),
+    unesco: z.boolean().default(false),
+    blurb: z.string(),
+    photo: z.string().optional(),
+    highlights: z.array(z.string()).default([]),
+    tips: z.array(z.string()).default([]),
+    sources: z.array(src).default([]),
+  }),
+});
+
+export const collections = { entries, places };

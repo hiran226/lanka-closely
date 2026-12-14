@@ -2,26 +2,31 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IslandMap from '../components/IslandMap.astro';
-import { allPlaces, isTamilScript } from '../lib/places';
+import { Image } from 'astro:assets';
+import { getPlaces, isTamilScript } from '../lib/places';
+import { photo, plateKeys } from '../lib/photos';
 
 const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
+const allPlaces = await getPlaces();
 const places = allPlaces
   .map((pl) => {
     const finds = entries.flatMap((e) =>
       e.data.places.filter((p) => p.placeSlug === pl.slug).map((p) => ({ entry: e, ...p }))
     );
-    return { ...pl, finds, layers: [...new Set(finds.map((f) => f.entry.data.layer))] };
+    const thumbKey = pl.photo && photo(pl.photo) ? pl.photo : photo(`place-${pl.slug}`) ? `place-${pl.slug}` : finds.length ? plateKeys(finds[0].entry.id)[0] : undefined;
+    return { ...pl, finds, thumb: thumbKey ? photo(thumbKey) : undefined, layers: [...new Set(finds.map((f) => f.entry.data.layer))] };
   })
-  .filter((p) => p.finds.length)
   .sort((a, b) => b.lat - a.lat); // north to south
 const pins = places.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, layers: p.layers, count: new Set(p.finds.map((f) => f.entry.id)).size }));
+const regionOrder = ['Northern', 'North Central', 'North Western', 'Eastern', 'Central', 'Uva', 'Sabaragamuwa', 'Western', 'Southern'];
+const regions = regionOrder.filter((r) => places.some((p) => p.region === r));
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'];
 ---
-<Base title="Where to look" description="A map of where to see each detail in the field guide, from Jaffna's gopurams to Galle's VOC gate.">
+<Base title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
   <header class="wrap page-head">
-    <p class="label">Where to look · north to south</p>
+    <p class="label">Places · north to south</p>
     <h1>The island, <em>detail by detail.</em></h1>
-    <p class="intro">{places.length} places and the details worth looking for at each. Choose a pin or a layer, then follow the links to the plates.</p>
+    <p class="intro">{places.length} places, each with its story, the details worth finding there and how to visit. Choose a pin, a layer or a province, or search by name.</p>
   </header>
   <div class="wrap wtl" data-wtl>
     <div class="wtl-map">
@@ -29,26 +34,44 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
         <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
         {layers.map((l) => <button type="button" class="chip" data-f={l} aria-pressed="false"><span class="layer" data-layer={l}>{l}</span></button>)}
       </div>
+      <div class="tools">
+        <label class="search"><span class="label">Search</span><input type="search" data-q placeholder="Kandy, stupa, fort…" autocomplete="off" /></label>
+        <label class="search"><span class="label">Province</span>
+          <select data-region>
+            <option value="">All provinces</option>
+            {regions.map((r) => <option value={r}>{r}</option>)}
+          </select>
+        </label>
+      </div>
+      <p class="count label" data-count aria-live="polite">{places.length} places</p>
       <IslandMap pins={pins} />
       <p class="map-credit">Base map: NordNordWest, Wikimedia Commons, CC BY-SA 3.0 DE</p>
     </div>
     <ol class="wtl-list">
       {places.map((p) => (
-        <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} tabindex="-1">
-          <p class="pl-region label">{p.region} province</p>
-          <h2>{p.name} <span class:list={['pl-native', isTamilScript(p.nativeName) ? 'ta' : 'si']} lang={isTamilScript(p.nativeName) ? 'ta' : 'si'}>{p.nativeName}</span></h2>
+        <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.kind} ${p.region} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
+          <div class="pl-top">
+            <div>
+              <p class="pl-region label">{p.region} province · {p.kind}{p.unesco ? ' · UNESCO' : ''}</p>
+              <h2><a href={`/places/${p.slug}/`}>{p.name}</a> <span class:list={['pl-native', isTamilScript(p.nativeName) ? 'ta' : 'si']} lang={isTamilScript(p.nativeName) ? 'ta' : 'si'}>{p.nativeName}</span></h2>
+            </div>
+            {p.thumb && <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt="" widths={[160, 320]} sizes="120px" loading="lazy" format="webp" quality={70} /></a>}
+          </div>
           <p class="pl-blurb">{p.blurb}</p>
-          <ul class="finds">
-            {p.finds.map((f) => (
-              <li data-layer={f.entry.data.layer}>
-                <a href={`/plates/${f.entry.id}/`}>
-                  <span class="mono">Pl. {String(f.entry.data.number).padStart(2, '0')}</span>
-                  <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
-                  <span class="f-where">{f.where}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          {p.finds.length > 0 && (
+            <ul class="finds">
+              {p.finds.map((f) => (
+                <li data-layer={f.entry.data.layer}>
+                  <a href={`/plates/${f.entry.id}/`}>
+                    <span class="mono">Pl. {String(f.entry.data.number).padStart(2, '0')}</span>
+                    <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
+                    <span class="f-where">{f.where}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="pl-more"><a href={`/places/${p.slug}/`} class="text-link">The full {p.name} page →</a></p>
         </li>
       ))}
     </ol>
@@ -73,6 +96,18 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   .pl h2 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); }
   .pl-native { font-size: 0.5em; color: var(--ink-3); margin-left: 0.3em; white-space: nowrap; }
   .pl-blurb { color: var(--ink-2); margin: 10px 0 14px; max-width: 56ch; }
+  .pl-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+  .pl h2 a { text-decoration: none; color: inherit; }
+  .pl h2 a:hover { color: var(--laterite-ink); }
+  .pl-thumb { display: block; width: 120px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-3); }
+  .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pl-more { margin: 14px 0 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .pl.is-hidden { display: none; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .search { display: flex; flex-direction: column; gap: 4px; }
+  .search input, .search select { font: inherit; font-size: 1rem; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 1px; width: 100%; }
+  .count { margin: 0 0 8px; }
+  @media (max-width: 600px) { .pl-thumb { width: 88px; } }
   .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .finds a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; text-decoration: none; padding: 10px 12px; background: var(--paper-2); border-left: 3px solid var(--layer-c); }
   .finds a:hover { background: var(--paper-3); }
@@ -114,12 +149,30 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       items.forEach((i) => io.observe(i));
     }
     const chips = root.querySelectorAll<HTMLButtonElement>('.chip');
+    const q = root.querySelector<HTMLInputElement>('[data-q]');
+    const reg = root.querySelector<HTMLSelectElement>('[data-region]');
+    const count = root.querySelector('[data-count]');
+    let layer = 'all';
+    function apply() {
+      const text = (q?.value || '').trim().toLowerCase();
+      const r = reg?.value || '';
+      let n = 0;
+      items.forEach((i) => {
+        const okLayer = layer === 'all' || (i.dataset.layers || '').split(' ').includes(layer);
+        const ok = okLayer && (!r || i.dataset.region === r) && (!text || (i.dataset.text || '').includes(text));
+        i.classList.toggle('is-hidden', !ok);
+        const pin = root!.querySelector<HTMLElement>(`.pin[data-pin="${i.id.slice(6)}"]`);
+        pin?.classList.toggle('is-dim', !ok);
+        if (ok) n++;
+      });
+      if (count) count.textContent = `${n} place${n === 1 ? '' : 's'}`;
+    }
     chips.forEach((c) => c.addEventListener('click', () => {
-      const f = c.dataset.f!;
+      layer = c.dataset.f!;
       chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-      const match = (s: string) => f === 'all' || s.split(' ').includes(f);
-      pins.forEach((p) => p.classList.toggle('is-dim', !match(p.dataset.layers || '')));
-      items.forEach((i) => i.classList.toggle('is-dim', !match(i.dataset.layers || '')));
+      apply();
     }));
+    q?.addEventListener('input', apply);
+    reg?.addEventListener('change', apply);
   }
 </script>

@@ -6,7 +6,7 @@ import PlateCard from '../components/PlateCard.astro';
 import Photo from '../components/Photo.astro';
 import IslandMap from '../components/IslandMap.astro';
 import OfflineSave from '../components/OfflineSave.astro';
-import { allPlaces } from '../lib/places';
+import { getPlaces } from '../lib/places';
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/photos';
 
@@ -17,10 +17,11 @@ const entries = (await getCollection('entries')).sort((a, b) => a.data.number - 
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
 const totalCues = entries.reduce((n, e) => n + e.data.lookFor.length, 0);
 
+const allPlaces = await getPlaces();
 const pins = allPlaces.map((pl) => {
   const es = entries.filter((e) => e.data.places.some((p) => p.placeSlug === pl.slug));
-  return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/where-to-look/#place-${pl.slug}` };
-}).filter((p) => p.count > 0);
+  return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/places/${pl.slug}/` };
+});
 ---
 <Base image={heroImg}>
   <section class="hero wrap">
@@ -82,7 +83,7 @@ const pins = allPlaces.map((pl) => {
     <div class="mt-text">
       <p class="label">Where to look</p>
       <h2 id="map-h">{pins.length} places, from Jaffna to Galle.</h2>
-      <p>Every plate names its best examples. The map pulls them together, so you can see what's worth noticing on a route you've already planned.</p>
+      <p>Every place has its own page: the story, the details to find there, and how to visit with respect. The map pulls them together, so you can see what's worth noticing on a route you've already planned.</p>
       <p><a href="/where-to-look/" class="btn">Open the map</a></p>
       <div class="log" data-log hidden>
         <p class="label">Your field log</p>

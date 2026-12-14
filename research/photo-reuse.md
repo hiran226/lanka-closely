@@ -1,0 +1,13 @@
+anuradhapura: stupa
+polonnaruwa: buddha-statue
+sigiriya: hero
+avukana: buddha-mudra
+medirigiriya: vatadage
+tissamaharama: wewa
+galle: galle-ramparts
+embekke: embekke
+kandy: kandyan-roof
+hill-country: tea-estate
+colombo: mosque
+beruwala: mosque-2
+jaffna: gopuram

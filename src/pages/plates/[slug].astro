@@ -5,8 +5,8 @@ import Photo from '../../components/Photo.astro';
 import Moonstone from '../../components/Moonstone.astro';
 import StupaDiagram from '../../components/StupaDiagram.astro';
 import IslandMap from '../../components/IslandMap.astro';
-import { photo, platePhotos } from '../../lib/photos';
-import { placeBySlug } from '../../lib/places';
+import { photo, plateKeys } from '../../lib/photos';
+import { placeMap } from '../../lib/places';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
@@ -19,7 +19,9 @@ const { entry, prev, next, total } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const no = String(d.number).padStart(2, '0');
-const keys = platePhotos[entry.id] ?? [entry.id];
+const keys = plateKeys(entry.id);
+const pmap = await placeMap();
+const placeBySlug = (s: string) => pmap.get(s);
 const [lead, ...more] = keys;
 const leadPhoto = photo(lead);
 const isPortrait = leadPhoto ? leadPhoto.img.height > leadPhoto.img.width : false;
@@ -29,7 +31,7 @@ const pinMap = new Map<string, any>();
 for (const p of d.places) {
   const pl = placeBySlug(p.placeSlug);
   if (!pl) continue;
-  if (!pinMap.has(pl.slug)) pinMap.set(pl.slug, { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [d.layer], count: 0, href: `/where-to-look/#place-${pl.slug}` });
+  if (!pinMap.has(pl.slug)) pinMap.set(pl.slug, { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [d.layer], count: 0, href: `/places/${pl.slug}/` });
   pinMap.get(pl.slug).count++;
 }
 const pins = [...pinMap.values()];
@@ -128,7 +130,7 @@ const pins = [...pinMap.values()];
               <li class:list={[{ best: p.best }]}>
                 {p.best && <span class="best label">Best example</span>}
                 <h3>{p.where}</h3>
-                <p class="where-place label">{pl?.name}{pl?.region ? ` · ${pl.region}` : ''}</p>
+                <p class="where-place label">{pl ? <a href={`/places/${pl.slug}/`}>{pl.name}</a> : p.placeSlug}{pl?.region ? ` · ${pl.region}` : ''}</p>
                 <p>{p.note}</p>
               </li>
             );
@@ -228,6 +230,7 @@ const pins = [...pinMap.values()];
   .where-list p:last-child { margin: 0; color: var(--ink-2); max-width: 56ch; }
   .best { display: inline-block; color: var(--accent); margin-bottom: 6px; }
   .best::before { content: '★ '; }
+  .where-place a { color: inherit; }
   .mini-map { max-width: 300px; justify-self: center; width: 100%; position: sticky; top: 90px; }
 
   .respect { margin-top: 64px; }
