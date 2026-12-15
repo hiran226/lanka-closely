@@ -13,10 +13,10 @@ const p = photo(k);
     {caption && (
       <figcaption>
         <span class="cap">{p.credit.caption}</span>
-        <span class="credit">
-          Photo: <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a>,{' '}
-          <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a>
-        </span>
+        {p.credit.author && <span class="credit">
+          Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a> : p.credit.author},{' '}
+          {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a> : p.credit.license}
+        </span>}
       </figcaption>
     )}
   </figure>

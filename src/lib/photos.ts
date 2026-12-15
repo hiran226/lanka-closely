@@ -22,7 +22,7 @@ export function photo(key: string) {
 }
 
 export const allCredits = Object.entries(credits as Record<string, any>)
-  .filter(([k]) => !k.startsWith('_'))
+  .filter(([k, v]) => !k.startsWith('_') && (v as any).author)
   .map(([key, c]) => ({ key, ...(c as Credit) }));
 export const mapCredit = (credits as any)._map;
 

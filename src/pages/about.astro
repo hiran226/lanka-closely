@@ -39,7 +39,7 @@ import maker from '../assets/about/maker.jpg';
         {allCredits.map((c) => (
           <li>
             <span class="c-cap">{c.caption}</span>
-            <span class="c-by"><a href={c.sourceUrl} rel="noopener">{c.author}</a> · <a href={c.licenseUrl} rel="license noopener">{c.license}</a></span>
+            <span class="c-by">{c.sourceUrl ? <a href={c.sourceUrl} rel="noopener">{c.author}</a> : c.author} · {c.licenseUrl ? <a href={c.licenseUrl} rel="license noopener">{c.license}</a> : c.license}</span>
           </li>
         ))}
         {mapCredit && (

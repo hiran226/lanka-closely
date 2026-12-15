@@ -13,7 +13,7 @@ const p = photo(k)!;
     <slot />
   </div>
   <p class="ph-credit">
-    {p.credit.caption} · Photo: <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a>, <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a>
+    {p.credit.caption}{p.credit.author && <Fragment> · Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a> : p.credit.author}, {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a> : p.credit.license}</Fragment>}
   </p>
 </section>
 <style>

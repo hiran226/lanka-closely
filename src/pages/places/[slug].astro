@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import IslandMap from '../../components/IslandMap.astro';
 import Ornament from '../../components/Ornament.astro';
+import Photo from '../../components/Photo.astro';
 import PhotoHero from '../../components/PhotoHero.astro';
 import { photo, plateKeys } from '../../lib/photos';
 import { getPlaces, distanceKm, isTamilScript } from '../../lib/places';
@@ -35,6 +36,7 @@ const nearby = all
 const lead = d.photo && photo(d.photo) ? d.photo : photo(`place-${place.id}`) ? `place-${place.id}` : undefined;
 const fallback = !lead && finds.length ? plateKeys(finds[0].entry.id)[0] : undefined;
 const shownPhoto = lead ?? fallback;
+const gallery = [2, 3, 4, 5, 6].map((n) => `place-${place.id}-${n}`).filter((k) => photo(k));
 const pins = [
   { slug: self.slug, name: self.name, lat: self.lat, lon: self.lon, layers: layers.length ? layers : ['Royal'], count: finds.length, href: `/places/${self.slug}/` },
   ...nearby.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, layers: ['Colonial'], count: 0, href: `/places/${p.slug}/` })),
@@ -113,6 +115,15 @@ const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
       </div>
     </div>
 
+    {gallery.length > 0 && (
+      <section class="wrap gallery" aria-labelledby="gal-h">
+        <h2 id="gal-h" class="label">More of {d.name}</h2>
+        <div class:list={['gal-grid', `gal-${Math.min(gallery.length, 4)}`]}>
+          {gallery.map((k) => <Photo k={k} sizes="(max-width: 760px) 100vw, 33vw" widths={[500, 800, 1170]} />)}
+        </div>
+      </section>
+    )}
+
     <div class="wrap place-orn"><Ornament /></div>
     <section class="wrap near" aria-labelledby="near-h">
       <h2 id="near-h" class="sec-h"><span class="label">Close by</span> Nearby places</h2>
@@ -143,6 +154,15 @@ const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
 
 <style>
   .place-orn { margin-top: clamp(56px, 8vw, 100px); }
+  .gallery { margin-top: clamp(56px, 8vw, 100px); }
+  .gallery h2 { margin-bottom: 18px; }
+  .gal-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .gal-1 { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+  .gal-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gal-grid :global(.photo-frame) { aspect-ratio: 4 / 5; }
+  @media (max-width: 1000px) { .gal-4, .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .gal-grid { grid-template-columns: minmax(0, 1fr); } }
   .place-page { --accent: var(--layer-c); }
   .place-head { padding-top: clamp(28px, 5vw, 64px); }
   .crumbs a { color: inherit; }
