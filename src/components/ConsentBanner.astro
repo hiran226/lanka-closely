@@ -1,0 +1,69 @@
+---
+// Google Analytics loads only after the visitor accepts. Cloudflare Web Analytics
+// (cookieless) is added by Cloudflare itself and needs no consent.
+const GA_ID = 'G-MV5DXHNVBG';
+---
+<div class="consent" data-consent hidden role="dialog" aria-live="polite" aria-label="Cookie choice">
+  <p>Can we use Google Analytics cookies to see which pages help people most? Nothing loads unless you agree. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-btns">
+    <button type="button" class="c-no" data-consent-choice="denied">Decline</button>
+    <button type="button" class="c-yes" data-consent-choice="granted">Accept</button>
+  </div>
+</div>
+<script is:inline define:vars={{ GA_ID }}>
+(function () {
+  var KEY = 'lc-consent';
+  var banner = document.querySelector('[data-consent]');
+  function load() {
+    if (window.__gaLoaded) return; window.__gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function clearCookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n === '_ga' || n.indexOf('_ga_') === 0) {
+        ['', '; domain=.' + location.hostname.replace(/^www\./, ''), '; domain=' + location.hostname].forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (choice === 'granted') load();
+  else if (choice === 'denied') clearCookies();
+  else if (!choice && banner) banner.hidden = false;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-consent-choice],[data-consent-reset]');
+    if (!t) return;
+    if (t.hasAttribute('data-consent-reset')) { banner.hidden = false; banner.querySelector('.c-yes').focus(); return; }
+    var v = t.getAttribute('data-consent-choice');
+    var before = null; try { before = localStorage.getItem(KEY); } catch (e) {}
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    banner.hidden = true;
+    if (v === 'granted') load();
+    else { clearCookies(); if (before === 'granted') location.reload(); }
+  });
+})();
+</script>
+<style>
+  .consent {
+    position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 560px;
+    display: flex; gap: 14px 18px; align-items: center; flex-wrap: wrap;
+    padding: 16px 18px; background: var(--paper-raised); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; flex: 1 1 260px; font-family: var(--f-ui); font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); }
+  .consent a { color: var(--laterite-ink); }
+  .consent-btns { display: flex; gap: 10px; }
+  .consent button { font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); }
+  .consent .c-yes { background: var(--laterite); border-color: var(--laterite); color: #fff; }
+  .consent button:hover { filter: brightness(1.05); }
+</style>

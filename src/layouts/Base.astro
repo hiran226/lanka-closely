@@ -11,6 +11,7 @@ import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-la
 import sansLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import { getCollection } from 'astro:content';
 import OfflineSave from '../components/OfflineSave.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import LogoMark from '../components/LogoMark.astro';
 import QuickSearch from '../components/QuickSearch.astro';
 import { metaDescription, shareImage, abs, ORG, SITE_NAME, type ShareImage } from '../lib/seo';
@@ -210,13 +211,14 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
           A personal, non-commercial project. Most photographs come from Wikimedia Commons under the licences credited on each page; the rest are our own.
           Facts are sourced; interpretations that scholars dispute are marked as such.
         </p>
-        <a href="#main" class="foot-top-link">Back to top <span aria-hidden="true">↑</span></a>
+        <div class="foot-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms of use</a><button type="button" data-consent-reset>Cookie settings</button><a href="#main" class="foot-top-link">Back to top <span aria-hidden="true">↑</span></a></div>
       </div>
     </footer>
 
     <script>
       import '../scripts/site.ts';
     </script>
+    <ConsentBanner />
   </body>
 </html>
 
@@ -362,6 +364,9 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
   .foot-note { color: var(--ink-3); font-family: var(--f-ui); font-size: 0.82rem; margin: 0; max-width: 72ch; line-height: 1.55; }
   .foot-top-link { font-family: var(--f-ui); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
   .foot-top-link:hover { color: var(--ink); }
+  .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .foot-links > a:not(.foot-top-link), .foot-links button { font-family: var(--f-ui); font-size: 0.86rem; color: var(--ink-2); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+  .foot-links > a:not(.foot-top-link):hover, .foot-links button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
   @media (max-width: 1000px) {
     .foot-top { grid-template-columns: 1fr; }
   }

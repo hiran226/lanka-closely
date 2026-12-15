@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+const { title, description, eyebrow, heading, updated } = Astro.props;
+---
+<Base crumbs={[{ label: title }]} title={title} description={description}>
+  <header class="wrap page-head">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{heading}</h1>
+    <p class="updated">Last updated {updated}</p>
+  </header>
+  <div class="wrap legal">
+    <slot />
+  </div>
+</Base>
+<style>
+  .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: clamp(24px, 4vw, 40px); }
+  h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem); font-weight: 330; letter-spacing: -0.03em; margin-top: 16px; max-width: 18ch; line-height: 1; }
+  .updated { color: var(--ink-3); font-family: var(--f-ui); font-size: 0.86rem; margin-top: 18px; }
+  .legal { max-width: 68ch; padding-bottom: clamp(48px, 8vw, 96px); }
+  .legal :global(h2) { font-size: 1.5rem; margin: 2.2em 0 0.5em; }
+  .legal :global(p), .legal :global(li) { color: var(--ink-2); font-size: 1.06rem; line-height: 1.7; }
+  .legal :global(ul) { padding-left: 1.2em; }
+  .legal :global(li) { margin-bottom: 0.5em; }
+  .legal :global(button.linklike) { font: inherit; color: var(--laterite-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+</style>
