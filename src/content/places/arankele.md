@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.6438
 lon: 80.4171
 kind: "Forest monastery"
+layers: ["Buddhist"]
 period: "Surviving buildings roughly 8th to 10th century"
 blurb: "A forest monastery for ascetic monks with no stupa or image house, just stone meditation platforms, walking paths and a bath house among the trees."
 highlights:

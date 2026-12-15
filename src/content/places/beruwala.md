@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.4800
 lon: 79.9800
 kind: "Harbour town"
+layers: ["Muslim"]
 period: "Traditionally among the first Muslim settlements"
 blurb: "A west-coast harbour town linked by tradition with the first Arab traders to settle, and home to the Kechimalai Mosque."
 photo: "mosque-2"

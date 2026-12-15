@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.6004
 lon: 80.1033
 kind: "Ruined royal city"
+layers: ["Royal", "Buddhist"]
 period: "12th century"
 blurb: "Parakramabahu the Great's first capital, whose moated palace follows almost the same plan as his later palace at Polonnaruwa."
 highlights:

@@ -5,6 +5,7 @@ region: "Uva"
 lat: 6.8557
 lon: 81.0210
 kind: "Rock temple"
+layers: ["Buddhist"]
 period: "Traditionally 1st century BCE; murals of the Kandyan era"
 unesco: false
 blurb: "A roadside cave temple with an unfinished Buddha carved into the granite face, guardian figures with animals in their mouths, and a rare mural of an elephant fighting a bull."

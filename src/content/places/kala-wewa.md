@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.0170
 lon: 80.5170
 kind: "Ancient reservoir"
+layers: ["Water"]
 period: "5th century CE"
 blurb: "Dhatusena's 5th-century reservoir, whose long bund still holds water for the Yoda Ela, a canal falling so gently that the slope is almost invisible."
 highlights:

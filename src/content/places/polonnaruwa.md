@@ -5,6 +5,7 @@ region: "North Central"
 lat: 7.9474
 lon: 81.0013
 kind: "Ancient royal city"
+layers: ["Buddhist", "Royal", "Water"]
 period: "11th and 12th centuries"
 unesco: true
 blurb: "The medieval capital of Parakramabahu I, where the Quadrangle's relic houses, Gal Vihara's rock-cut Buddhas and a stone Shiva shrine stand within a short walk."

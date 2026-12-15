@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 7.2842
 lon: 81.7867
 kind: "Stupa"
+layers: ["Buddhist"]
 period: "3rd century BCE to the present"
 unesco: false
 blurb: "An ancient monastery in Ampara district, honoured as a place where the Buddha meditated, whose great stupa is being rebuilt on old foundations."

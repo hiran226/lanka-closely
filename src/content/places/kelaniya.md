@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.9531
 lon: 79.9185
 kind: "Buddhist temple"
+layers: ["Buddhist"]
 period: "Traditionally 3rd century BCE; rebuilt 18th and 20th centuries"
 unesco: false
 blurb: "A temple on the Kelani river, linked by tradition to the Buddha's third visit, whose 20th-century murals tell the island's Buddhist story in a style of their own."

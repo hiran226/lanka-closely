@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.1700
 lon: 80.7000
 kind: "Tea estate"
+layers: ["Plantation"]
 period: "1867 to the present"
 unesco: false
 blurb: "The estate near Kandy where James Taylor began growing tea in 1867, and where a 1908 account placed the oldest tea field in Ceylon."

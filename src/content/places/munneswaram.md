@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.5808
 lon: 79.8167
 kind: "Hindu temple complex"
+layers: ["Hindu"]
 period: "By about 1000 CE; restored 1753 and later rebuilt"
 blurb: "A Shiva temple near Chilaw, shared with a Kali shrine and a Buddhist vihara, whose history runs through Kotte kings, Portuguese demolition and a Kandyan restoration."
 highlights:

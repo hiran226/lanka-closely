@@ -5,6 +5,7 @@ region: "Northern"
 lat: 9.6128
 lon: 79.7740
 kind: "Island shrines"
+layers: ["Hindu", "Buddhist"]
 period: "Tradition from the Buddha's time; present buildings 18th century to the present"
 unesco: false
 blurb: "A small island off Jaffna, reached by boat, where a Buddhist vihara and a Hindu goddess temple stand a short walk apart, each holding its own legend."

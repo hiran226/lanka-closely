@@ -5,6 +5,7 @@ region: "Central"
 lat: 6.8910
 lon: 80.5950
 kind: "Tea country"
+layers: ["Plantation"]
 period: "Coffee from the 1820s; tea from the late 1860s"
 unesco: false
 blurb: "The tea estates around Hatton and Nuwara Eliya, a working landscape of factories, line rooms and estate kovils, and home to Malaiyaha Tamil communities."

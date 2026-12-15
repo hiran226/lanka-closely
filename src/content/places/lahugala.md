@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 6.8675
 lon: 81.7367
 kind: "Monastery ruins"
+layers: ["Buddhist"]
 period: "Traditionally 2nd century BCE"
 unesco: false
 blurb: "A ruined monastery near Lahugala where, tradition says, King Kavantissa married Viharamahadevi, now known for a finely carved moonstone."

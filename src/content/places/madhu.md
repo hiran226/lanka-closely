@@ -5,6 +5,7 @@ region: "Northern"
 lat: 8.8549
 lon: 80.2029
 kind: "Catholic shrine"
+layers: ["Christian"]
 period: "17th century to the present; church consecrated 1944"
 unesco: false
 blurb: "A shrine in the forest of Mannar District whose statue of Mary has drawn people of every faith since the 17th century, and sheltered them in war."

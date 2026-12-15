@@ -15,7 +15,7 @@ const places = allPlaces
       e.data.places.filter((p) => p.placeSlug === pl.slug).map((p) => ({ entry: e, ...p }))
     );
     const thumbKey = pl.photo && photo(pl.photo) ? pl.photo : photo(`place-${pl.slug}`) ? `place-${pl.slug}` : finds.length ? plateKeys(finds[0].entry.id)[0] : undefined;
-    return { ...pl, finds, thumb: thumbKey ? photo(thumbKey) : undefined, layers: [...new Set(finds.map((f) => f.entry.data.layer))] };
+    return { ...pl, finds, thumb: thumbKey ? photo(thumbKey) : undefined, layers: [...new Set([...finds.map((f) => f.entry.data.layer), ...(pl.layers ?? [])])] };
   })
   .sort((a, b) => b.lat - a.lat); // north to south
 const pins = places.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, region: p.region, layers: p.layers, count: new Set(p.finds.map((f) => f.entry.id)).size }));
@@ -31,7 +31,7 @@ const schema = {
     itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(`/places/${p.slug}/`) })),
   },
 };
-const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'];
+const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Christian', 'Colonial', 'Plantation'];
 ---
 <Base crumbs={[{ label: "Places" }]} schema={schema} title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
   <header class="wrap page-head">

@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.1561
 lon: 80.9958
 kind: "Vatadage"
+layers: ["Buddhist"]
 period: "7th to 8th century CE (date disputed)"
 blurb: "A circular relic house on a low rocky rise, its three rings of stone pillars still standing round the stupa, often called the most elegant vatadage on the island."
 photo: "vatadage"

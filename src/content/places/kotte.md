@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.9028
 lon: 79.9063
 kind: "Royal capital remains"
+layers: ["Royal"]
 period: "14th to 16th centuries"
 unesco: false
 blurb: "The water fortress that became the island's capital in the 15th century; stretches of rampart and moat still run between the houses of the modern suburb."

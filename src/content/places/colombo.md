@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.9400
 lon: 79.8500
 kind: "Market district"
+layers: ["Colonial", "Muslim", "Christian"]
 period: "Jami Ul-Alfar completed 1909"
 blurb: "The capital's crowded market district, where the red-and-white Jami Ul-Alfar rises above the trading streets."
 photo: "mosque"

@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 8.5825
 lon: 81.2456
 kind: "Cliff-top kovil and fort"
+layers: ["Hindu", "Colonial"]
 period: "Ancient origins; destroyed 1622 to 1624, restored from 1952"
 unesco: false
 blurb: "A Shiva temple on Swami Rock high above the sea, reached through a colonial fort built from the stones of the temple it replaced."

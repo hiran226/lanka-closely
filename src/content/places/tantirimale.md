@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.5330
 lon: 80.2670
 kind: "Rock temple"
+layers: ["Buddhist"]
 period: "3rd century BCE onwards"
 blurb: "A temple spread across bare granite rocks, where tradition says the Sri Maha Bodhi sapling rested on its way to Anuradhapura, with a reclining and an unfinished seated Buddha."
 highlights:

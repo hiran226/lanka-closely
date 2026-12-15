@@ -5,6 +5,7 @@ region: "Uva"
 lat: 6.4240
 lon: 81.3323
 kind: "Multi-faith sacred city"
+layers: ["Buddhist", "Hindu", "Muslim"]
 period: "Traditionally 2nd century BCE to the present"
 unesco: false
 blurb: "A sacred town shared by Buddhists, Hindus, Muslims and Veddas, where a shrine with no statue, a white stupa and a mosque stand within walking distance."

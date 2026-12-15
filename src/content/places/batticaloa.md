@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 7.7119
 lon: 81.7024
 kind: "Colonial fort"
+layers: ["Colonial"]
 period: "1622 to the present"
 unesco: false
 blurb: "A small Portuguese and Dutch fort on the lagoon, moated by water on all four sides and still busy with government offices."

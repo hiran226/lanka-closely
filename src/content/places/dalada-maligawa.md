@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.2936
 lon: 80.6414
 kind: "Relic temple"
+layers: ["Buddhist", "Royal"]
 period: "1595 to the early 19th century"
 unesco: true
 blurb: "The Temple of the Sacred Tooth Relic, ringed by its moat and crowned by the octagonal Pattirippuwa, where drums still call the relic's daily rituals."

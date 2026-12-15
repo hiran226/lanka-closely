@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 8.3708
 lon: 81.3194
 kind: "Stupa"
+layers: ["Buddhist"]
 period: "2nd century BCE; restored from the 1920s"
 unesco: false
 blurb: "A great stupa south of Trincomalee said to enshrine the Buddha's forehead relic, lost to the jungle for centuries and rediscovered around 1921."

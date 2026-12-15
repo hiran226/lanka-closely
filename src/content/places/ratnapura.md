@@ -5,6 +5,7 @@ region: "Sabaragamuwa"
 lat: 6.6911
 lon: 80.3810
 kind: "Shrine to Saman"
+layers: ["Buddhist"]
 period: "13th century, rebuilt after the Portuguese period"
 unesco: false
 blurb: "The Maha Saman Devale, chief shrine of Saman, guardian god of Adam's Peak: destroyed by the Portuguese, rebuilt, and still standing on their raised ground."

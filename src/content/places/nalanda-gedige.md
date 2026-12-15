@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.6697
 lon: 80.6456
 kind: "Stone image house"
+layers: ["Buddhist"]
 period: "8th to 10th century (dates debated)"
 unesco: false
 blurb: "An all-stone shrine in the Pallava style of South India, with a Hindu plan and Buddhist details, moved stone by stone to the edge of a reservoir."

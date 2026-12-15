@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.4972
 lon: 80.6219
 kind: "Rock cave temple"
+layers: ["Buddhist"]
 period: "1st century BCE by tradition; paintings Kandyan period and later"
 unesco: false
 blurb: "The cave temple where, tradition says, monks first wrote the Buddha's teaching on palm leaves, a story now told in paint on its walls."

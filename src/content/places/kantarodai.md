@@ -5,6 +5,7 @@ region: "Northern"
 lat: 9.7500
 lon: 80.0170
 kind: "Stupa cluster"
+layers: ["Buddhist"]
 period: "Early Buddhist period; inscription of the 10th century"
 unesco: false
 blurb: "A field of small coral-stone stupas near Jaffna, the remains of an early Buddhist monastery whose builders are unknown and whose surfaces are pitted like sponge."

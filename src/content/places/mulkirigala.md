@@ -5,6 +5,7 @@ region: "Southern"
 lat: 6.1230
 lon: 80.7364
 kind: "Rock cave temple"
+layers: ["Buddhist"]
 period: "2nd century BCE to the 18th century"
 unesco: false
 blurb: "A rock inland from Tangalle with seven cave temples climbing its terraces, where reclining Buddhas lie beneath 18th-century Kandyan murals."

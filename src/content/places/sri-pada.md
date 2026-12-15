@@ -5,6 +5,7 @@ region: "Sabaragamuwa"
 lat: 6.8094
 lon: 80.4997
 kind: "Sacred mountain"
+layers: ["Buddhist"]
 period: "Pilgrimage recorded from the 11th century"
 unesco: false
 blurb: "A peak of about 2,243 metres climbed through the night by pilgrims of several faiths, who come for the footprint in the rock at the summit."

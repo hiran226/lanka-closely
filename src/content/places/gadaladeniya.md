@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.2573
 lon: 80.5561
 kind: "Buddhist temple"
+layers: ["Buddhist"]
 period: "1344, Gampola period"
 unesco: false
 blurb: "A 14th-century stone image house on a rock outcrop west of Kandy, built in South Indian style by a South Indian architect for a Buddhist king."

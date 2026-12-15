@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.1184
 lon: 80.6646
 kind: "Forest monastery"
+layers: ["Buddhist"]
 period: "1st century BCE to the 10th century CE"
 blurb: "A forest monastery on a protected mountain, where meditating monks built paired stone platforms and paved paths, and kept carving for the humblest of objects."
 highlights:

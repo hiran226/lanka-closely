@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.3500
 lon: 80.3964
 kind: "Stupa"
+layers: ["Buddhist"]
 period: "2nd century BCE, restored 1870s to 1940"
 unesco: true
 blurb: "The Maha Thupa, Dutugemunu's great white stupa, where a wall of elephants seems to carry the dome and a Burmese crystal crowns the spire."

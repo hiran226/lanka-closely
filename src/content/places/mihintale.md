@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.3506
 lon: 80.5169
 kind: "Sacred hill"
+layers: ["Buddhist", "Water"]
 period: "3rd century BCE onwards"
 blurb: "The hill where tradition says Buddhism reached Sri Lanka, climbed by a long granite stair past carved stupa frontispieces and monastic ponds."
 highlights:

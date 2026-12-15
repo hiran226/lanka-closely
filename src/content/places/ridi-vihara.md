@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.5500
 lon: 80.4833
 kind: "Cave temple"
+layers: ["Buddhist"]
 period: "Traditionally Dutugemunu's reign; Kandyan works of the 18th century"
 blurb: "The 'silver temple' near Kurunegala, where Dutch tiles showing Bible scenes face the platform of a reclining Buddha."
 highlights:

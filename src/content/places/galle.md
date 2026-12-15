@@ -5,6 +5,7 @@ region: "Southern"
 lat: 6.0260
 lon: 80.2170
 kind: "Fortified town"
+layers: ["Colonial", "Muslim", "Christian"]
 period: "Portuguese, Dutch and British periods"
 unesco: true
 blurb: "A walled town on the south coast whose gate, bastions and church floor record Portuguese, Dutch and British rule."

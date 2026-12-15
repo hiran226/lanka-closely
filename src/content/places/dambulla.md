@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.8567
 lon: 80.6492
 kind: "Cave temple"
+layers: ["Buddhist"]
 period: "1st century BCE to the 18th century"
 unesco: true
 blurb: "Five painted caves beneath one rock, founded by tradition in the 1st century BCE, where the ceiling murals follow every curve of the stone."

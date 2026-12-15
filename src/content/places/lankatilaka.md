@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.2338
 lon: 80.5650
 kind: "Buddhist temple"
+layers: ["Buddhist"]
 period: "Mid 14th century, Gampola period; later Kandyan paintings"
 unesco: false
 blurb: "A tall white image house on a rock outcrop near Kandy, built in the 14th century, where shrines to the gods share one roof with the Buddha."

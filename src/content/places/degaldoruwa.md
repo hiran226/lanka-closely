@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.3044
 lon: 80.6639
 kind: "Cave temple"
+layers: ["Buddhist"]
 period: "Begun 1771, finished in the 1780s"
 unesco: false
 blurb: "A rock temple near Kandy begun in 1771, whose painted walls and ceiling are often held up as the finest example of Kandyan mural painting."

@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.0109
 lon: 80.5127
 kind: "Rock-cut Buddha"
+layers: ["Buddhist"]
 period: "5th to 8th century CE (disputed)"
 blurb: "A standing Buddha more than 11 metres tall, cut in high relief from a granite face near Kala Wewa, with a robe whose fine pleats reward a slow look."
 photo: "buddha-mudra"

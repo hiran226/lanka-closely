@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.9469
 lon: 79.8561
 kind: "Catholic shrine"
+layers: ["Christian"]
 period: "1806 to the present; rebuilt 2019"
 unesco: false
 blurb: "A Colombo shrine born when Catholic worship was banned, where people of every faith come on Tuesdays, and which was rebuilt after the bombing of Easter Sunday 2019."

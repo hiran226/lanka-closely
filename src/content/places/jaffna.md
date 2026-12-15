@@ -5,6 +5,7 @@ region: "Northern"
 lat: 9.6745
 lon: 80.0293
 kind: "Kovil, fort and library"
+layers: ["Hindu", "Colonial"]
 period: "10th century to the present"
 unesco: false
 blurb: "The Tamil north's capital, where Murugan's great kovil at Nallur, a Portuguese and Dutch fort and a rebuilt library each carry a chapter of the city's story."

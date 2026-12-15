@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.8168
 lon: 80.3107
 kind: "Rock fortress"
+layers: ["Royal", "Buddhist"]
 period: "13th century, with a monastery before and after"
 blurb: "A granite rock where King Bhuvanekabahu I kept his court and the Tooth Relic for a few years, reached by a steep stair guarded by carved lions."
 highlights:

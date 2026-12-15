@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.9569
 lon: 80.7597
 kind: "Rock citadel"
+layers: ["Royal", "Buddhist", "Water"]
 period: "5th century CE (Kashyapa I, 477 to 495)"
 unesco: true
 blurb: "Kashyapa I's rock citadel, where a pocket of painted women, a wall of scratched verse and a lion's brick paws reward a slow climb."

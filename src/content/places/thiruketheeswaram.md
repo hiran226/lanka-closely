@@ -5,6 +5,7 @@ region: "Northern"
 lat: 8.9579
 lon: 79.9630
 kind: "Shiva kovil"
+layers: ["Hindu"]
 period: "Ancient origins; destroyed in the 16th century, rebuilt from 1903"
 unesco: false
 blurb: "One of the ancient Ishwarams of Shiva, near the old port of Manthai, destroyed by the Portuguese and rebuilt on its original site in the early 20th century."

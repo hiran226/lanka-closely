@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.9952
 lon: 80.3369
 kind: "Bo-tree shrine"
+layers: ["Buddhist"]
 period: "8th to 9th century CE"
 blurb: "The best-preserved ancient Bo-tree shrine on the island: a granite enclosure with a frieze of elephants, carved doorways and a raised stage where the sacred tree once grew."
 highlights:

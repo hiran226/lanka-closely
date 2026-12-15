@@ -5,6 +5,7 @@ region: "Western"
 lat: 6.9481
 lon: 79.8644
 kind: "Catholic cathedral"
+layers: ["Christian"]
 period: "1870s to 1902"
 unesco: false
 blurb: "Colombo's Catholic cathedral at Kotahena: a domed church 46 metres high, whose facade of Ionic columns carries seven statues of saints."

@@ -5,6 +5,7 @@ region: "Southern"
 lat: 5.9481
 lon: 80.5483
 kind: "Dutch forts"
+layers: ["Colonial"]
 period: "1595 to the late 18th century"
 unesco: false
 blurb: "Two Dutch defences on the Nilwala river: a long rampart across the old peninsula, and a small star-shaped redoubt with the governor's arms over its gate."

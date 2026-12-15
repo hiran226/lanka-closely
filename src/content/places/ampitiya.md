@@ -2,9 +2,10 @@
 name: "National Seminary of Our Lady of Lanka"
 nativeName: "ලංකා අප ස්වාමිදුවගේ ජාතික සෙමනේරිය"
 region: "Central"
-lat: 7.2822
-lon: 80.6551
+lat: 7.2825
+lon: 80.6569
 kind: "Catholic seminary"
+layers: ["Christian"]
 period: "1890s to 1955"
 unesco: false
 blurb: "A hilltop seminary at Ampitiya above the Dumbara valley, founded for the priests of India, Burma and Ceylon and still training priests in granite halls."

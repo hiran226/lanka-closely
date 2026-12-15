@@ -39,6 +39,7 @@ const places = defineCollection({
     lat: z.number(),
     lon: z.number(),
     kind: z.string(),
+    layers: z.array(z.enum(['Buddhist', 'Hindu', 'Muslim', 'Christian', 'Royal', 'Water', 'Colonial', 'Plantation'])).default([]),
     period: z.string(),
     unesco: z.boolean().default(false),
     blurb: z.string(),

@@ -5,6 +5,7 @@ region: "Uva"
 lat: 6.7283
 lon: 81.3524
 kind: "Standing Buddha statues"
+layers: ["Buddhist"]
 period: "7th century"
 unesco: false
 blurb: "A 7th-century Buddha over 11 metres tall, the tallest ancient free-standing image in Sri Lanka, with a bodhisattva on a rise nearby; look for the mended joins."

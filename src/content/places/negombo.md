@@ -5,6 +5,7 @@ region: "Western"
 lat: 7.2083
 lon: 79.8306
 kind: "Lagoon town and fort"
+layers: ["Colonial", "Christian"]
 period: "Portuguese, Dutch and British periods"
 unesco: false
 blurb: "A lagoon town fought over by the Portuguese and Dutch, where a Dutch gateway still stands and a canal and a great church tell of the centuries after."

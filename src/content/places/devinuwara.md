@@ -5,6 +5,7 @@ region: "Southern"
 lat: 5.9272
 lon: 80.5884
 kind: "Devale and lighthouse"
+layers: ["Buddhist", "Colonial"]
 period: "7th century to the present"
 unesco: false
 blurb: "The island's southern tip, where the god Upulvan has been worshipped for centuries and a small granite shrine survived the destruction of 1587."

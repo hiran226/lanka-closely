@@ -5,6 +5,7 @@ region: "Central"
 lat: 7.2260
 lon: 80.5650
 kind: "Devale"
+layers: ["Buddhist", "Royal"]
 period: "14th century origins; carved hall late 18th century"
 unesco: false
 blurb: "A village shrine to the god Kataragama whose timber hall holds what is considered the largest collection of wood carving in Sri Lanka."

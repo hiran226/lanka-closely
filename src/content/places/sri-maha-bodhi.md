@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.3447
 lon: 80.3967
 kind: "Sacred Bo tree"
+layers: ["Buddhist"]
 period: "3rd century BCE to the present"
 unesco: true
 blurb: "A sacred fig grown from the Bodh Gaya tree and tended for over two thousand years, raised on its terrace behind golden railings and a Kandyan-era wall."

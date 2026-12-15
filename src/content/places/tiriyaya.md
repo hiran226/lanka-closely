@@ -5,6 +5,7 @@ region: "Eastern"
 lat: 8.8704
 lon: 81.0073
 kind: "Hilltop vatadage"
+layers: ["Buddhist"]
 period: "Tradition from the Buddha's time; enlarged in the 8th century"
 unesco: false
 blurb: "A hilltop stupa north of Trincomalee, wrapped in a circular vatadage, tied by tradition to the first two lay disciples of the Buddha."

@@ -5,6 +5,7 @@ region: "North Western"
 lat: 7.6536
 lon: 80.2286
 kind: "Temple"
+layers: ["Buddhist"]
 period: "Traditionally 3rd century BCE; image house of the Kandyan era"
 blurb: "A Kandyan-era image house on bare rock, ringed by 28 carved wooden pillars that reward slow walking round them."
 highlights:

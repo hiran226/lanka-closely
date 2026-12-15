@@ -5,6 +5,7 @@ region: "North Central"
 lat: 8.3500
 lon: 80.3964
 kind: "Sacred city"
+layers: ["Buddhist", "Royal", "Water"]
 period: "3rd century BCE onwards"
 unesco: true
 blurb: "The first great royal and monastic city, where vast brick stupas, a Bo tree tended for over two millennia and the island's finest guardstone share one sacred landscape."

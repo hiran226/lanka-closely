@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type PlaceEntry = CollectionEntry<'places'>;
-export interface Place { slug: string; name: string; nativeName: string; region: string; lat: number; lon: number; blurb: string; kind: string; period: string; unesco: boolean; photo?: string }
+export interface Place { slug: string; name: string; nativeName: string; region: string; lat: number; lon: number; blurb: string; kind: string; layers: string[]; period: string; unesco: boolean; photo?: string }
 
 let cache: Place[] | undefined;
 /** All places, north to south. */

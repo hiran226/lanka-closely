@@ -5,6 +5,7 @@ region: "Southern"
 lat: 6.2794
 lon: 81.2903
 kind: "Stupa and tank"
+layers: ["Buddhist", "Water"]
 period: "3rd to 2nd century BCE, renovated several times"
 unesco: false
 blurb: "The great white stupa of the ancient southern kingdom of Ruhuna, set on wide lawns beside Tissa Wewa, a tank of about 550 acres."

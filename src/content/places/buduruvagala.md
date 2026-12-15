@@ -5,6 +5,7 @@ region: "Uva"
 lat: 6.6869
 lon: 81.0783
 kind: "Rock-cut figures"
+layers: ["Buddhist"]
 period: "About the 9th to 10th century"
 blurb: "A rock face near Wellawaya carved with seven Mahayana figures around a standing Buddha some 16 metres tall, still showing traces of stucco and paint."
 highlights:

@@ -5,6 +5,7 @@ region: "Uva"
 lat: 7.3221
 lon: 80.9908
 kind: "Stupa"
+layers: ["Buddhist"]
 period: "Traditionally the Buddha's lifetime; restored 1953 to 1980"
 unesco: false
 blurb: "Where the chronicles place the Buddha's first visit to the island, and the first stupa: a great dome that has grown in stages over a small relic mound."
