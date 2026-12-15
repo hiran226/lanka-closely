@@ -102,7 +102,7 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   .pl h2 a { text-decoration: none; color: inherit; }
   .pl h2 a:hover { color: var(--laterite-ink); }
   .pl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 24px; align-items: start; }
-  .pl-thumb { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); border-radius: 2px; }
+  .pl-thumb { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); border-radius: var(--r-md); }
   .pl-thumb-empty { background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, var(--paper-3) 8px 9px); }
   .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
   .pl-thumb:hover :global(img) { transform: scale(1.05); }

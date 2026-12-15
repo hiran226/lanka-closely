@@ -8,6 +8,7 @@ import OfflineSave from '../components/OfflineSave.astro';
 import PlaceStrip from '../components/PlaceStrip.astro';
 import Ornament from '../components/Ornament.astro';
 import PhotoHero from '../components/PhotoHero.astro';
+import LayerTiles from '../components/LayerTiles.astro';
 import { getPlaces } from '../lib/places';
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/photos';
@@ -25,7 +26,7 @@ const pins = allPlaces.map((pl) => {
   return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/places/${pl.slug}/` };
 });
 ---
-<Base image={heroImg}>
+<Base image={heroImg} overlay>
   <PhotoHero k="hero" size="tall" class="home-hero">
     <p class="label hero-label">A field guide to Sri Lanka</p>
     <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
@@ -53,6 +54,8 @@ const pins = allPlaces.map((pl) => {
     <Moonstone />
     <p class="begin-more"><a href="/plates/moonstone/" class="text-link">The full moonstone plate, with the best places to see one →</a></p>
   </section>
+
+  <LayerTiles />
 
   <section class="plates-sec" id="plates" aria-labelledby="plates-h">
     <div class="wrap">
@@ -108,6 +111,7 @@ const pins = allPlaces.map((pl) => {
 </Base>
 
 <style>
+  :global(.overlay-ready) :global(.home-hero) { margin-top: calc(-1 * var(--head-h, 61px)); }
   :global(.home-hero) .hero-title {
     font-size: clamp(3.4rem, 1.2rem + 9.5vw, 10.5rem); line-height: 0.86; letter-spacing: -0.045em; font-weight: 320;
     margin: 14px 0 0; font-variation-settings: 'opsz' 72; max-width: 11ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
@@ -200,6 +204,18 @@ const pins = allPlaces.map((pl) => {
         it.hidden = !show;
         if (show) it.classList.add('is-in');
       });
+    })
+  );
+  // layer tiles and ?layer= links open the plates filtered to that layer
+  const pickLayer = (l: string) => document.querySelector<HTMLButtonElement>(`.chip[data-filter="${l}"]`)?.click();
+  const wanted = new URLSearchParams(location.search).get('layer');
+  if (wanted) pickLayer(wanted);
+  document.querySelectorAll<HTMLAnchorElement>('[data-layer-jump]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      pickLayer(a.dataset.layerJump!);
+      history.replaceState(null, '', `/?layer=${a.dataset.layerJump}#plates`);
+      document.getElementById('plates')?.scrollIntoView({ behavior: 'smooth' });
     })
   );
   // field log summary

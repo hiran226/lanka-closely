@@ -168,10 +168,10 @@ const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
 
   .body-grid { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(40px, 6vw, 72px); align-items: start; }
   .side { display: grid; gap: 22px; position: sticky; top: 84px; }
-  .card { border: 1px solid var(--rule-strong); padding: 18px; background: var(--paper); box-shadow: 6px 6px 0 var(--paper-3); }
+  .card { border: 1px solid var(--rule); padding: 20px; background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow-1); }
   .card h2 { margin: 0 0 10px; }
   .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .finds a { display: flex; flex-direction: column; text-decoration: none; padding: 9px 11px; background: var(--paper-2); border-left: 3px solid var(--layer-c); }
+  .finds a { display: flex; flex-direction: column; text-decoration: none; padding: 10px 12px; background: var(--paper-2); border-left: 3px solid var(--layer-c); border-radius: 4px var(--r-sm) var(--r-sm) 4px; }
   .finds a:hover { background: var(--paper-3); }
   .f-title { font-size: 1.1rem; }
   .f-where { font-size: 0.88rem; color: var(--ink-2); }

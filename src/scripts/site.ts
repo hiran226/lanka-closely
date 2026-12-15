@@ -35,3 +35,15 @@ import { registerSW, initOfflineButtons } from './offline';
 registerSW();
 initOfflineButtons();
 
+
+// Homepage: let the header float over the hero photo until the visitor scrolls
+const head = document.querySelector<HTMLElement>('.site-head[data-top]');
+if (head && document.body.classList.contains('has-overlay')) {
+  const setH = () => document.documentElement.style.setProperty('--head-h', `${head.offsetHeight}px`);
+  setH();
+  addEventListener('resize', setH);
+  document.body.classList.add('overlay-ready');
+  const onScroll = () => head.toggleAttribute('data-top', window.scrollY < 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
