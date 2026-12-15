@@ -38,9 +38,9 @@ sources:
 
 ## The story
 
-Tradition says Buddhism took root here in the 3rd century BCE, under King Devanampiya Tissa. In his reign a cutting of the Bodhi tree, brought by the nun Sangamitta, daughter of the emperor Ashoka, was planted in the royal park. Thuparamaya, the earliest stupa, belongs to the same reign.
+Tradition says Buddhism took root here in the 3rd century BCE, under King Devanampiya Tissa. In his reign [a cutting of the Bodhi tree](/places/sri-maha-bodhi/), brought by the nun Sangamitta, daughter of the emperor Ashoka, was planted in the royal park. Thuparamaya, the earliest stupa, belongs to the same reign.
 
-Later kings built on a colossal scale. Dutugemunu raised Ruwanwelisaya in the 2nd century BCE after his victory over the Chola king Elara, and built the Lovamahapaya, a many-storeyed hall with a bronze-tiled roof. Valagamba began the Abhayagiri stupa in the 1st century BCE, and Mahasena built Jetavanaramaya in the 3rd century CE. Jetavana once stood about 122 metres high.
+Later kings built on a colossal scale. Dutugemunu raised [Ruwanwelisaya](/places/ruwanwelisaya/) in the 2nd century BCE after his victory over the Chola king Elara, and built the Lovamahapaya, a many-storeyed hall with a bronze-tiled roof. Valagamba began the Abhayagiri stupa in the 1st century BCE, and Mahasena built Jetavanaramaya in the 3rd century CE. Jetavana once stood about 122 metres high.
 
 The city's monasteries kept building for centuries: the Samadhi Buddha is usually placed between the 4th and 6th centuries, and the ponds of Kuttam Pokuna perhaps later still. UNESCO inscribed the Sacred City in 1982.
 

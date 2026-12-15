@@ -974,5 +974,77 @@
     "height": 2255,
     "alt": "A long narrow pool edged with stepped brick and stone between lawns, with the Sigiriya rock rising above the trees beyond",
     "caption": "Water gardens, Sigiriya"
+  },
+  "place-ruwanwelisaya": {
+    "file": "photos/place-ruwanwelisaya.jpg",
+    "commonsTitle": "File:Ruwanwelisaya Stupa view2.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruwanwelisaya_Stupa_view2.JPG",
+    "author": "Saqib Qayyum",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 1800,
+    "height": 1350,
+    "alt": "The whole white dome of Ruwanwelisaya with its square harmika and spire, flanked by small white shrines on the paved terrace under a blue sky with clouds",
+    "caption": "Ruwanwelisaya, Anuradhapura"
+  },
+  "place-ruwanwelisaya-2": {
+    "file": "photos/place-ruwanwelisaya-2.jpg",
+    "commonsTitle": "File:Ruwanwelisaya boundary wall.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruwanwelisaya_boundary_wall.jpg",
+    "author": "AKS.9955",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1166,
+    "alt": "A long row of sculpted elephant heads with white tusks forming the boundary wall of Ruwanwelisaya, with the stupa spire and Buddhist flags in the distance",
+    "caption": "The elephant wall, Ruwanwelisaya, Anuradhapura"
+  },
+  "place-sri-maha-bodhi": {
+    "file": "photos/place-sri-maha-bodhi.jpg",
+    "commonsTitle": "File:Bo Tree at Jaya Sri Maha Bodhi.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bo_Tree_at_Jaya_Sri_Maha_Bodhi.jpg",
+    "author": "Uviein",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1013,
+    "alt": "The spreading canopy of the sacred bo tree rising from its upper terrace, enclosed by gilded railings above a white wall, with Buddhist flags among the branches",
+    "caption": "Jaya Sri Maha Bodhi, Anuradhapura"
+  },
+  "place-sri-maha-bodhi-2": {
+    "file": "photos/place-sri-maha-bodhi-2.jpg",
+    "commonsTitle": "File:Anuradhapura Bo Tree at Jaya Sri Maha Bodhi.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anuradhapura_Bo_Tree_at_Jaya_Sri_Maha_Bodhi.jpg",
+    "author": "Pierre André Leclercq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1361,
+    "alt": "Pilgrims' offerings of coloured prayer flags and cloth strips, some inscribed in Sinhala, tied to a bo tree branch prop beside the white terrace wall",
+    "caption": "Offerings at the Jaya Sri Maha Bodhi, Anuradhapura"
+  },
+  "place-dalada-maligawa": {
+    "file": "photos/place-dalada-maligawa.jpg",
+    "commonsTitle": "File:Sacred Tooth Relic Temple.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Tooth_Relic_Temple.jpg",
+    "author": "Philip Nalangan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "width": 1800,
+    "height": 1205,
+    "alt": "The Temple of the Tooth complex seen across Kandy Lake, with the octagonal tower, tiled roofs and a white wave-patterned lakeside wall below forested hills",
+    "caption": "Temple of the Tooth across Kandy Lake"
+  },
+  "place-dalada-maligawa-2": {
+    "file": "photos/place-dalada-maligawa-2.jpg",
+    "commonsTitle": "File:Sacred Tooth Relic Temple 3.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacred_Tooth_Relic_Temple_3.jpg",
+    "author": "Philip Nalangan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "width": 1800,
+    "height": 1205,
+    "alt": "The long white facade of the Temple of the Tooth behind its scalloped walakulu wall with triangular cloud-like crenellations and an ornate lamp post",
+    "caption": "Walakulu wall and facade, Temple of the Tooth, Kandy"
   }
 }

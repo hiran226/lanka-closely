@@ -37,7 +37,7 @@ sources:
 
 ## The story
 
-Kandy grew around the Tooth Relic. Vimaladharmasuriya I completed a two-storey relic house in 1595; it no longer stands. The present Temple of the Tooth was built by Vira Narendra Sinha, expanded by Kirti Sri Rajasinha, and finished off by Sri Vikrama Rajasinha, the last Kandyan king, who added the octagonal Paththirippuwa, the moat and the lake. After 1815 custody of the relic passed to the Maha Sangha, the order of monks.
+Kandy grew around the Tooth Relic. Vimaladharmasuriya I completed a two-storey relic house in 1595; it no longer stands. The present [Temple of the Tooth](/places/dalada-maligawa/) was built by Vira Narendra Sinha, expanded by Kirti Sri Rajasinha, and finished off by Sri Vikrama Rajasinha, the last Kandyan king, who added the octagonal Paththirippuwa, the moat and the lake. After 1815 custody of the relic passed to the Maha Sangha, the order of monks.
 
 Around the temple stand four devales, shrines to the gods Natha, Vishnu, Kataragama and Pattini, regarded as guardians of the kingdom. Their dates are argued over, but the Natha Devale, attributed to Vikramabahu III of Gampola in the 14th century, is the oldest building in the city. UNESCO inscribed the Sacred City of Kandy in 1988.
 
