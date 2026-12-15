@@ -22,7 +22,7 @@ const regionOrder = ['Northern', 'North Central', 'North Western', 'Eastern', 'C
 const regions = regionOrder.filter((r) => places.some((p) => p.region === r));
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'];
 ---
-<Base title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
+<Base back={{ href: "/", label: "Home" }} title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
   <header class="wrap page-head">
     <p class="label">Places · north to south</p>
     <h1>The island, <em>detail by detail.</em></h1>

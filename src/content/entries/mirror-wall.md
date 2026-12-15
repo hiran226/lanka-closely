@@ -6,7 +6,7 @@ nativeLang: "si"
 romanised: "sigiri kurutu gee"
 kicker: "Centuries of visitors left reviews on the wall."
 layer: "Royal"
-period: "5th century CE; verses c. 8th–10th century"
+period: "5th century CE; verses c. 8th to 10th century"
 summary: "A polished plaster wall on Sigiriya's flank, scratched with verses by visitors from about the 8th to 10th centuries. The graffiti that once defaced it are now among the oldest Sinhala poetry we have."
 lookFor:
   - "A smooth, faintly glossy surface along the gallery wall"
@@ -44,7 +44,7 @@ sources:
 
 ## What it meant
 
-Sigiriya is a granite plug rising about 180 to 200 m from the plain, made a royal seat by Kashyapa I, who reigned 477–495 CE. The chronicle says he fled to Sihagiri, walled it and built a lion staircase. The two colossal paws at the final ascent are what remains of that lion: you once climbed in through its mouth.
+Sigiriya is a granite plug rising about 180 to 200 m from the plain, made a royal seat by Kashyapa I, who reigned 477 to 495 CE. The chronicle says he fled to Sihagiri, walled it and built a lion staircase. The two colossal paws at the final ascent are what remains of that lion: you once climbed in through its mouth.
 
 Partway up, the Mirror Wall runs along the rock face: brick masonry finished with highly polished white plaster. Above it, in a sheltered pocket on the western face, are the painted women.
 

@@ -210,3 +210,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   a { text-decoration: none; }
   .field-notes { position: static !important; }
 }
+
+/* smooth cross-page fades in browsers that support view transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

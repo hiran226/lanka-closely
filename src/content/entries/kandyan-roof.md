@@ -52,7 +52,7 @@ The same grammar shapes humbler buildings. A tampita viharaya is a small timber 
 
 It never settled into one style. Gadaladeniya, in the 14th century, blends Sinhala and Dravidian forms. At Embekke Devale the craftsmanship moves into wood, with famed carving on its pillars and brackets.
 
-The Temple of the Tooth shows how a royal building accumulates. Kirti Sri Rajasinha (1747–82) expanded it; Sri Vikrama Rajasinha (1798–1815), the last Kandyan king, added the octagonal Pattirippuwa, originally a royal audience pavilion. The roofline you photograph is the work of several reigns.
+The Temple of the Tooth shows how a royal building accumulates. Kirti Sri Rajasinha (1747 to 1782) expanded it; Sri Vikrama Rajasinha (1798 to 1815), the last Kandyan king, added the octagonal Pattirippuwa, originally a royal audience pavilion. The roofline you photograph is the work of several reigns.
 
 ## Notice this
 

@@ -42,7 +42,7 @@ const pins = [
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;
 const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
 ---
-<Base title={d.name} description={d.blurb} image={ogImage}>
+<Base title={d.name} description={d.blurb} image={ogImage} back={{ href: "/where-to-look/", label: "All places" }}>
   <article class="place-page" data-layer={layers[0] ?? 'Royal'}>
     {shownPhoto ? (
       <PhotoHero k={shownPhoto} size="mid" class="place-hero">
@@ -90,7 +90,7 @@ const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
           <section class="card tips" aria-labelledby="tips-h">
             <h2 id="tips-h" class="label">Before you go</h2>
             <ul>{d.tips.map((t) => <li>{t}</li>)}</ul>
-            <a href="/how-to-look/" class="more-link">Visiting etiquette →</a>
+            <a href="/how-to-look/" class="more-link">Cultural etiquette →</a>
           </section>
         )}
       </aside>

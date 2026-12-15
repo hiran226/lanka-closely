@@ -36,7 +36,7 @@ places:
     best: false
   - placeSlug: "buduruvagala"
     where: "Buduruvagala, near Wellawaya"
-    note: "Seven rock-cut Mahayana figures around a standing Buddha some 15–16 m tall, with traces of stucco and orange paint."
+    note: "Seven rock-cut Mahayana figures around a standing Buddha some 15 to 16 m tall, with traces of stucco and orange paint."
     best: false
 respect:
   - "Never pose with your back to a Buddha image, and don't climb plinths, touch the figures or use them as props."

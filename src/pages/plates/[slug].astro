@@ -36,7 +36,7 @@ for (const p of d.places) {
 }
 const pins = [...pinMap.values()];
 ---
-<Base title={d.title} description={d.summary} image={leadPhoto?.img.src}>
+<Base title={d.title} description={d.summary} image={leadPhoto?.img.src} back={{ href: "/#plates", label: "All plates" }}>
   <article class="plate-page" data-layer={d.layer} data-plate={entry.id} data-total-cues={d.lookFor.length}>
     <header class="wrap plate-head">
       <p class="crumbs label"><a href="/#plates">The plates</a> <span aria-hidden="true">/</span> Plate {no} of {String(total).padStart(2, '0')}</p>
@@ -145,7 +145,7 @@ const pins = [...pinMap.values()];
         <div class="respect-card">
           <h2 id="resp-h" class="label">Looking respectfully</h2>
           <ul>{d.respect.map((r) => <li>{r}</li>)}</ul>
-          <a href="/how-to-look/" class="more-link">The full etiquette notes →</a>
+          <a href="/how-to-look/" class="more-link">Cultural etiquette →</a>
         </div>
       </section>
     )}
