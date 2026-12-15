@@ -23,6 +23,10 @@ function pickFromSrcset(srcset: string, target = 900): string | null {
   return opts[0].u;
 }
 
+function fontUrls(css: string): string[] {
+  return [...css.matchAll(/url\(\s*['"]?(\/[^'")\s]+\.woff2)['"]?\s*\)/g)].map((m) => m[1]);
+}
+
 async function saveAll(onProgress: (done: number, total: number) => void) {
   const { pages } = await fetch('/offline.json', { cache: 'no-store' }).then((r) => r.json());
   const pageCache = await caches.open(PAGES);
@@ -37,11 +41,17 @@ async function saveAll(onProgress: (done: number, total: number) => void) {
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
     doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href^="/"]').forEach((l) => assets.add(l.getAttribute('href')!));
     doc.querySelectorAll<HTMLScriptElement>('script[src^="/"]').forEach((s) => assets.add(s.getAttribute('src')!));
+    doc.querySelectorAll<HTMLLinkElement>('link[rel="preload"][href^="/"]').forEach((l) => assets.add(l.getAttribute('href')!));
+    doc.querySelectorAll('style').forEach((s) => fontUrls(s.textContent || '').forEach((u) => assets.add(u)));
     doc.querySelectorAll('img').forEach((img) => {
       const u = (img.getAttribute('srcset') && pickFromSrcset(img.getAttribute('srcset')!)) || img.getAttribute('src');
       if (u && u.startsWith('/')) assets.add(u);
     });
     onProgress(++done, total + 1);
+  }
+  // self-hosted fonts are referenced from the stylesheets
+  for (const css of [...assets].filter((a) => a.endsWith('.css'))) {
+    try { fontUrls(await (await fetch(css)).text()).forEach((u) => assets.add(u)); } catch {}
   }
   const list = [...assets];
   for (const a of list) {

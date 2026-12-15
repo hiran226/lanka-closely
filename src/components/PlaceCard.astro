@@ -1,0 +1,52 @@
+---
+/* Rounded photo card with a stretched link. Used for nearby places and "where to see it". */
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props {
+  href: string; k?: string; title: string; meta?: string; native?: string; nativeLang?: string; text?: string; badge?: string;
+  sizes?: string; tag?: 'li' | 'div'; level?: 'h3' | 'h2';
+}
+const { href, k, title, meta, native, nativeLang, text, badge, sizes = '(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 30vw', tag = 'li', level = 'h3' } = Astro.props;
+const p = k ? photo(k) : undefined;
+const Tag = tag;
+const H = level;
+---
+<Tag class="pc">
+  <div class="pc-img">
+    {p ? <Image src={p.img} alt={p.credit.alt} widths={[400, 700, 1000]} sizes={sizes} loading="lazy" format="webp" quality={72} /> : <span class="pc-empty" aria-hidden="true"></span>}
+    {badge && <span class="pc-badge">{badge}</span>}
+  </div>
+  <div class="pc-body">
+    {meta && <p class="pc-meta label">{meta}</p>}
+    <H class="pc-title"><a href={href} class="pc-link">{title}</a></H>
+    {native && <p class:list={['pc-native', nativeLang]} lang={nativeLang}>{native}</p>}
+    {text && <p class="pc-text">{text}</p>}
+    <slot />
+  </div>
+</Tag>
+<style>
+  .pc {
+    list-style: none; position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s;
+  }
+  .pc:hover, .pc:focus-within { transform: translateY(-5px); box-shadow: var(--shadow-2); border-color: var(--rule-strong); }
+  .pc-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-3); margin: 8px 8px 0; border-radius: calc(var(--r-lg) - 6px); }
+  .pc-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .pc:hover .pc-img :global(img), .pc:focus-within .pc-img :global(img) { transform: scale(1.06); }
+  .pc-empty { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, var(--paper-2) 0 10px, var(--paper-3) 10px 11px); }
+  .pc-badge {
+    position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: 999px; background: var(--laterite); color: #fff;
+    font-family: var(--f-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em;
+  }
+  .pc-body { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .pc-meta { margin: 0 0 6px; }
+  .pc-title { font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem); line-height: 1.12; letter-spacing: -0.015em; }
+  .pc-link { text-decoration: none; color: inherit; }
+  .pc-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  .pc-link:focus-visible { outline: none; }
+  .pc:has(.pc-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .pc:hover .pc-title { color: var(--laterite-ink); }
+  .pc-native { margin: 2px 0 0; color: var(--ink-3); font-size: 0.95rem; }
+  .pc-text { margin: 10px 0 0; color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+</style>

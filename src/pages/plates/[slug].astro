@@ -1,12 +1,15 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Photo from '../../components/Photo.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
 import Moonstone from '../../components/Moonstone.astro';
 import StupaDiagram from '../../components/StupaDiagram.astro';
 import IslandMap from '../../components/IslandMap.astro';
 import { photo, plateKeys } from '../../lib/photos';
-import { placeMap } from '../../lib/places';
+import { shareImage, abs, metaDescription, ORG } from '../../lib/seo';
+import { placeMap, placeThumbKey } from '../../lib/places';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
@@ -35,48 +38,78 @@ for (const p of d.places) {
   pinMap.get(pl.slug).count++;
 }
 const pins = [...pinMap.values()];
+const allEntries = await getCollection('entries');
+const share = await shareImage(leadPhoto ? lead : undefined);
+const pageUrl = abs(`/plates/${entry.id}/`);
+const mentioned = [...new Map(d.places.map((p) => placeBySlug(p.placeSlug)).filter(Boolean).map((pl) => [pl!.slug, pl!])).values()];
+const schema = {
+  '@type': 'Article',
+  headline: d.title,
+  alternativeHeadline: d.native,
+  description: metaDescription(d.summary, 300),
+  ...(share ? { image: share.url } : {}),
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  inLanguage: 'en-GB',
+  author: ORG,
+  publisher: ORG,
+  about: { '@type': 'Thing', name: d.title },
+  ...(mentioned.length ? { mentions: mentioned.map((pl) => ({ '@type': 'TouristAttraction', name: pl.name, url: abs(`/places/${pl.slug}/`) })) } : {}),
+};
+const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allEntries, (k) => !!photo(k), plateKeys);
 ---
-<Base title={d.title} description={d.summary} image={leadPhoto?.img.src} crumbs={[{ label: "Plates", href: "/#plates" }, { label: d.title }]}>
+<Base title={d.title} description={d.summary} image={share} ogType="article" schema={schema} crumbs={[{ label: "Plates", href: "/#plates" }, { label: d.title }]}>
   <article class="plate-page" data-layer={d.layer} data-plate={entry.id} data-total-cues={d.lookFor.length}>
-    <header class="wrap plate-head">
-      <p class="crumbs label">Plate {no} of {String(total).padStart(2, '0')}</p>
-      <div class="head-grid">
-        <div>
+    {leadPhoto ? (
+      <PhotoHero k={lead} size="tall" class="plate-hero" position={isPortrait ? 'center 35%' : 'center'}>
+        <div class="hero-copy">
+          <p class="eyebrow">Plate {no} of {String(total).padStart(2, '0')}</p>
           <p class={`native ${d.nativeLang}`} lang={d.nativeLang}>{d.native}</p>
           <h1>{d.title}</h1>
           <p class="romanised"><em>{d.romanised}</em></p>
-        </div>
-        <div class="head-meta">
           <p class="kicker">{d.kicker}</p>
-          <dl class="facts">
-            <div><dt class="label">Layer</dt><dd><span class="layer" data-layer={d.layer}>{d.layer}</span></dd></div>
-            <div><dt class="label">Period</dt><dd>{d.period}</dd></div>
-          </dl>
         </div>
-      </div>
-    </header>
+      </PhotoHero>
+    ) : (
+      <header class="wrap plate-head">
+        <p class="eyebrow">Plate {no} of {String(total).padStart(2, '0')}</p>
+        <p class={`native ${d.nativeLang}`} lang={d.nativeLang}>{d.native}</p>
+        <h1>{d.title}</h1>
+        <p class="romanised"><em>{d.romanised}</em></p>
+        <p class="kicker">{d.kicker}</p>
+      </header>
+    )}
 
-    <div class:list={['wrap lead', { portrait: isPortrait }]}>
-      <Photo k={lead} eager sizes={isPortrait ? '(max-width: 760px) 100vw, 45vw' : '(max-width: 1240px) 100vw, 1200px'} widths={[600, 900, 1300, 1800]} />
-      <p class="summary">{d.summary}</p>
+    <div class:list={['wrap intro-wrap', { 'is-over': !!leadPhoto }]}>
+      <div class="intro card-ui">
+        <p class="summary">{d.summary}</p>
+        <dl class="facts">
+          <div><dt class="label">Layer</dt><dd><span class="layer" data-layer={d.layer}>{d.layer}</span></dd></div>
+          <div><dt class="label">Period</dt><dd>{d.period}</dd></div>
+        </dl>
+      </div>
     </div>
 
     <div class="wrap body-grid">
       <aside class="field-notes" aria-labelledby="lookfor-h">
         <div class="notes-card">
-          <h2 id="lookfor-h" class="label">Look for</h2>
-          <ul class="cues">
+          <p class="eyebrow">Field notes</p>
+          <h2 id="lookfor-h" class="notes-h">Look for</h2>
+          <ol class="cues">
             {d.lookFor.map((c, i) => (
               <li>
                 <label>
                   <input type="checkbox" data-cue={i} />
-                  <span class="box" aria-hidden="true" />
+                  <span class="box" aria-hidden="true"><span class="box-n">{i + 1}</span></span>
                   <span class="cue-text">{c}</span>
                 </label>
               </li>
             ))}
-          </ul>
-          <p class="notes-foot"><span data-cue-count>0</span> of {d.lookFor.length} spotted · <span class="muted">saved on this device only</span></p>
+          </ol>
+          <div class="notes-foot">
+            <div class="notes-bar" aria-hidden="true"><span data-cue-bar></span></div>
+            <p><span data-cue-count>0</span> of {d.lookFor.length} spotted · <span class="muted">saved on this device only</span></p>
+          </div>
         </div>
       </aside>
 
@@ -87,33 +120,38 @@ const pins = [...pinMap.values()];
 
     {entry.id === 'moonstone' && (
       <section class="wrap diagram" aria-labelledby="dia-h">
-        <h2 id="dia-h" class="sec-h"><span class="label">Interactive plate</span> Ring by ring</h2>
-        <Moonstone />
+        <div class="diagram-card">
+          <div class="sec-head"><p class="eyebrow">Interactive plate</p><h2 id="dia-h" class="sec-title">Ring by ring</h2></div>
+          <Moonstone />
+        </div>
       </section>
     )}
     {entry.id === 'stupa' && (
       <section class="wrap diagram" aria-labelledby="dia-h">
-        <h2 id="dia-h" class="sec-h"><span class="label">Interactive plate</span> Take one apart</h2>
-        <StupaDiagram />
+        <div class="diagram-card">
+          <div class="sec-head"><p class="eyebrow">Interactive plate</p><h2 id="dia-h" class="sec-title">Take one apart</h2></div>
+          <StupaDiagram />
+        </div>
       </section>
     )}
 
     {more.length > 0 && (
       <section class="wrap more" aria-label="More photographs">
-        <div class:list={['more-grid', `n${more.length}`]}>
-          {more.map((k) => <Photo k={k} sizes="(max-width: 760px) 100vw, 50vw" widths={[500, 800, 1200]} />)}
-        </div>
+        <Gallery keys={more} label={`Photos of the ${d.title.toLowerCase()}`} />
       </section>
     )}
 
     {d.misreadings.length > 0 && (
       <section class="wrap misread" aria-labelledby="mis-h">
-        <h2 id="mis-h" class="sec-h"><span class="label">Correcting the record</span> Common misreadings</h2>
+        <div class="sec-head">
+          <p class="eyebrow">Correcting the record</p>
+          <h2 id="mis-h" class="sec-title">Common misreadings</h2>
+        </div>
         <ol class="mis-list">
           {d.misreadings.map((m) => (
-            <li class="reveal">
-              <p class="myth"><span class="label">You may hear</span><s>{m.myth}</s></p>
-              <p class="truth"><span class="label">Closer to the truth</span>{m.truth}</p>
+            <li class="mis-card reveal">
+              <p class="myth"><span class="mis-tag">You may hear</span><s>{m.myth}</s></p>
+              <p class="truth"><span class="mis-tag">Closer to the truth</span>{m.truth}</p>
             </li>
           ))}
         </ol>
@@ -121,31 +159,34 @@ const pins = [...pinMap.values()];
     )}
 
     <section class="wrap where" aria-labelledby="where-h">
-      <h2 id="where-h" class="sec-h"><span class="label">Field locations</span> Where to see it</h2>
-      <div class="where-grid">
-        <ol class="where-list">
-          {d.places.map((p) => {
-            const pl = placeBySlug(p.placeSlug);
-            return (
-              <li class:list={[{ best: p.best }]}>
-                {p.best && <span class="best label">Best example</span>}
-                <h3>{p.where}</h3>
-                <p class="where-place label">{pl ? <a href={`/places/${pl.slug}/`}>{pl.name}</a> : p.placeSlug}{pl?.region ? ` · ${pl.region}` : ''}</p>
-                <p>{p.note}</p>
-              </li>
-            );
-          })}
-        </ol>
-        <div class="mini-map"><IslandMap pins={pins} small label={`Where to see the ${d.title.toLowerCase()}`} /></div>
+      <div class="sec-head">
+        <p class="eyebrow">Field locations</p>
+        <h2 id="where-h" class="sec-title">Where to see it</h2>
+        <div class="where-map"><IslandMap pins={pins} small label={`Where to see the ${d.title.toLowerCase()}`} /></div>
       </div>
+      <ol class="where-grid">
+        {d.places.map((p) => {
+          const pl = placeBySlug(p.placeSlug);
+          return (
+            <PlaceCard
+              href={pl ? `/places/${pl.slug}/` : '#'}
+              k={pl ? thumbOf(pl) : undefined}
+              meta={pl ? `${pl.name}${pl.region ? ` · ${pl.region}` : ''}` : p.placeSlug}
+              title={p.where}
+              text={p.note}
+              badge={p.best ? '★ Best example' : undefined}
+            />
+          );
+        })}
+      </ol>
     </section>
 
     {d.respect.length > 0 && (
       <section class="wrap respect" aria-labelledby="resp-h">
         <div class="respect-card">
-          <h2 id="resp-h" class="label">Looking respectfully</h2>
+          <h2 id="resp-h" class="eyebrow">Looking respectfully</h2>
           <ul>{d.respect.map((r) => <li>{r}</li>)}</ul>
-          <a href="/how-to-look/" class="more-link">Cultural etiquette →</a>
+          <a href="/how-to-look/" class="text-link">Cultural etiquette</a>
         </div>
       </section>
     )}
@@ -172,95 +213,105 @@ const pins = [...pinMap.values()];
 
 <style>
   .plate-page { --accent: var(--layer-c); }
+  .hero-copy { max-width: 980px; padding-bottom: 40px; }
   .plate-head { padding-top: clamp(28px, 5vw, 64px); }
-  .crumbs a { color: inherit; }
-  .head-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px 48px; align-items: end; margin-top: 18px; padding-bottom: 28px; border-bottom: 1px solid var(--rule-strong); }
-  .native { margin: 0 0 0.1em; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); color: var(--accent); }
-  h1 { font-size: clamp(3rem, 1.6rem + 6vw, 7.2rem); line-height: 0.92; font-weight: 350; letter-spacing: -0.03em; }
+  .native { margin: 18px 0 0.1em; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); color: var(--accent); }
+  h1 { font-size: clamp(3rem, 1.6rem + 6.2vw, 7.6rem); line-height: 0.92; font-weight: 340; letter-spacing: -0.035em; }
   .romanised { margin: 0.4em 0 0; color: var(--ink-3); font-size: 1.15rem; }
-  .kicker { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.65rem); font-style: italic; line-height: 1.25; margin: 0 0 18px; }
-  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; }
-  .facts div { display: contents; }
-  .facts dt { padding-top: 0.3em; }
-  .facts dd { margin: 0; }
+  .kicker { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); font-style: italic; line-height: 1.3; margin: 14px 0 0; max-width: 40ch; }
+  :global(.plate-hero) h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, 0.3); }
+  :global(.plate-hero) .native { color: #f3c77e; }
+  :global(.plate-hero) .romanised { color: var(--on-photo-2); }
+  :global(.plate-hero) .kicker { color: var(--on-photo); }
+  :global(.plate-hero .ph-credit) { bottom: 64px; }
 
-  .lead { margin-top: 28px; }
-  .lead :global(.photo-frame) { aspect-ratio: 16 / 9; }
-  .lead.portrait { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 40px; align-items: end; }
-  .lead.portrait :global(.photo-frame) { aspect-ratio: 3 / 4; }
-  .summary { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.3; max-width: 34ch; margin: 32px 0 0; font-weight: 350; }
-  .lead.portrait .summary { margin: 0 0 40px; }
+  .intro-wrap { position: relative; z-index: 3; margin-top: 28px; }
+  .intro-wrap.is-over { margin-top: -48px; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr); gap: 24px clamp(32px, 5vw, 72px); align-items: center; padding: clamp(24px, 3.4vw, 44px); border-radius: var(--r-xl); box-shadow: var(--shadow-2); }
+  .summary { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.35; margin: 0; font-weight: 360; letter-spacing: -0.01em; }
+  .facts { display: grid; gap: 14px; margin: 0; padding-left: clamp(20px, 3vw, 40px); border-left: 1px solid var(--rule); }
+  .facts div { display: grid; gap: 4px; }
+  .facts dd { margin: 0; font-size: 1.05rem; }
 
-  .body-grid { display: grid; grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.6fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(40px, 6vw, 80px); align-items: start; }
-  .field-notes { position: sticky; top: 84px; }
-  .notes-card { border: 1px solid var(--rule-strong); padding: 18px 18px 14px; background: var(--paper); box-shadow: 6px 6px 0 var(--paper-3); }
-  .notes-card h2 { margin: 0 0 10px; }
-  .cues { list-style: none; margin: 0; padding: 0; }
-  .cues li + li { border-top: 1px dashed var(--rule); }
-  .cues label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 0; cursor: pointer; align-items: start; }
+  .body-grid { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(48px, 7vw, 96px); align-items: start; }
+  .body-grid .prose { max-width: 720px; }
+  .field-notes { position: sticky; top: 96px; }
+  .notes-card { padding: 24px 22px 20px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+  .notes-h { font-size: 2rem; font-weight: 380; font-style: italic; margin: 8px 0 14px; letter-spacing: -0.02em; }
+  .cues { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cues label { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 10px 8px; margin: 0 -8px; cursor: pointer; align-items: start; border-radius: var(--r-sm); transition: background 0.2s; }
+  .cues label:hover { background: var(--paper-2); }
   .cues input { position: absolute; opacity: 0; pointer-events: none; }
-  .box { width: 18px; height: 18px; border: 1.4px solid var(--ink-2); margin-top: 4px; position: relative; transition: background 0.2s; }
+  .box {
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent);
+    font-family: var(--f-ui); font-size: 0.8rem; font-weight: 600; font-variant-numeric: lining-nums; transition: background 0.25s, border-color 0.25s, color 0.25s;
+  }
   .cues input:checked + .box { background: var(--accent); border-color: var(--accent); }
-  .cues input:checked + .box::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .cues input:checked + .box .box-n { opacity: 0; }
+  .cues input:checked + .box::after { content: ''; position: absolute; left: 10.5px; top: 6.5px; width: 6px; height: 11px; border: solid var(--paper-raised); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
   .cues input:focus-visible + .box { outline: 2px solid var(--focus); outline-offset: 2px; }
   .cues input:checked ~ .cue-text { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--accent); }
-  .cue-text { font-size: 0.98rem; line-height: 1.4; }
-  .notes-foot { margin: 10px 0 0; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+  .cue-text { font-size: 0.98rem; line-height: 1.45; padding-top: 4px; }
+  .notes-foot { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .notes-foot p { margin: 8px 0 0; font-family: var(--f-ui); font-size: 0.8rem; color: var(--ink-2); }
+  .notes-bar { height: 5px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
+  .notes-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 0.5s var(--ease); }
   .muted { color: var(--ink-3); }
 
-  .sec-h { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
-  .diagram, .misread, .where, .more { margin-top: clamp(56px, 8vw, 110px); }
-  .diagram { padding-top: 32px; border-top: 1px solid var(--rule-strong); }
+  .diagram, .misread, .where, .more { margin-top: var(--sec-gap); }
+  .diagram-card { padding: clamp(24px, 4.5vw, 64px); background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-xl); box-shadow: var(--shadow-1); }
 
-  .more-grid { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more-grid.n1 { grid-template-columns: minmax(0, 0.7fr); }
-  .more-grid :global(.photo-frame) { aspect-ratio: 4 / 3; }
+  .mis-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .mis-card { display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--rule); background: var(--paper-raised); box-shadow: var(--shadow-1); }
+  .mis-card p { margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; }
+  .mis-tag { font-family: var(--f-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
+  .myth .mis-tag { color: var(--ink-3); }
+  .myth .mis-tag::before { content: '✕'; font-size: 0.8rem; color: var(--laterite); letter-spacing: 0; }
+  .myth s { text-decoration-color: var(--laterite); text-decoration-thickness: 1.5px; color: var(--ink-2); font-size: 1.08rem; }
+  .truth { flex: 1; background: color-mix(in srgb, var(--accent) 9%, var(--paper-raised)); border-top: 1px solid var(--rule); font-size: 1.08rem; }
+  .truth .mis-tag { color: var(--ink); }
+  .truth .mis-tag::before { content: '✓'; font-size: 0.85rem; color: var(--accent); letter-spacing: 0; }
 
-  .mis-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: m; }
-  .mis-list li { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; padding: 22px 0; border-top: 1px solid var(--rule); }
-  .mis-list p { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-  .myth s { text-decoration-color: var(--laterite); text-decoration-thickness: 1.5px; color: var(--ink-2); font-size: 1.1rem; }
-  .truth { font-size: 1.1rem; }
+  .where .sec-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .where .sec-head .eyebrow { grid-column: 1; align-self: end; }
+  .where-map { grid-row: 1 / span 2; grid-column: 2; width: clamp(110px, 12vw, 160px); align-self: end; }
+  .where-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
 
-  .where-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.8fr); gap: 48px; align-items: start; }
-  .where-list { list-style: none; margin: 0; padding: 0; }
-  .where-list li { padding: 20px 0; border-top: 1px solid var(--rule); position: relative; }
-  .where-list h3 { font-size: 1.55rem; }
-  .where-place { margin: 6px 0 8px; }
-  .where-list p:last-child { margin: 0; color: var(--ink-2); max-width: 56ch; }
-  .best { display: inline-block; color: var(--accent); margin-bottom: 6px; }
-  .best::before { content: '★ '; }
-  .where-place a { color: inherit; }
-  .mini-map { max-width: 300px; justify-self: center; width: 100%; position: sticky; top: 90px; }
+  .respect { margin-top: clamp(64px, 8vw, 110px); }
+  .respect-card { background: var(--paper-2); padding: clamp(24px, 4vw, 48px); border-radius: var(--r-xl); border: 1px solid var(--rule); }
+  .respect-card ul { margin: 16px 0 18px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 40px; }
+  .respect-card li { padding-left: 22px; position: relative; }
+  .respect-card li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-  .respect { margin-top: 64px; }
-  .respect-card { background: var(--paper-2); padding: clamp(20px, 3vw, 36px); border-left: 3px solid var(--accent); }
-  .respect-card h2 { margin: 0 0 10px; }
-  .respect-card ul { margin: 0 0 14px; padding-left: 1.1em; }
-  .respect-card li { margin: 4px 0; }
-  .more-link { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
-
-  .sources { margin-top: 48px; }
-  .sources ul { margin: 8px 0 0; padding-left: 1.1em; color: var(--ink-2); font-size: 0.9rem; columns: 2; column-gap: 40px; }
-  .sources li { break-inside: avoid; margin-bottom: 4px; }
+  .sources { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .sources ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--ink-2); font-family: var(--f-ui); font-size: 0.86rem; columns: 2; column-gap: 48px; }
+  .sources li { break-inside: avoid; margin-bottom: 6px; }
 
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 72px; }
-  .pg { display: flex; flex-direction: column; gap: 4px; text-decoration: none; padding: 20px 0; border-top: 2px solid var(--ink); }
+  .pg {
+    display: flex; flex-direction: column; gap: 8px; text-decoration: none; padding: 24px 28px; border-radius: var(--r-lg);
+    background: var(--paper-raised); border: 1px solid var(--rule); box-shadow: var(--shadow-1); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .pg:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); color: inherit; }
   .pg.next { text-align: right; }
-  .pg-t { font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); line-height: 1.05; }
+  .pg-t { font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); line-height: 1.05; letter-spacing: -0.02em; }
   .pg:hover .pg-t { color: var(--laterite-ink); }
 
+  @media (max-width: 1000px) { .where-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 860px) {
-    .head-grid, .lead.portrait, .body-grid, .where-grid, .mis-list li { grid-template-columns: 1fr; }
-    .head-grid { gap: 16px; }
-    .field-notes, .mini-map { position: static; }
-    .lead.portrait .summary { margin: 0; }
-    .mini-map { max-width: 240px; }
+    .intro, .body-grid, .mis-list { grid-template-columns: 1fr; }
+    .facts { padding-left: 0; border-left: 0; padding-top: 18px; border-top: 1px solid var(--rule); grid-template-columns: 1fr 1fr; }
+    .field-notes { position: static; }
     .sources ul { columns: 1; }
-    .more-grid { grid-template-columns: 1fr; }
-    .more-grid.n1 { grid-template-columns: 1fr; }
-    .lead :global(.photo-frame) { aspect-ratio: 4 / 3; }
-    .mis-list li { gap: 12px; }
+    .respect-card ul { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .where-grid { grid-template-columns: 1fr; }
+    .where .sec-head { grid-template-columns: 1fr auto; }
+    .where-map { width: 96px; }
+    .pager { grid-template-columns: 1fr; }
+    .pg.next { text-align: left; }
   }
 </style>
 
@@ -274,7 +325,12 @@ const pins = [...pinMap.values()];
     const log = readLog();
     const saved = new Set(log[id] ?? []);
     boxes.forEach((b) => (b.checked = saved.has(Number(b.dataset.cue))));
-    const update = () => { if (count) count.textContent = String(page.querySelectorAll('input[data-cue]:checked').length); };
+    const bar = page.querySelector<HTMLElement>('[data-cue-bar]');
+    const update = () => {
+      const n = page.querySelectorAll('input[data-cue]:checked').length;
+      if (count) count.textContent = String(n);
+      if (bar) bar.style.width = `${(n / Math.max(1, boxes.length)) * 100}%`;
+    };
     update();
     boxes.forEach((b) =>
       b.addEventListener('change', () => {

@@ -35,15 +35,39 @@ import { registerSW, initOfflineButtons } from './offline';
 registerSW();
 initOfflineButtons();
 
-
-// Homepage: let the header float over the hero photo until the visitor scrolls
-const head = document.querySelector<HTMLElement>('.site-head[data-top]');
-if (head && document.body.classList.contains('has-overlay')) {
-  const setH = () => document.documentElement.style.setProperty('--head-h', `${head.offsetHeight}px`);
-  setH();
-  addEventListener('resize', setH);
-  document.body.classList.add('overlay-ready');
-  const onScroll = () => head.toggleAttribute('data-top', window.scrollY < 40);
+// Header: solid once the page scrolls. On the homepage it floats over the hero photo until then.
+const header = document.querySelector<HTMLElement>('.site-head');
+if (header) {
+  const overlay = document.body.classList.contains('has-overlay') && header.hasAttribute('data-top');
+  if (overlay) {
+    const setH = () => root.style.setProperty('--head-h', `${header.offsetHeight}px`);
+    setH();
+    addEventListener('resize', setH);
+    document.body.classList.add('overlay-ready');
+  }
+  const onScroll = () => {
+    const top = window.scrollY < 24;
+    header.classList.toggle('is-scrolled', !top);
+    if (overlay) header.toggleAttribute('data-top', top);
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+}
+
+// Mobile menu
+const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+const menu = document.querySelector<HTMLElement>('[data-menu]');
+if (menuBtn && menu && header) {
+  const setOpen = (open: boolean, focusBack = false) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    header.classList.toggle('menu-open', open);
+    if (open) menu.querySelector<HTMLAnchorElement>('a')?.focus();
+    else if (focusBack) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => setOpen(menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false, true); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !header.contains(e.target as Node)) setOpen(false); });
+  matchMedia('(min-width: 941px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
 }

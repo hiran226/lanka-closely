@@ -1,26 +1,45 @@
 ---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/noto-serif-sinhala/sinhala-400.css';
+import '@fontsource/noto-serif-sinhala/sinhala-600.css';
+import '@fontsource/noto-serif-tamil/tamil-400.css';
+import '@fontsource/noto-serif-tamil/tamil-600.css';
 import '../styles/global.css';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import sansLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { getCollection } from 'astro:content';
 import OfflineSave from '../components/OfflineSave.astro';
 import LogoMark from '../components/LogoMark.astro';
-import Ornament from '../components/Ornament.astro';
 import QuickSearch from '../components/QuickSearch.astro';
+import { metaDescription, shareImage, abs, ORG, SITE_NAME, type ShareImage } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  /** share image: a ready ShareImage, a URL string, or omitted for the default hero photo */
+  image?: ShareImage | string;
   noindex?: boolean;
+  /** JSON-LD object(s) for this page; @context is added */
+  ogType?: 'website' | 'article';
+  schema?: Record<string, any> | Record<string, any>[];
   crumbs?: { label: string; href?: string }[];
   overlay?: boolean;
 }
 const {
   title,
-  description = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
+  description: rawDescription = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
   image,
   noindex = false,
   crumbs,
   overlay = false,
+  schema,
+  ogType = 'website',
 } = Astro.props;
+const description = metaDescription(rawDescription);
+const share: ShareImage | undefined =
+  typeof image === 'string' ? { url: abs(image), width: 0, height: 0 } : image ?? (await shareImage('hero'));
 const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Detail: a field guide to the island's heritage";
 const path = Astro.url.pathname;
 const nav = [
@@ -30,6 +49,19 @@ const nav = [
   { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
 ];
 const canonical = new URL(path, Astro.site).toString();
+const ldBlocks = [
+  ...(path === '/' ? [
+    { '@type': 'WebSite', name: SITE_NAME, alternateName: 'srilankaindetail.com', url: 'https://srilankaindetail.com/' },
+    ORG,
+  ] : []),
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+].map((b) => ({ '@context': 'https://schema.org', ...b }));
+
+// footer and menu links: every province filter and every plate
+const plates = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
+const placeRegions = new Set((await getCollection('places')).map((p) => p.data.region));
+const provinces = ['Northern', 'North Central', 'North Western', 'Eastern', 'Central', 'Uva', 'Sabaragamuwa', 'Western', 'Southern'].filter((r) => placeRegions.has(r as any));
+const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r)}`;
 ---
 <!doctype html>
 <html lang="en-GB" class="no-js">
@@ -41,32 +73,31 @@ const canonical = new URL(path, Astro.site).toString();
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Sri Lanka in Detail" />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site).toString()} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
-    <meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:locale" content="en_GB" />
+    {share && <meta property="og:image" content={share.url} />}
+    {share && share.width > 0 && <meta property="og:image:width" content={String(share.width)} />}
+    {share && share.height > 0 && <meta property="og:image:height" content={String(share.height)} />}
+    {share?.alt && <meta property="og:image:alt" content={share.alt} />}
+    <meta name="twitter:card" content={share ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {share && <meta name="twitter:image" content={share.url} />}
+    {share?.alt && <meta name="twitter:image:alt" content={share.alt} />}
+    <meta name="theme-color" content="#f4eee3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {noindex && <meta name="robots" content="noindex" />}
-    {path === '/' && (
-      <script type="application/ld+json" set:html={JSON.stringify([
-        { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sri Lanka in Detail', alternateName: 'srilankaindetail.com', url: 'https://srilankaindetail.com/' },
-        { '@context': 'https://schema.org', '@type': 'Organization', name: 'Sri Lanka in Detail', url: 'https://srilankaindetail.com/', logo: 'https://srilankaindetail.com/logo.png' },
-      ])} />
-    )}
+    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
+    {ldBlocks.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ldBlocks.length === 1 ? ldBlocks[0] : ldBlocks)} />}
     <meta name="google-site-verification" content="z3ai35IuMVA-oTRwrksXyqF0P3wjNxdvcs17Vsmoszg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Noto+Serif+Sinhala:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&display=swap"
-    />
     <script is:inline>
       document.documentElement.classList.remove('no-js');
       try {
@@ -78,24 +109,45 @@ const canonical = new URL(path, Astro.site).toString();
   <body class:list={[overlay && 'has-overlay']}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head" data-top={overlay ? '' : undefined}>
-      <div class="wrap head-inner">
-        <a href="/" class="brand" aria-label="Sri Lanka in Detail home page">
-          <LogoMark class="brand-mark" />
-          <span class="brand-word">Sri Lanka <em>in Detail</em></span>
-        </a>
-        <nav aria-label="Main" class="nav">
-          <ul>
-            {nav.map((n) => (
-              <li>
-                <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <QuickSearch />
-        <button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4Z" fill="currentColor"/></svg>
-        </button>
+      <div class="head-shell">
+        <div class="head-bar">
+          <a href="/" class="brand" aria-label="Sri Lanka in Detail home page">
+            <LogoMark class="brand-mark" />
+            <span class="brand-word">Sri Lanka <em>in Detail</em></span>
+          </a>
+          <nav aria-label="Main" class="nav">
+            <ul>
+              {nav.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="head-actions">
+            <QuickSearch />
+            <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4Z" fill="currentColor"/></svg>
+            </button>
+            <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>
+              <span class="visually-hidden">Menu</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path class="mb-a" d="M3.5 6.5h13" /><path class="mb-b" d="M3.5 13.5h13" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="menu-panel" id="site-menu" data-menu hidden>
+          <nav aria-label="Menu">
+            <ul class="menu-main">
+              {nav.map((n) => (
+                <li><a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a></li>
+              ))}
+            </ul>
+            <p class="label menu-sub">Places by province</p>
+            <ul class="menu-prov">
+              {provinces.map((r) => <li><a href={provHref(r)}>{r}</a></li>)}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 
@@ -122,26 +174,43 @@ const canonical = new URL(path, Astro.site).toString();
     </main>
 
     <footer class="site-foot">
-      <div class="wrap foot-orn"><Ornament /></div>
-      <div class="wrap foot-inner">
+      <div class="wrap foot-top">
         <div class="foot-brand">
           <p class="foot-title"><LogoMark class="foot-mark" /><span>Sri Lanka <em>in Detail</em></span></p>
           <p class="foot-line">A field guide to the details that make Sri Lanka's places legible. Look through it before you go; open it when you're standing there.</p>
           <OfflineSave variant="inline" />
         </div>
-        <div class="foot-cols">
-          <ul>
-            <li><a href="/">The plates</a></li>
-            <li><a href="/where-to-look/">Places and map</a></li>
-            <li><a href="/how-to-look/">Cultural etiquette</a></li>
-            <li><a href="/about/">About &amp; sources</a></li>
-            <li><a href="/about/#credits">Image credits</a></li>
-          </ul>
-          <p class="foot-note">
-            A personal, non-commercial project. Most photographs come from Wikimedia Commons under the licences credited on each page; the rest are our own.
-            Facts are sourced; interpretations that scholars dispute are marked as such.
-          </p>
-        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <div class="foot-col">
+            <p class="foot-h">Explore</p>
+            <ul>
+              <li><a href="/">The plates</a></li>
+              <li><a href="/where-to-look/">Places and map</a></li>
+              <li><a href="/how-to-look/">Cultural etiquette</a></li>
+              <li><a href="/about/">About &amp; sources</a></li>
+              <li><a href="/about/#credits">Image credits</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <p class="foot-h">Provinces</p>
+            <ul>
+              {provinces.map((r) => <li><a href={provHref(r)}>{r}</a></li>)}
+            </ul>
+          </div>
+          <div class="foot-col foot-plates">
+            <p class="foot-h">Plates</p>
+            <ul>
+              {plates.map((e) => <li><a href={`/plates/${e.id}/`}>{e.data.title}</a></li>)}
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="wrap foot-bottom">
+        <p class="foot-note">
+          A personal, non-commercial project. Most photographs come from Wikimedia Commons under the licences credited on each page; the rest are our own.
+          Facts are sourced; interpretations that scholars dispute are marked as such.
+        </p>
+        <a href="#main" class="foot-top-link">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
 
@@ -152,93 +221,146 @@ const canonical = new URL(path, Astro.site).toString();
 </html>
 
 <style>
-  .site-head {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(1.2) blur(10px);
-    -webkit-backdrop-filter: saturate(1.2) blur(10px);
-    border-bottom: 1px solid var(--rule);
+  /* ---------- floating header ---------- */
+  .site-head { position: sticky; top: 0; z-index: 60; padding: 10px var(--gutter) 0; }
+  .head-shell { max-width: calc(var(--wrap) + 24px); margin: 0 auto; position: relative; }
+  .head-bar {
+    display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); min-height: 60px; padding: 0 10px 0 18px;
+    border-radius: 999px; border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper-raised) 76%, transparent);
+    backdrop-filter: saturate(1.3) blur(14px); -webkit-backdrop-filter: saturate(1.3) blur(14px);
+    transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, color 0.35s;
   }
-  .head-inner { display: flex; align-items: center; gap: 24px; min-height: 60px; }
-  .head-inner :global(.qs-btn) { margin-left: -8px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-  .brand :global(.brand-mark) { width: 30px; height: 30px; color: var(--laterite); flex: none; }
-  .brand-word { font-family: var(--f-display); font-size: 1.28rem; letter-spacing: -0.01em; white-space: nowrap; }
+  .site-head.is-scrolled .head-bar, .site-head.menu-open .head-bar {
+    background: color-mix(in srgb, var(--paper-raised) 94%, transparent); box-shadow: var(--shadow-head);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand :global(.brand-mark) { width: 30px; height: 30px; color: var(--laterite); flex: none; transition: transform 0.4s var(--ease); }
+  .brand:hover :global(.brand-mark) { transform: rotate(-8deg); }
+  .brand:hover { color: inherit; }
+  .brand-word { font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -0.015em; white-space: nowrap; line-height: 1; }
   .brand-word em { font-style: italic; }
   .nav { margin-left: auto; }
-  .nav ul { list-style: none; display: flex; gap: clamp(14px, 2.4vw, 30px); margin: 0; padding: 0; }
+  .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
   .nav a {
-    font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-    text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 1px solid transparent;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    font-family: var(--f-ui); font-size: 0.9rem; font-weight: 500; text-decoration: none; color: var(--ink-2); white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
   }
-  .nav a:hover { color: var(--ink); }
-  .nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--laterite); }
-  .theme-btn {
+  .nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .nav a[aria-current='page'] { color: var(--ink); background: color-mix(in srgb, var(--laterite) 13%, transparent); }
+  .head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .icon-btn {
     appearance: none; border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
-    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none;
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
-  .theme-btn svg { width: 16px; }
-  .theme-btn:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .icon-btn:hover { color: var(--ink); border-color: var(--rule-strong); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .menu-btn { display: none; }
+  .menu-btn svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform 0.3s var(--ease); transform-origin: 10px 10px; }
+  .menu-btn[aria-expanded='true'] .mb-a { transform: translateY(3.5px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .mb-b { transform: translateY(-3.5px) rotate(-45deg); }
 
-  @media (max-width: 760px) {
-    .head-inner { flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
-    .brand { order: 1; }
-    .head-inner :global(.qs-btn) { order: 2; margin-left: auto; }
-    .theme-btn { order: 2; }
-    .nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav ul { gap: 22px; padding: 6px 0 8px; }
-    .nav a { white-space: nowrap; display: inline-block; padding: 6px 0; }
+  .menu-panel {
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px); padding: 18px 20px 22px;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-2);
+    max-height: calc(100svh - 96px); overflow-y: auto;
+  }
+  .menu-panel:not([hidden]) { animation: menu-in 0.28s var(--ease); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+  .menu-main { list-style: none; margin: 0; padding: 0; }
+  .menu-main a {
+    display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid var(--rule);
+    font-family: var(--f-display); font-size: 1.6rem; line-height: 1.15; text-decoration: none; color: var(--ink);
+  }
+  .menu-main a::after { content: '→'; font-family: var(--f-ui); font-size: 1rem; color: var(--ink-3); }
+  .menu-main a[aria-current='page'] { color: var(--laterite-ink); }
+  .menu-sub { margin: 20px 0 10px; }
+  .menu-prov { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .menu-prov a {
+    display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule);
+    font-family: var(--f-ui); font-size: 0.86rem; text-decoration: none; color: var(--ink-2); background: var(--paper);
   }
 
-  .site-foot { border-top: 1px solid var(--rule); margin-top: clamp(64px, 10vw, 140px); padding: 48px 0 64px; background: var(--paper-2); }
-  .foot-orn { margin: -8px auto 40px; }
-  .foot-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
-  .foot-title { font-family: var(--f-display); font-size: 1.9rem; margin: 0 0 0.3em; }
-  .foot-title em { font-style: italic; }
-  .foot-title { display: flex; align-items: center; gap: 12px; }
-  .foot-title :global(.foot-mark) { width: 40px; height: 40px; color: var(--laterite); flex: none; }
-  .foot-line { color: var(--ink-2); max-width: 36ch; }
-  .foot-cols { display: grid; grid-template-columns: auto 1fr; gap: 32px; }
-  .foot-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .foot-cols a { text-decoration: none; }
-  .foot-cols a:hover { text-decoration: underline; }
-  .foot-note { color: var(--ink-3); font-size: 0.86rem; margin: 0; max-width: 46ch; }
-  @media (max-width: 760px) {
-    .foot-inner, .foot-cols { grid-template-columns: 1fr; gap: 24px; }
+  @media (max-width: 940px) {
+    .nav { display: none; }
+    .menu-btn { display: grid; }
+    .head-actions { margin-left: auto; }
   }
-  .crumbbar { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  @media (max-width: 480px) {
+    .site-head { padding: 8px 10px 0; }
+    .head-bar { min-height: 56px; padding: 0 6px 0 14px; gap: 8px; }
+    .brand-word { font-size: 1.12rem; }
+    .brand :global(.brand-mark) { width: 26px; height: 26px; }
+    .icon-btn { width: 38px; height: 38px; }
+    .head-actions { gap: 4px; }
+  }
+  @media (min-width: 941px) { .menu-panel { display: none; } }
+
+  /* homepage: header floats over the photo until you scroll */
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .head-bar {
+    background: transparent; border-color: rgba(247, 241, 230, 0.22); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+  }
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .brand,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .icon-btn,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) :global(.qs-btn) { color: var(--on-photo); }
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .brand :global(.brand-mark) { color: var(--on-photo-accent); }
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .icon-btn,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) :global(.qs-btn) { border-color: rgba(247, 241, 230, 0.35); background: rgba(20, 16, 12, 0.15); }
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a:hover { background: rgba(247, 241, 230, 0.14); }
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a[aria-current='page'] { background: rgba(247, 241, 230, 0.18); }
+
+  /* ---------- breadcrumbs ---------- */
+  .crumbbar { position: relative; z-index: 2; }
   .crumb-list {
-    list-style: none; margin: 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 2px;
-    padding-top: 10px; padding-bottom: 10px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
+    list-style: none; margin: 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 2px;
+    padding-top: 14px; padding-bottom: 6px; font-family: var(--f-ui); font-size: 0.84rem; font-weight: 500;
   }
   .crumb-list li { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
   .crumb-list a, .crumb-list [aria-current] {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; text-decoration: none; white-space: nowrap;
   }
-  .crumb-list li:first-child a { padding-left: 0; }
   .crumb-list a { color: var(--ink-3); transition: color 0.2s, background 0.2s; }
-  .crumb-list a:hover { color: var(--ink); background: var(--paper-3); }
-  .crumb-list li:first-child a:hover { padding-left: 8px; margin-left: -8px; }
+  .crumb-list a:hover { color: var(--ink); background: var(--paper-2); }
+  .crumb-list li:first-child a { margin-left: -9px; }
   .crumb-list [aria-current] { color: var(--ink); overflow: hidden; text-overflow: ellipsis; max-width: 60vw; display: block; }
-  .crumb-home svg { width: 14px; height: 14px; }
-  .crumb-sep { width: 12px; height: 12px; color: var(--laterite); opacity: 0.7; flex: none; }
+  .crumb-home svg { width: 15px; height: 15px; }
+  .crumb-sep { width: 12px; height: 12px; color: var(--ink-3); opacity: 0.6; flex: none; }
   @media print { .crumbbar { display: none !important; } }
-  /* homepage: header floats over the photo until you scroll */
-  :global(.has-overlay) .site-head { transition: background 0.35s, border-color 0.35s, color 0.35s; }
-  :global(.overlay-ready) .site-head[data-top] {
-    background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    --paper: #1d1915; --paper-2: #26211c; --paper-3: #332c25; --paper-raised: #26211c;
+    --ink: #f0e8da; --ink-2: #cdc0ac; --ink-3: #a99b85; --rule: rgba(240, 232, 218, 0.12); --rule-strong: rgba(240, 232, 218, 0.34);
+    --laterite: #e4875f; --laterite-ink: #ec9673; --ochre: #d9a74b; --focus: #ec9673;
+    color-scheme: dark;
+    margin-top: var(--sec-gap); background: var(--night); color: var(--ink); border-top: 1px solid rgba(240, 232, 218, 0.08);
+    padding: clamp(56px, 7vw, 96px) 0 28px; border-radius: var(--r-xl) var(--r-xl) 0 0;
   }
-  :global(.overlay-ready) .site-head[data-top] .brand,
-  :global(.overlay-ready) .site-head[data-top] .nav a,
-  :global(.overlay-ready) .site-head[data-top] .theme-btn,
-  :global(.overlay-ready) .site-head[data-top] :global(.qs-btn) { color: #f6efe2; }
-  :global(.overlay-ready) .site-head[data-top] .brand :global(.brand-mark) { color: #f0a37f; }
-  :global(.overlay-ready) .site-head[data-top] .theme-btn,
-  :global(.overlay-ready) .site-head[data-top] :global(.qs-btn) { border-color: rgba(246, 239, 226, 0.4); }
-  :global(.overlay-ready) .site-head[data-top] .nav a[aria-current='page'] { border-bottom-color: #f0a37f; }
-  :global(.overlay-ready) .site-head[data-top]::before {
-    content: ''; position: absolute; inset: 0 0 -40px; z-index: -1; pointer-events: none;
-    background: linear-gradient(180deg, rgba(12, 10, 8, 0.5), transparent);
+  .foot-top { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); gap: 48px clamp(40px, 6vw, 96px); }
+  .foot-title { font-family: var(--f-display); font-size: 2rem; margin: 0 0 0.5em; display: flex; align-items: center; gap: 12px; line-height: 1; }
+  .foot-title em { font-style: italic; }
+  .foot-title :global(.foot-mark) { width: 40px; height: 40px; color: var(--laterite); flex: none; }
+  .foot-line { color: var(--ink-2); max-width: 36ch; margin-bottom: 22px; }
+  .foot-nav { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 32px; }
+  .foot-h { font-family: var(--f-ui); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite-ink); margin: 0 0 14px; }
+  .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .foot-plates ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .foot-col a { display: inline-block; padding: 4px 0; font-family: var(--f-ui); font-size: 0.92rem; color: var(--ink-2); text-decoration: none; transition: color 0.2s; }
+  .foot-col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: clamp(48px, 6vw, 72px); padding-top: 24px; border-top: 1px solid var(--rule); }
+  .foot-note { color: var(--ink-3); font-family: var(--f-ui); font-size: 0.82rem; margin: 0; max-width: 72ch; line-height: 1.55; }
+  .foot-top-link { font-family: var(--f-ui); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  .foot-top-link:hover { color: var(--ink); }
+  @media (max-width: 1000px) {
+    .foot-top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .foot-nav { grid-template-columns: 1fr 1fr; }
+    .foot-plates { grid-column: 1 / -1; }
+    .foot-bottom { flex-direction: column; align-items: start; }
+    .site-foot { border-radius: var(--r-lg) var(--r-lg) 0 0; }
   }
 </style>

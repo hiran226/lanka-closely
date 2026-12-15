@@ -5,7 +5,7 @@ const { variant = 'block' } = Astro.props;
 <div class:list={['offline', variant]} data-offline>
   {variant === 'block' && (
     <div class="off-text">
-      <p class="label">Take it with you</p>
+      <p class="eyebrow">Take it with you</p>
       <h2>Phone signal fades at the ruins. <em>This guide doesn't have to.</em></h2>
       <p>Save every plate, the map and the etiquette notes to this phone before you set off. It takes a few megabytes, and you can still tick off details when you're offline.</p>
     </div>
@@ -20,26 +20,34 @@ const { variant = 'block' } = Astro.props;
 </div>
 <style>
   .offline.block {
-    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 56px; align-items: end;
-    padding: clamp(24px, 4vw, 48px); background: #24304a; color: #f3ecdf;
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px 64px; align-items: end;
+    padding: clamp(32px, 5vw, 72px); background: #222c44; color: #f4eee3; border-radius: var(--r-xl);
   }
-  .offline.block .label { color: rgba(243, 236, 223, 0.62); }
-  .off-text h2 { font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); font-weight: 340; margin: 10px 0 14px; }
-  .off-text h2 em { color: #e0b25a; }
-  .off-text p:last-child { margin: 0; color: rgba(243, 236, 223, 0.82); max-width: 50ch; }
+  .offline.block::before {
+    content: ''; position: absolute; z-index: -1; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
+    border: 1px solid rgba(244, 238, 227, 0.12); box-shadow: 0 0 0 40px rgba(244, 238, 227, 0.03), 0 0 0 90px rgba(244, 238, 227, 0.025), 0 0 0 150px rgba(244, 238, 227, 0.02);
+  }
+  .offline.block .eyebrow { color: #e9bd6a; }
+  .off-text h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); font-weight: 340; letter-spacing: -0.025em; margin: 14px 0 16px; }
+  .off-text h2 em { color: #e9bd6a; }
+  .off-text p:last-child { margin: 0; color: rgba(244, 238, 227, 0.84); max-width: 50ch; }
   .off-btn {
-    appearance: none; display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
-    font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 13px 20px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 1px;
+    appearance: none; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 46px;
+    font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600;
+    padding: 0 22px; border: 1px solid var(--rule-strong); background: transparent; color: inherit; border-radius: 999px;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
   }
-  .off-btn svg { width: 16px; }
-  .block .off-btn { background: #f3ecdf; color: #1d1814; border-color: #f3ecdf; }
+  .off-btn svg { width: 17px; }
+  .block .off-action { justify-self: end; }
+  .block .off-btn { background: #f4eee3; color: #1d1814; border-color: #f4eee3; min-height: 52px; padding: 0 28px; font-size: 0.95rem; }
   .off-btn:hover:not(:disabled) { background: var(--laterite); border-color: var(--laterite); color: #fff; }
+  .block .off-btn:hover:not(:disabled) { background: #e4875f; border-color: #e4875f; color: #1d1814; }
   .off-btn:disabled { opacity: 0.6; cursor: progress; }
-  .off-status { margin: 10px 0 0; font-size: 0.86rem; min-height: 1.3em; }
-  .block .off-status { color: rgba(243, 236, 223, 0.8); }
-  .block.is-saved .off-status::before { color: #e0b25a; }
+  .off-status { margin: 10px 0 0; font-family: var(--f-ui); font-size: 0.86rem; min-height: 1.3em; }
+  .block .off-status { color: rgba(244, 238, 227, 0.82); }
+  .block.is-saved .off-status::before { color: #e9bd6a; }
   .is-saved .off-status::before { content: '✓ '; color: var(--ochre); }
   .inline .off-status { color: var(--ink-3); font-size: 0.8rem; }
-  @media (max-width: 760px) { .offline.block { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .offline.block { grid-template-columns: 1fr; } .block .off-action { justify-self: start; } }
 </style>

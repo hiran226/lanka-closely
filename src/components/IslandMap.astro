@@ -1,7 +1,7 @@
 ---
 import shapes from './map-shapes.svg.txt?raw';
 import { toPct } from '../lib/places';
-export interface Pin { slug: string; name: string; lat: number; lon: number; layers: string[]; count: number; href?: string }
+export interface Pin { slug: string; name: string; lat: number; lon: number; layers: string[]; count: number; href?: string; region?: string }
 interface Props { pins: Pin[]; label?: string; small?: boolean }
 const { pins, label = 'Map of Sri Lanka showing where to see each detail', small = false } = Astro.props;
 // label placement to avoid collisions in the crowded Cultural Triangle; others show on hover
@@ -18,7 +18,7 @@ const side: Record<string, 'l' | 'r'> = {
     {pins.map((p) => {
       const { x, y } = toPct(p.lat, p.lon);
       return (
-        <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? 'r'} data-quiet={side[p.slug] ? undefined : ''}>
+        <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-region={p.region} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? 'r'} data-quiet={side[p.slug] ? undefined : ''}>
           <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={p.count ? `${p.name}: ${p.count} detail${p.count === 1 ? '' : 's'}` : p.name}>
             <span class="dot" />
             <span class="pin-label">{p.name.replace(/ \(.+\)$/, '')}</span>
@@ -31,7 +31,7 @@ const side: Record<string, 'l' | 'r'> = {
 <style>
   .island { position: relative; aspect-ratio: 1013.447 / 1412.572; width: 100%; }
   .island svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .island :global(.m-land) { fill: var(--paper-2); }
+  .island :global(.m-land) { fill: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
   .island :global(.m-other) { fill: var(--paper-3); }
   .island :global(.m-water) { fill: var(--paper); stroke: var(--rule-strong); stroke-width: 1.6; }
   .island :global(.m-river) { fill: none; stroke: color-mix(in srgb, var(--layer-water) 40%, transparent); stroke-width: 1.2; }
@@ -50,14 +50,16 @@ const side: Record<string, 'l' | 'r'> = {
   }
   .pin-label {
     position: absolute; top: 50%; transform: translateY(-50%); left: 100%;
-    font-family: var(--f-mono); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
-    background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 1px 5px; white-space: nowrap; pointer-events: none;
+    font-family: var(--f-ui); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+    background: color-mix(in srgb, var(--paper-raised) 92%, transparent); padding: 2px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); margin: 0 2px;
   }
   [data-side='l'] .pin-label { left: auto; right: 100%; }
   [data-quiet] .pin-label { opacity: 0; transition: opacity 0.2s; }
   .pin a:hover .pin-label, .pin a:focus-visible .pin-label, .pin.is-active .pin-label { opacity: 1; }
   .pin a:hover .dot, .pin.is-active .dot { transform: scale(1.35); }
   .pin.is-active .pin-label { background: var(--ink); color: var(--paper); }
+  .pin { transition: opacity 0.3s; }
   .pin.is-dim { opacity: 0.2; }
   .small .pin-label { display: none; }
   .small .pin a { pointer-events: none; }

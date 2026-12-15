@@ -10,182 +10,200 @@ import Ornament from '../components/Ornament.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import LayerTiles from '../components/LayerTiles.astro';
 import { getPlaces } from '../lib/places';
-import { getImage } from 'astro:assets';
-import { photo } from '../lib/photos';
+import { abs } from '../lib/seo';
 
-const hero = photo('hero');
-const heroImg = hero ? (await getImage({ src: hero.img, width: 1200, format: 'jpg' })).src : undefined;
 
 const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
+const schema = {
+  '@type': 'ItemList',
+  name: 'The plates',
+  numberOfItems: entries.length,
+  itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: abs(`/plates/${e.id}/`) })),
+};
 const totalCues = entries.reduce((n, e) => n + e.data.lookFor.length, 0);
 
 const allPlaces = await getPlaces();
 const pins = allPlaces.map((pl) => {
   const es = entries.filter((e) => e.data.places.some((p) => p.placeSlug === pl.slug));
-  return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/places/${pl.slug}/` };
+  return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, region: pl.region, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: `/places/${pl.slug}/` };
 });
 ---
-<Base image={heroImg} overlay>
-  <PhotoHero k="hero" size="tall" class="home-hero">
-    <p class="label hero-label">A field guide to Sri Lanka</p>
-    <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
-    <div class="hero-sub">
+<Base schema={schema} overlay>
+  <PhotoHero k="hero" size="full" class="home-hero">
+    <div class="hero-copy">
+      <p class="eyebrow hero-label">A field guide to Sri Lanka</p>
+      <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
       <p class="lede">Guidebooks tell you where to go in Sri Lanka. This one shows you what you're looking at when you get there: the carved thresholds, guardian stones, brick mountains, ancient tanks, painted towers and quiet details that repeat across the island, and what they meant to the people who made them.</p>
-      <p class="hero-links"><a href="#plates" class="btn btn-light">Browse the plates</a> <a href="/where-to-look/" class="btn btn-ghost">Explore the places</a></p>
+      <button type="button" class="hero-search" data-qs-open aria-label="Search plates and places">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="hs-text"><span class="hs-long">Search plates and places: moonstone, Kandy, fort…</span><span class="hs-short">Search plates and places</span></span>
+        <kbd class="hs-kbd">/</kbd>
+      </button>
+      <p class="hero-links">
+        <a href="#plates" class="btn btn-light">Browse the plates <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/where-to-look/" class="btn btn-ghost">Explore the places</a>
+      </p>
     </div>
   </PhotoHero>
 
-  <section class="stats" aria-label="The guide in numbers">
-    <div class="wrap stats-inner">
-      <a href="#plates" class="stat"><span class="stat-n">{entries.length}</span><span class="label">plates, details that recur across the island</span></a>
-      <a href="/where-to-look/" class="stat"><span class="stat-n">{pins.length}</span><span class="label">places, each with its own page</span></a>
-      <a href="/where-to-look/" class="stat"><span class="stat-n">{new Set(allPlaces.map((p) => p.region)).size}</span><span class="label">provinces, Jaffna to the deep south</span></a>
-      <a href="#plates" class="stat"><span class="stat-n">{layers.length}</span><span class="label">layers of history: Buddhist, Hindu, Muslim, royal, water, colonial, tea</span></a>
+  <section class="wrap stats" aria-label="The guide in numbers">
+    <div class="stats-inner card-ui">
+      <a href="#plates" class="stat"><span class="stat-n">{entries.length}</span><span class="stat-l">plates, details that recur across the island</span></a>
+      <a href="/where-to-look/" class="stat"><span class="stat-n">{pins.length}</span><span class="stat-l">places, each with its own page</span></a>
+      <a href="/where-to-look/" class="stat"><span class="stat-n">{new Set(allPlaces.map((p) => p.region)).size}</span><span class="stat-l">provinces, Jaffna to the deep south</span></a>
+      <a href="#plates" class="stat"><span class="stat-n">{layers.length}</span><span class="stat-l">layers of history: Buddhist, Hindu, Muslim, royal, water, colonial, tea</span></a>
     </div>
-  </section>
-
-  <section class="wrap begin" id="begin" aria-labelledby="begin-h">
-    <div class="begin-head">
-      <p class="label">Plate 01 · a first lesson</p>
-      <h2 id="begin-h">Every staircase begins with a&nbsp;lesson.</h2>
-      <p class="begin-intro">At the foot of the steps into an ancient shrine you'll find a carved half-moon: the <em>sandakada pahana</em>, or moonstone. Most visitors photograph it and walk on. Look closer instead, ring by ring from the outside in, the way your feet approach it.</p>
-    </div>
-    <Moonstone />
-    <p class="begin-more"><a href="/plates/moonstone/" class="text-link">The full moonstone plate, with the best places to see one →</a></p>
   </section>
 
   <LayerTiles />
 
   <section class="plates-sec" id="plates" aria-labelledby="plates-h">
     <div class="wrap">
-      <div class="plates-head">
-        <h2 id="plates-h">The plates</h2>
-        <p>{entries.length} details that recur across the island. Each plate covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
+      <div class="sec-head">
+        <p class="eyebrow">The field guide</p>
+        <h2 id="plates-h" class="sec-title">The plates</h2>
+        <p class="sec-intro">{entries.length} details that recur across the island. Each plate covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
       </div>
-      <div class="filters" role="group" aria-label="Filter plates by layer">
+      <div class="filters chip-row scroll-x" role="group" aria-label="Filter plates by layer">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
         {layers.map((l) => (
           <button type="button" class="chip" data-filter={l} aria-pressed="false"><span class="layer" data-layer={l}>{l}</span></button>
         ))}
       </div>
       <ul class="plate-grid">
-        {entries.map((e, i) => <PlateCard entry={e} eager={i < 3} />)}
+        {entries.map((e, i) => <PlateCard entry={e} eager={false} />)}
       </ul>
     </div>
   </section>
 
-  <PlaceStrip />
+  <PlaceStrip>
+    <div class="wrap">
+      <section class="map-teaser" aria-labelledby="map-h">
+        <div class="mt-text">
+          <p class="eyebrow">Where to look</p>
+          <h2 id="map-h">{pins.length} places, from Jaffna to Galle.</h2>
+          <p>Every place has its own page: the story, the details to find there, and how to visit with respect. The map pulls them together, so you can see what's worth noticing on a route you've already planned.</p>
+          <p><a href="/where-to-look/" class="btn">Open the map <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+          <div class="log" data-log hidden>
+            <p class="label">Your field log</p>
+            <p class="log-line"><strong data-log-n>0</strong> of {totalCues} details spotted, across <span data-log-p>0</span> plates.</p>
+            <div class="log-bar"><span data-log-bar style="width:0%"></span></div>
+            <p class="log-note">Kept in this browser only. Tick details off on each plate as you find them.</p>
+          </div>
+        </div>
+        <div class="mt-map"><IslandMap pins={pins} /></div>
+      </section>
+    </div>
+  </PlaceStrip>
 
-  <div class="wrap orn-gap"><Ornament /></div>
+  <section class="wrap begin" id="begin" aria-labelledby="begin-h">
+    <div class="begin-card">
+      <div class="sec-head begin-head">
+        <p class="eyebrow">Plate 01 · a first lesson</p>
+        <h2 id="begin-h" class="sec-title">Every staircase begins with a&nbsp;lesson.</h2>
+        <p class="sec-intro">At the foot of the steps into an ancient shrine you'll find a carved half-moon: the <em>sandakada pahana</em>, or moonstone. Most visitors photograph it and walk on. Look closer instead, ring by ring from the outside in, the way your feet approach it.</p>
+      </div>
+      <Moonstone />
+      <p class="begin-more"><a href="/plates/moonstone/" class="text-link">The full moonstone plate, with the best places to see one</a></p>
+    </div>
+  </section>
 
   <section class="wrap why" aria-labelledby="why-h">
-    <blockquote class="reveal">
-      <p>“…otherwise all you see is brick and stone.”</p>
-      <footer class="label">A visitor's review of Anuradhapura, Tripadvisor</footer>
-    </blockquote>
-    <div class="why-text reveal">
-      <h2 id="why-h" class="label">Why this guide exists</h2>
-      <p>Sri Lanka's travel websites are organised by place: what to see in Kandy, or ten things to do in Galle. Interpretation is left to signboards and hired guides, and studies of visitors at the ancient cities keep finding the same gap. People enjoy these sites more when they understand them.</p>
-      <p>So this guide is organised by <em>detail</em>. Learn a moonstone once and you'll recognise it at Anuradhapura, Polonnaruwa and a village temple you didn't plan to visit. The aim is to give the island's Buddhist, Hindu, Muslim, colonial and plantation histories their own vocabulary, so that none of them is flattened into a single "heritage".</p>
+    <div class="why-orn"><Ornament /></div>
+    <div class="why-grid">
+      <blockquote class="reveal">
+        <p>“…otherwise all you see is brick and stone.”</p>
+        <footer class="label">A visitor's review of Anuradhapura, Tripadvisor</footer>
+      </blockquote>
+      <div class="why-text reveal">
+        <h2 id="why-h" class="eyebrow">Why this guide exists</h2>
+        <p>Sri Lanka's travel websites are organised by place: what to see in Kandy, or ten things to do in Galle. Interpretation is left to signboards and hired guides, and studies of visitors at the ancient cities keep finding the same gap. People enjoy these sites more when they understand them.</p>
+        <p>So this guide is organised by <em>detail</em>. Learn a moonstone once and you'll recognise it at Anuradhapura, Polonnaruwa and a village temple you didn't plan to visit. The aim is to give the island's Buddhist, Hindu, Muslim, colonial and plantation histories their own vocabulary, so that none of them is flattened into a single "heritage".</p>
+      </div>
     </div>
   </section>
 
   <section class="wrap take" aria-label="Save for offline"><OfflineSave /></section>
-
-  <section class="wrap map-teaser" aria-labelledby="map-h">
-    <div class="mt-text">
-      <p class="label">Where to look</p>
-      <h2 id="map-h">{pins.length} places, from Jaffna to Galle.</h2>
-      <p>Every place has its own page: the story, the details to find there, and how to visit with respect. The map pulls them together, so you can see what's worth noticing on a route you've already planned.</p>
-      <p><a href="/where-to-look/" class="btn">Open the map</a></p>
-      <div class="log" data-log hidden>
-        <p class="label">Your field log</p>
-        <p class="log-line"><strong data-log-n>0</strong> of {totalCues} details spotted, across <span data-log-p>0</span> plates.</p>
-        <div class="log-bar"><span data-log-bar style="width:0%"></span></div>
-        <p class="log-note">Kept in this browser only. Tick details off on each plate as you find them.</p>
-      </div>
-    </div>
-    <div class="mt-map"><IslandMap pins={pins} /></div>
-  </section>
 </Base>
 
 <style>
-  :global(.overlay-ready) :global(.home-hero) { margin-top: calc(-1 * var(--head-h, 61px)); }
+  :global(.overlay-ready) :global(.home-hero) { margin-top: calc(-1 * var(--head-h, 70px)); }
+  .hero-copy { max-width: 900px; padding-bottom: clamp(24px, 4vw, 56px); }
+  :global(.home-hero .ph-credit) { bottom: clamp(44px, 5vw, 70px); }
   :global(.home-hero) .hero-title {
-    font-size: clamp(3.4rem, 1.2rem + 9.5vw, 10.5rem); line-height: 0.86; letter-spacing: -0.045em; font-weight: 320;
-    margin: 14px 0 0; font-variation-settings: 'opsz' 72; max-width: 11ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+    font-size: clamp(3.3rem, 1.2rem + 8.4vw, 9.4rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 320;
+    margin: 18px 0 0; font-variation-settings: 'opsz' 72; max-width: 11ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
   }
-  :global(.home-hero) .hero-title em { font-style: italic; color: #f0a37f; font-weight: 300; }
-  .hero-sub { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 64px; margin-top: clamp(24px, 3vw, 44px); align-items: end; }
-  .lede { font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.45; margin: 0; max-width: 44ch; color: rgba(246, 239, 226, 0.9); }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; justify-self: end; }
-  .btn {
-    display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 14px 22px;
-    font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px;
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  :global(.home-hero) .hero-title em { font-style: italic; color: var(--on-photo-accent); font-weight: 300; }
+  .lede { font-size: clamp(1.08rem, 0.95rem + 0.5vw, 1.32rem); line-height: 1.5; margin: clamp(20px, 2.6vw, 32px) 0 0; max-width: 52ch; color: var(--on-photo-2); }
+  .hero-search {
+    appearance: none; display: flex; align-items: center; gap: 14px; width: min(100%, 580px); min-height: 60px; margin-top: clamp(24px, 3vw, 36px);
+    padding: 0 12px 0 22px; border-radius: 999px; cursor: text; text-align: left;
+    background: rgba(247, 241, 230, 0.96); color: #4c4239; border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3); font-family: var(--f-ui); font-size: 1rem;
+    transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s;
   }
-  .btn:hover { background: var(--laterite); color: #fff; }
-  .btn-light { background: #f6efe2; color: #1d1814; }
-  .btn-ghost { background: transparent; color: #f6efe2; border: 1px solid rgba(246, 239, 226, 0.55); }
-  .btn-ghost:hover { background: rgba(246, 239, 226, 0.12); border-color: #f6efe2; color: #fff; }
-  .text-link { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-search:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36); }
+  .hero-search:focus-visible { outline: 3px solid var(--on-photo-accent); outline-offset: 3px; border-radius: 999px; }
+  .hero-search svg { width: 20px; height: 20px; color: #9e4326; flex: none; }
+  .hs-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-short { display: none; }
+  .hs-kbd { font-family: var(--f-ui); font-size: 0.78rem; font-weight: 600; color: #4c4239; border: 1px solid rgba(29, 24, 20, 0.25); border-radius: 8px; padding: 4px 10px; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 0; }
 
-  .stats { background: var(--paper-2); border-bottom: 1px solid var(--rule); }
-  .stats-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .stat { display: grid; gap: 6px; align-content: start; padding: clamp(22px, 3vw, 36px) clamp(12px, 2vw, 28px); text-decoration: none; border-left: 1px solid var(--rule); transition: background 0.3s; }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat:hover { background: var(--paper-3); color: inherit; }
-  .stat-n { font-family: var(--f-display); font-size: clamp(2.6rem, 1.6rem + 3vw, 4.4rem); line-height: 0.9; color: var(--laterite); font-weight: 340; font-variant-numeric: lining-nums; }
-  .stat .label { line-height: 1.5; text-transform: none; letter-spacing: 0.02em; font-size: 0.78rem; }
+  .stats { position: relative; z-index: 3; margin-top: clamp(-56px, -4vw, -32px); }
+  .stats-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px; border-radius: var(--r-xl); box-shadow: var(--shadow-2); }
+  .stat { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2.4vw, 30px) clamp(16px, 2vw, 28px); text-decoration: none; border-radius: var(--r-lg); transition: background 0.3s; position: relative; }
+  .stat + .stat::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--rule); }
+  .stat:hover { background: var(--paper-2); color: inherit; }
+  .stat-n { font-family: var(--f-display); font-size: clamp(2.6rem, 1.6rem + 2.8vw, 4.2rem); line-height: 0.9; color: var(--laterite); font-weight: 340; font-variant-numeric: lining-nums; letter-spacing: -0.03em; }
+  .stat-l { font-family: var(--f-ui); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
 
-  .begin { margin-top: clamp(72px, 10vw, 150px); }
-  .begin-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 56px); }
-  .begin-head .label { grid-column: 1 / -1; }
-  .begin-head h2 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.6rem); font-weight: 350; }
-  .begin-intro { margin: 0; color: var(--ink-2); max-width: 42ch; }
-  .begin-more { margin-top: 28px; }
-
-  .plates-sec { margin-top: clamp(80px, 11vw, 160px); padding: clamp(48px, 7vw, 96px) 0; background: var(--paper-2); border-block: 1px solid var(--rule); }
-  .plates-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; }
-  .plates-head h2 { font-size: clamp(3rem, 1.6rem + 5vw, 6.4rem); font-weight: 330; letter-spacing: -0.035em; font-style: italic; }
-  .plates-head p { margin: 0; color: var(--ink-2); max-width: 46ch; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 28px; }
-  .chip {
-    appearance: none; background: transparent; border: 1px solid var(--rule-strong); color: var(--ink); padding: 7px 14px;
-    border-radius: 999px; font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
-  }
-  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
+  .plates-sec { margin-top: var(--sec-gap); }
+  .filters { margin: 0 0 clamp(24px, 3vw, 36px); }
+  .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 30px); }
   .plate-grid :global(.plate[hidden]) { display: none; }
 
-  .orn-gap { margin-top: clamp(64px, 9vw, 120px); }
-  .why { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+  .map-teaser {
+    margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center;
+    padding: clamp(28px, 5vw, 72px); background: var(--paper-2); border-radius: var(--r-xl); border: 1px solid var(--rule);
+  }
+  .mt-text h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); font-weight: 340; letter-spacing: -0.03em; margin: 16px 0 18px; }
+  .mt-text > p:not(.eyebrow) { color: var(--ink-2); max-width: 46ch; }
+  .mt-map { max-width: 440px; width: 100%; justify-self: center; }
+  .log { margin-top: 36px; padding: 20px; border-radius: var(--r-md); background: var(--paper-raised); border: 1px solid var(--rule); max-width: 440px; }
+  .log-line { font-size: 1.15rem; margin: 6px 0 10px; }
+  .log-bar { height: 6px; background: var(--paper-3); border-radius: 999px; overflow: hidden; }
+  .log-bar span { display: block; height: 100%; background: var(--laterite); border-radius: 999px; transition: width 0.8s var(--ease); }
+  .log-note { font-family: var(--f-ui); font-size: 0.8rem; color: var(--ink-3); margin: 10px 0 0; }
+
+  .begin { margin-top: var(--sec-gap); }
+  .begin-card { padding: clamp(28px, 5vw, 72px); border-radius: var(--r-xl); background: var(--paper-raised); border: 1px solid var(--rule); box-shadow: var(--shadow-1); }
+  .begin-more { margin: 28px 0 0; }
+
+  .why { margin-top: var(--sec-gap); }
+  .why-orn { margin-bottom: clamp(40px, 6vw, 72px); }
+  .why-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
   blockquote { margin: 0; }
-  blockquote p { font-family: var(--f-display); font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); line-height: 1.05; font-style: italic; font-weight: 320; margin: 0 0 16px; letter-spacing: -0.02em; }
-  .why-text h2 { margin-bottom: 14px; }
+  blockquote p { font-family: var(--f-display); font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.4rem); line-height: 1.02; font-style: italic; font-weight: 320; margin: 0 0 20px; letter-spacing: -0.03em; }
+  .why-text h2 { margin-bottom: 18px; }
   .why-text p { color: var(--ink-2); }
 
-  .take { margin-top: clamp(64px, 9vw, 120px); }
-  .map-teaser { margin-top: clamp(80px, 11vw, 160px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr); gap: 40px 72px; align-items: center; }
-  .mt-text h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem); font-weight: 340; margin: 10px 0 18px; }
-  .mt-text > p:not(.label) { color: var(--ink-2); max-width: 44ch; }
-  .mt-map { max-width: 460px; width: 100%; justify-self: center; }
-  .log { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); max-width: 420px; }
-  .log-line { font-size: 1.15rem; margin: 6px 0 10px; }
-  .log-bar { height: 4px; background: var(--paper-3); }
-  .log-bar span { display: block; height: 100%; background: var(--laterite); transition: width 0.8s var(--ease); }
-  .log-note { font-size: 0.82rem; color: var(--ink-3); margin-top: 8px; }
+  .take { margin-top: var(--sec-gap); }
 
-  @media (max-width: 1000px) { .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 760px) {
-    .hero-sub, .begin-head, .plates-head, .why, .map-teaser { grid-template-columns: 1fr; }
-    .hero-links { justify-self: start; }
+  @media (max-width: 1000px) {
+    .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-    .stat { border-top: 1px solid var(--rule); }
-    .stat:nth-child(-n+2) { border-top: 0; }
-    .mt-map { max-width: 340px; }
+    .stat:nth-child(3)::before { display: none; }
+  }
+  @media (max-width: 760px) {
+    .why-grid, .map-teaser { grid-template-columns: 1fr; }
+    .mt-map { max-width: 320px; }
+    .hs-long, .hs-kbd { display: none; }
+    .hs-short { display: inline; }
+    .hero-search { min-height: 54px; }
+    .hero-links .btn { flex: 1 1 auto; }
   }
   @media (max-width: 560px) { .plate-grid { grid-template-columns: 1fr; } }
 </style>

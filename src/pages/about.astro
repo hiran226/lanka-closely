@@ -6,7 +6,7 @@ import maker from '../assets/about/maker.jpg';
 ---
 <Base crumbs={[{ label: "About" }]} title="About & sources" description="Why Sri Lanka in Detail exists, how it was researched, and credits for every photograph.">
   <header class="wrap page-head">
-    <p class="label">About</p>
+    <p class="eyebrow">About</p>
     <h1>A guide to <em>noticing</em>.</h1>
   </header>
   <section class="wrap maker" aria-labelledby="maker-h">
@@ -14,7 +14,7 @@ import maker from '../assets/about/maker.jpg';
       <Image src={maker} alt="Hiran, the maker of Sri Lanka in Detail, seated at a wooden table in front of a red brick wall" widths={[360, 600, 900]} sizes="(max-width: 760px) 70vw, 340px" format="webp" quality={80} />
     </figure>
     <div class="maker-text">
-      <p class="label">Who made this</p>
+      <p class="eyebrow">Who made this</p>
       <h2 id="maker-h">Hello, I’m <em>Hiran</em>.</h2>
       <p class="maker-lede">I’m a cybersecurity graduate from Sri Lanka, and Sri Lanka in Detail is my personal experiment: a small, carefully made guide to my own island.</p>
       <p>Most visitors photograph a moonstone or a guardstone and walk on. I wanted to make something that helps them, and Sri Lankans too, slow down and understand what they’re looking at: who made it, what it meant, and why it still matters.</p>
@@ -55,13 +55,13 @@ import maker from '../assets/about/maker.jpg';
 </Base>
 <style>
   .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: 40px; }
-  h1 { font-size: clamp(2.8rem, 1.4rem + 5vw, 6rem); font-weight: 330; letter-spacing: -0.035em; margin-top: 12px; }
+  h1 { font-size: clamp(2.8rem, 1.4rem + 5vw, 6rem); font-weight: 330; letter-spacing: -0.04em; margin-top: 16px; }
   h1 em { color: var(--laterite); }
   .maker {
     display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center;
     padding-bottom: clamp(48px, 7vw, 88px); margin-bottom: clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--rule-strong);
   }
-  .maker-photo { margin: 0; background: var(--paper-3); box-shadow: 10px 10px 0 var(--paper-2); }
+  .maker-photo { margin: 0; background: var(--paper-3); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-2); }
   .maker-photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .maker-text h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); font-weight: 340; margin: 10px 0 20px; }
   .maker-text h2 em { color: var(--laterite); }
@@ -72,10 +72,11 @@ import maker from '../assets/about/maker.jpg';
     .maker-photo { max-width: 300px; }
   }
   .about-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .credits { padding: clamp(22px, 3vw, 32px); background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); }
   .credits ul { list-style: none; margin: 14px 0 20px; padding: 0; }
-  .credits li { padding: 9px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+  .credits li { padding: 10px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
   .c-cap { font-style: italic; }
-  .c-by { color: var(--ink-3); font-size: 0.82rem; }
+  .c-by { color: var(--ink-3); font-family: var(--f-ui); font-size: 0.78rem; }
   .c-by a { color: inherit; }
   .cred-intro { color: var(--ink-2); font-size: 0.92rem; }
   @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }

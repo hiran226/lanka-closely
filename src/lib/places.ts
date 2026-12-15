@@ -31,3 +31,11 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
   return 6371 * 2 * Math.asin(Math.sqrt(h));
 }
+
+/** Photo key for a place: its own photo, else the lead photo of the first plate that names it. */
+export function placeThumbKey(pl: { slug: string; photo?: string }, entries: { id: string; data: { places: { placeSlug: string }[] } }[], has: (k: string) => boolean, plateKeys: (id: string) => string[]) {
+  if (pl.photo && has(pl.photo)) return pl.photo;
+  if (has(`place-${pl.slug}`)) return `place-${pl.slug}`;
+  const e = entries.find((x) => x.data.places.some((p) => p.placeSlug === pl.slug));
+  return e ? plateKeys(e.id)[0] : undefined;
+}

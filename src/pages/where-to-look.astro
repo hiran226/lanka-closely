@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IslandMap from '../components/IslandMap.astro';
 import { Image } from 'astro:assets';
+import { abs } from '../lib/seo';
 import { getPlaces, isTamilScript } from '../lib/places';
 import { photo, plateKeys } from '../lib/photos';
 
@@ -17,113 +18,145 @@ const places = allPlaces
     return { ...pl, finds, thumb: thumbKey ? photo(thumbKey) : undefined, layers: [...new Set(finds.map((f) => f.entry.data.layer))] };
   })
   .sort((a, b) => b.lat - a.lat); // north to south
-const pins = places.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, layers: p.layers, count: new Set(p.finds.map((f) => f.entry.id)).size }));
+const pins = places.map((p) => ({ slug: p.slug, name: p.name, lat: p.lat, lon: p.lon, region: p.region, layers: p.layers, count: new Set(p.finds.map((f) => f.entry.id)).size }));
 const regionOrder = ['Northern', 'North Central', 'North Western', 'Eastern', 'Central', 'Uva', 'Sabaragamuwa', 'Western', 'Southern'];
 const regions = regionOrder.filter((r) => places.some((p) => p.region === r));
+const schema = {
+  '@type': 'CollectionPage',
+  name: 'Places',
+  url: abs('/where-to-look/'),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: places.length,
+    itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(`/places/${p.slug}/`) })),
+  },
+};
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'];
 ---
-<Base crumbs={[{ label: "Places" }]} title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
+<Base crumbs={[{ label: "Places" }]} schema={schema} title="Places" description="Heritage places across Sri Lanka, from Jaffna to Galle: the story of each, the details worth finding there, and how to visit with respect.">
   <header class="wrap page-head">
-    <p class="label">Places · north to south</p>
+    <p class="eyebrow">Places · north to south</p>
     <h1>The island, <em>detail by detail.</em></h1>
     <p class="intro">{places.length} places, each with its story, the details worth finding there and how to visit. Choose a pin, a layer or a province, or search by name.</p>
   </header>
-  <div class="wrap wtl" data-wtl>
-    <div class="wtl-map">
-      <div class="filters" role="group" aria-label="Show places by layer">
-        <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
-        {layers.map((l) => <button type="button" class="chip" data-f={l} aria-pressed="false"><span class="layer" data-layer={l}>{l}</span></button>)}
+  <div class="wrap" data-wtl>
+    <div class="toolbar card-ui">
+      <label class="search">
+        <span class="visually-hidden">Search</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" data-q placeholder="Kandy, stupa, fort…" autocomplete="off" />
+      </label>
+      <div class="tool-row">
+        <span class="label tool-l" id="f-layer">Layer</span>
+        <div class="filters chip-row scroll-x" role="group" aria-labelledby="f-layer">
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+          {layers.map((l) => <button type="button" class="chip" data-f={l} aria-pressed="false"><span class="layer" data-layer={l}>{l}</span></button>)}
+        </div>
       </div>
-      <div class="tools">
-        <label class="search"><span class="label">Search</span><input type="search" data-q placeholder="Kandy, stupa, fort…" autocomplete="off" /></label>
-        <label class="search"><span class="label">Province</span>
-          <select data-region>
-            <option value="">All provinces</option>
-            {regions.map((r) => <option value={r}>{r}</option>)}
-          </select>
-        </label>
+      <div class="tool-row">
+        <span class="label tool-l" id="f-prov">Province</span>
+        <div class="chip-row scroll-x" role="group" aria-labelledby="f-prov">
+          <button type="button" class="chip" data-region="" aria-pressed="true">All provinces</button>
+          {regions.map((r) => <button type="button" class="chip" data-region={r} aria-pressed="false">{r}</button>)}
+        </div>
       </div>
-      <p class="count label" data-count aria-live="polite">{places.length} places</p>
-      <IslandMap pins={pins} />
-      <p class="map-credit">Base map: NordNordWest, Wikimedia Commons, CC BY-SA 3.0 DE</p>
     </div>
-    <ol class="wtl-list">
-      {places.map((p) => (
-        <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.kind} ${p.region} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
-          {p.thumb ? <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt="" widths={[260, 520]} sizes="(max-width: 600px) 100vw, 220px" loading="lazy" format="webp" quality={72} /></a> : <span class="pl-thumb pl-thumb-empty" aria-hidden="true"></span>}
-          <div class="pl-body">
-          <div class="pl-top">
-            <div>
+    <div class="wtl">
+      <div class="wtl-map">
+        <div class="map-card card-ui">
+          <p class="count" data-count aria-live="polite">{places.length} places</p>
+          <IslandMap pins={pins} />
+          <p class="map-credit">Base map: NordNordWest, Wikimedia Commons, CC BY-SA 3.0 DE</p>
+        </div>
+      </div>
+      <ol class="wtl-list">
+        {places.map((p) => (
+          <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.kind} ${p.region} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
+            {p.thumb ? <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt={p.thumb.credit.alt || p.name} widths={[360, 560, 800]} sizes="(max-width: 600px) 92vw, (max-width: 1100px) 44vw, 360px" loading="lazy" format="webp" quality={72} />{p.unesco && <span class="pl-badge">UNESCO</span>}</a> : <span class="pl-thumb pl-thumb-empty" aria-hidden="true"></span>}
+            <div class="pl-body">
               <p class="pl-region label">{p.region} province · {p.kind}{p.unesco ? ' · UNESCO' : ''}</p>
               <h2><a href={`/places/${p.slug}/`}>{p.name}</a> <span class:list={['pl-native', isTamilScript(p.nativeName) ? 'ta' : 'si']} lang={isTamilScript(p.nativeName) ? 'ta' : 'si'}>{p.nativeName}</span></h2>
+              <p class="pl-blurb">{p.blurb}</p>
+              {p.finds.length > 0 && (
+                <ul class="finds">
+                  {p.finds.map((f) => (
+                    <li data-layer={f.entry.data.layer}>
+                      <a href={`/plates/${f.entry.id}/`}>
+                        <span class="f-no">Plate {String(f.entry.data.number).padStart(2, '0')}</span>
+                        <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
+                        <span class="f-where">{f.where}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="pl-more"><a href={`/places/${p.slug}/`} class="text-link">The full {p.name} page</a></p>
             </div>
-          </div>
-          <p class="pl-blurb">{p.blurb}</p>
-          {p.finds.length > 0 && (
-            <ul class="finds">
-              {p.finds.map((f) => (
-                <li data-layer={f.entry.data.layer}>
-                  <a href={`/plates/${f.entry.id}/`}>
-                    <span class="mono">Pl. {String(f.entry.data.number).padStart(2, '0')}</span>
-                    <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
-                    <span class="f-where">{f.where}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p class="pl-more"><a href={`/places/${p.slug}/`} class="text-link">The full {p.name} page →</a></p>
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </Base>
 <style>
-  .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: 32px; }
-  h1 { font-size: clamp(2.8rem, 1.4rem + 5.4vw, 6.4rem); font-weight: 330; letter-spacing: -0.035em; margin-top: 12px; }
+  .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: clamp(28px, 4vw, 44px); }
+  h1 { font-size: clamp(2.8rem, 1.4rem + 5.4vw, 6.4rem); font-weight: 330; letter-spacing: -0.04em; margin-top: 16px; line-height: 0.95; }
   h1 em { color: var(--laterite); }
-  .intro { max-width: 52ch; color: var(--ink-2); font-size: 1.15rem; margin-top: 18px; }
-  .wtl { display: grid; grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-  .wtl-map { position: sticky; top: 76px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .chip { appearance: none; background: transparent; border: 1px solid var(--rule-strong); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
-  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .map-credit { font-size: 0.74rem; color: var(--ink-3); margin-top: 6px; }
-  .wtl-list { list-style: none; margin: 0; padding: 0; }
-  .pl { padding: 26px 0 28px; border-top: 1px solid var(--rule-strong); scroll-margin-top: 90px; transition: background 0.4s, opacity 0.3s; }
+  .intro { max-width: 52ch; color: var(--ink-2); font-size: 1.15rem; margin-top: 20px; }
+
+  .toolbar { position: relative; z-index: 4; display: grid; gap: 14px; padding: clamp(16px, 2vw, 24px); border-radius: var(--r-xl); margin-bottom: clamp(28px, 4vw, 44px); }
+  .search { display: flex; align-items: center; gap: 12px; padding: 0 18px; min-height: 54px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule-strong); transition: border-color 0.2s, box-shadow 0.2s; }
+  .search:focus-within { border-color: var(--laterite); box-shadow: 0 0 0 3px var(--laterite-soft); }
+  .search svg { width: 20px; height: 20px; color: var(--laterite); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--f-ui); font-size: 1.02rem; }
+  .search input::placeholder { color: var(--ink-3); }
+  .tool-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .tool-l { margin: 0; }
+
+  .wtl { display: grid; grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.5fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .wtl-map { position: sticky; top: 92px; }
+  .map-card { padding: 18px; border-radius: var(--r-xl); }
+  .count { margin: 0 0 8px; font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .map-credit { font-family: var(--f-ui); font-size: 0.72rem; color: var(--ink-3); margin: 8px 0 0; }
+
+  .wtl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .pl {
+    display: flex; flex-direction: column; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow-1); scroll-margin-top: 96px; transition: box-shadow 0.4s var(--ease), border-color 0.3s, transform 0.4s var(--ease);
+  }
+  .pl:hover { box-shadow: var(--shadow-2); transform: translateY(-3px); }
   .pl:focus { outline: none; }
-  .pl.is-active { background: linear-gradient(90deg, color-mix(in srgb, var(--ochre) 12%, transparent), transparent 70%); }
-  .pl.is-dim { opacity: 0.3; }
-  .pl h2 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); }
-  .pl-native { font-size: 0.5em; color: var(--ink-3); margin-left: 0.3em; white-space: nowrap; }
-  .pl-blurb { color: var(--ink-2); margin: 10px 0 14px; max-width: 56ch; }
-  .pl-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+  .pl.is-active { border-color: var(--laterite); box-shadow: 0 0 0 2px var(--laterite-soft), var(--shadow-2); }
+  .pl.is-hidden { display: none; }
+  .pl-thumb { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-3); margin: 8px 8px 0; border-radius: calc(var(--r-lg) - 6px); }
+  .pl-thumb-empty { background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, var(--paper-3) 8px 9px); }
+  .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .pl:hover .pl-thumb :global(img) { transform: scale(1.05); }
+  .pl-badge { position: absolute; left: 10px; top: 10px; background: rgba(247, 241, 230, 0.94); color: #1d1814; font-family: var(--f-ui); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; padding: 5px 10px; border-radius: 999px; }
+  .pl-body { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .pl-region { margin: 0 0 6px; }
+  .pl h2 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.1; }
   .pl h2 a { text-decoration: none; color: inherit; }
   .pl h2 a:hover { color: var(--laterite-ink); }
-  .pl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 24px; align-items: start; }
-  .pl-thumb { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); border-radius: var(--r-md); }
-  .pl-thumb-empty { background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, var(--paper-3) 8px 9px); }
-  .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-  .pl-thumb:hover :global(img) { transform: scale(1.05); }
-  .pl-more { margin: 14px 0 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .pl.is-hidden { display: none; }
-  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-  .search { display: flex; flex-direction: column; gap: 4px; }
-  .search input, .search select { font: inherit; font-size: 1rem; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 1px; width: 100%; }
-  .count { margin: 0 0 8px; }
-  @media (max-width: 600px) { .pl { grid-template-columns: 1fr; } .pl-thumb { aspect-ratio: 16 / 9; margin-bottom: 14px; } .pl-thumb-empty { display: none; } }
-  .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .finds a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; text-decoration: none; padding: 10px 12px; background: var(--paper-2); border-left: 3px solid var(--layer-c); }
-  .finds a:hover { background: var(--paper-3); }
-  .finds .mono { font-size: 0.66rem; color: var(--ink-3); padding-top: 0.45em; grid-row: span 2; }
-  .f-title { font-size: 1.15rem; }
+  .pl-native { font-size: 0.55em; color: var(--ink-3); margin-left: 0.2em; white-space: nowrap; letter-spacing: 0; }
+  .pl-blurb { color: var(--ink-2); margin: 10px 0 14px; font-size: 0.98rem; line-height: 1.5; }
+  .finds { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+  .finds a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; text-decoration: none; padding: 9px 12px; background: var(--paper-2); border-radius: var(--r-sm); border-left: 3px solid var(--layer-c); transition: background 0.2s; }
+  .finds a:hover { background: var(--paper-3); color: inherit; }
+  .f-no { font-family: var(--f-ui); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-3); padding-top: 0.35em; grid-row: span 2; font-variant-numeric: lining-nums tabular-nums; }
+  .f-title { font-size: 1.02rem; line-height: 1.3; }
   .star { color: var(--ochre); }
-  .f-where { font-size: 0.9rem; color: var(--ink-2); }
+  .f-where { font-family: var(--f-ui); font-size: 0.8rem; color: var(--ink-2); line-height: 1.4; }
+  .pl-more { margin: auto 0 0; padding-top: 14px; }
+
+  @media (max-width: 1100px) { .wtl-list { grid-template-columns: 1fr; } }
   @media (max-width: 860px) {
     .wtl { grid-template-columns: 1fr; }
-    .wtl-map { position: static; max-width: 420px; margin-inline: auto; width: 100%; }
+    .wtl-map { position: static; max-width: 440px; margin-inline: auto; width: 100%; }
+    .wtl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tool-row { grid-template-columns: 1fr; gap: 6px; }
   }
+  @media (max-width: 600px) { .wtl-list { grid-template-columns: 1fr; } }
 </style>
 <script>
   const root = document.querySelector<HTMLElement>('[data-wtl]');
@@ -153,14 +186,15 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       }, { rootMargin: '-30% 0px -60% 0px' });
       items.forEach((i) => io.observe(i));
     }
-    const chips = root.querySelectorAll<HTMLButtonElement>('.chip');
+    const chips = root.querySelectorAll<HTMLButtonElement>('.chip[data-f]');
+    const regChips = root.querySelectorAll<HTMLButtonElement>('.chip[data-region]');
+    let region = '';
     const q = root.querySelector<HTMLInputElement>('[data-q]');
-    const reg = root.querySelector<HTMLSelectElement>('[data-region]');
     const count = root.querySelector('[data-count]');
     let layer = 'all';
     function apply() {
       const text = (q?.value || '').trim().toLowerCase();
-      const r = reg?.value || '';
+      const r = region;
       let n = 0;
       items.forEach((i) => {
         const okLayer = layer === 'all' || (i.dataset.layers || '').split(' ').includes(layer);
@@ -178,11 +212,18 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       apply();
     }));
     q?.addEventListener('input', apply);
-    reg?.addEventListener('change', apply);
-    const want = new URLSearchParams(location.search).get('province');
-    if (reg && want && [...reg.options].some((o) => o.value === want)) {
-      reg.value = want;
+    const pickRegion = (r: string) => {
+      region = r;
+      regChips.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.region === r)));
       apply();
-    }
+    };
+    regChips.forEach((c) => c.addEventListener('click', () => {
+      pickRegion(c.dataset.region || '');
+      const u = new URL(location.href);
+      if (region) u.searchParams.set('province', region); else u.searchParams.delete('province');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }));
+    const want = new URLSearchParams(location.search).get('province');
+    if (want && [...regChips].some((o) => o.dataset.region === want)) pickRegion(want);
   }
 </script>
