@@ -180,7 +180,18 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
     .wtl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tool-row { grid-template-columns: 1fr; gap: 6px; }
   }
-  @media (max-width: 600px) { .wtl-list { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .wtl-list { grid-template-columns: 1fr; gap: 12px; }
+    .pl { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; }
+    .pl-thumb { aspect-ratio: 1 / 1; margin: 8px 0 8px 8px; border-radius: calc(var(--r-lg) - 8px); }
+    .pl-badge { left: 5px; top: 5px; padding: 3px 6px; font-size: 0.55rem; letter-spacing: 0.06em; }
+    .pl-body { padding: 10px 14px 12px; }
+    .pl-region { font-size: 0.64rem; margin-bottom: 3px; }
+    .pl h2 { font-size: 1.2rem; line-height: 1.15; }
+    .pl-native { display: block; margin: 2px 0 0; font-size: 0.72em; }
+    .pl-blurb { font-size: 0.9rem; line-height: 1.42; margin: 6px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .finds, .pl-more { display: none; }
+  }
 </style>
 <script>
   const root = document.querySelector<HTMLElement>('[data-wtl]');

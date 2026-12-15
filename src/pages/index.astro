@@ -74,6 +74,7 @@ const pins = allPlaces.map((pl) => {
       <ul class="plate-grid">
         {entries.map((e, i) => <PlateCard entry={e} eager={false} />)}
       </ul>
+      <button type="button" class="btn btn-outline more-plates" data-more-plates>Show all {entries.length} plates</button>
     </div>
   </section>
 
@@ -205,7 +206,12 @@ const pins = allPlaces.map((pl) => {
     .hero-search { min-height: 54px; }
     .hero-links .btn { flex: 1 1 auto; }
   }
-  @media (max-width: 560px) { .plate-grid { grid-template-columns: 1fr; } }
+  .more-plates { display: none; }
+  @media (max-width: 560px) {
+    .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .plate-grid:not(.show-all) :global(.plate:nth-child(n + 9)) { display: none; }
+    .plate-grid:not(.show-all) ~ .more-plates { display: flex; margin: 22px auto 0; }
+  }
 </style>
 
 <script>
@@ -216,6 +222,7 @@ const pins = allPlaces.map((pl) => {
   chips.forEach((c) =>
     c.addEventListener('click', () => {
       const f = c.dataset.filter!;
+      if (f !== 'all') document.querySelector('.plate-grid')?.classList.add('show-all');
       chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
       items.forEach((it) => {
         const show = f === 'all' || it.dataset.filterItem === f;
@@ -224,6 +231,9 @@ const pins = allPlaces.map((pl) => {
       });
     })
   );
+  document.querySelector('[data-more-plates]')?.addEventListener('click', () => {
+    document.querySelector('.plate-grid')?.classList.add('show-all');
+  });
   // layer tiles and ?layer= links open the plates filtered to that layer
   const pickLayer = (l: string) => document.querySelector<HTMLButtonElement>(`.chip[data-filter="${l}"]`)?.click();
   const wanted = new URLSearchParams(location.search).get('layer');

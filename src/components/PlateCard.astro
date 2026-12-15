@@ -56,5 +56,15 @@ const Tag = tag;
     width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-ui); font-size: 0.95rem;
     border: 1px solid var(--rule); color: var(--ink-2); transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease);
   }
+  @media (max-width: 560px) {
+    .plate-img { margin: 6px 6px 0; aspect-ratio: 1 / 1; border-radius: calc(var(--r-lg) - 8px); }
+    .plate-no { left: 8px; top: 8px; padding: 3px 8px; font-size: 0.64rem; }
+    .plate-body { padding: 10px 12px 12px; }
+    .plate-native { font-size: 0.78rem; }
+    .plate h3 { font-size: 1.14rem; line-height: 1.15; margin: 0.1em 0 0.35em; }
+    .plate-kicker, .plate-go { display: none; }
+    .plate-meta { border-top: 0; padding-top: 0; }
+    .plate-meta .layer { font-size: 0.66rem; }
+  }
   .plate-link:hover .plate-go { background: var(--laterite); border-color: var(--laterite); color: #fff; transform: translateX(2px); }
 </style>

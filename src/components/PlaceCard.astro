@@ -49,4 +49,13 @@ const H = level;
   .pc:hover .pc-title { color: var(--laterite-ink); }
   .pc-native { margin: 2px 0 0; color: var(--ink-3); font-size: 0.95rem; }
   .pc-text { margin: 10px 0 0; color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+  @media (max-width: 560px) {
+    .pc { flex-direction: row; align-items: flex-start; }
+    .pc-img { width: 104px; flex: none; aspect-ratio: 1 / 1; margin: 8px 0 8px 8px; border-radius: calc(var(--r-lg) - 8px); }
+    .pc-badge { left: 5px; top: 5px; padding: 3px 6px; font-size: 0.58rem; }
+    .pc-body { padding: 10px 14px 12px; min-width: 0; }
+    .pc-meta { font-size: 0.64rem; margin-bottom: 3px; }
+    .pc-title { font-size: 1.14rem; }
+    .pc-text { font-size: 0.9rem; line-height: 1.42; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  }
 </style>

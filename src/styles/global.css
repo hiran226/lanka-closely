@@ -137,7 +137,7 @@ body {
   line-height: 1.6;
   font-optical-sizing: auto;
   font-variant-numeric: oldstyle-nums proportional-nums;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -320,3 +320,5 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+html { overflow-x: clip; }

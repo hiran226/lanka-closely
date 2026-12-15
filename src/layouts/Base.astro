@@ -328,6 +328,14 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
   .crumb-list [aria-current] { color: var(--ink); overflow: hidden; text-overflow: ellipsis; max-width: 60vw; display: block; }
   .crumb-home svg { width: 15px; height: 15px; }
   .crumb-sep { width: 12px; height: 12px; color: var(--ink-3); opacity: 0.6; flex: none; }
+  @media (max-width: 600px) {
+    .crumb-list { flex-wrap: nowrap; font-size: 0.8rem; }
+    .crumb-list li { flex: none; }
+    .crumb-list li:last-child { flex: 0 1 auto; min-width: 0; }
+    .crumb-list a, .crumb-list [aria-current] { padding: 5px 7px; }
+    .crumb-list [aria-current] { max-width: none; }
+    .crumb-home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   @media print { .crumbbar { display: none !important; } }
 
   /* ---------- footer ---------- */
