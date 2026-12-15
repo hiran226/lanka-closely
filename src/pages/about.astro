@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import { allCredits, mapCredit } from '../lib/photos';
 import { Image } from 'astro:assets';
 import maker from '../assets/about/maker.jpg';
+import { getCollection } from 'astro:content';
+const detailCount = (await getCollection('entries')).length;
+const placeCount = (await getCollection('places')).length;
 ---
 <Base crumbs={[{ label: "About" }]} title="About & sources" description="Why Sri Lanka in Detail exists, how it was researched, and credits for every photograph.">
   <header class="wrap page-head">
@@ -30,11 +33,11 @@ import maker from '../assets/about/maker.jpg';
       <p>The research started with the existing Sri Lanka travel sites and with what visitors say is missing from them. It then gathered facts for each detail from sources including the Central Cultural Fund, UNESCO, FAO, Wikipedia, archaeological writing by Senarath Paranavitana and others, and Sri Lankan heritage publications. Each detail page lists its sources.</p>
       <p>Where scholars disagree (the symbolism of the moonstone, the original roofs of the vatadages, the number of lost Sigiriya paintings), the pages say so rather than picking a story. If you spot an error, treat the page as a field note and check it against the cited source.</p>
       <h2>What it isn't</h2>
-      <p>It isn't a booking site, it doesn't cover opening times or ticket prices (they change too often to keep honest), and it isn't complete. This first edition has eleven details. Kovil festival cars, Portuguese churches on the west coast, mosque architecture, Jaffna's palmyra landscape and Vedda rock art are all waiting for theirs.</p>
+      <p>It isn't a booking site, it doesn't cover opening times or ticket prices (they change too often to keep honest), and it isn't complete. It now covers {detailCount} details and {placeCount} places. Kovil festival cars, Jaffna's palmyra landscape and Vedda rock art are still waiting for theirs.</p>
     </div>
     <section id="credits" class="credits" aria-labelledby="cred-h">
       <h2 id="cred-h" class="label">Image credits</h2>
-      <p class="cred-intro">Every photograph comes from Wikimedia Commons and is used under the licence shown. Images are resized but not otherwise altered.</p>
+      <p class="cred-intro">Most photographs come from Wikimedia Commons and are used under the licence shown, resized but not otherwise altered. The rest are our own.</p>
       <ul>
         {allCredits.map((c) => (
           <li>
