@@ -39,6 +39,6 @@ People were here long before the monks: the caves hold faded prehistoric paintin
 
 ## Look closely
 
-Start with the [Bo tree](/plates/bodhighara/) on the first rock, then find the unfinished seated Buddha. Because the work stopped part way, you can see how the figure was drawn out of a squared block of stone, something a finished [Buddha image](/plates/buddha-image/) hides.
+Start with the [Bo tree](/details/bodhighara/) on the first rock, then find the unfinished seated Buddha. Because the work stopped part way, you can see how the figure was drawn out of a squared block of stone, something a finished [Buddha image](/details/buddha-image/) hides.
 
-At the reclining Buddha, follow the drapery of the robe along the body. Then look for the smaller rock-cut Buddha framed by a [makara](/plates/makara/) arch, its curve made of makaras and lions.
+At the reclining Buddha, follow the drapery of the robe along the body. Then look for the smaller rock-cut Buddha framed by a [makara](/details/makara/) arch, its curve made of makaras and lions.

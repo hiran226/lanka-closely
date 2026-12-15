@@ -41,4 +41,4 @@ There are five caves, each with its own name, and Cave 2 is by far the largest. 
 
 Look up rather than ahead. The murals were not painted on a flat surface: they follow the bulges and hollows of the rock, so the figures seem to ripple across the ceiling. In one cave more than 1,500 small Buddhas cover the roof.
 
-Then look down the length of the first cave, where the great reclining Buddha lies along the wall. The pose marks the moment of passing away, one of the forms described in the [Buddha image](/plates/buddha-image/) plate.
+Then look down the length of the first cave, where the great reclining Buddha lies along the wall. The pose marks the moment of passing away, one of the forms described in the [Buddha image](/details/buddha-image/) page.

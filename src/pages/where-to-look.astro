@@ -87,8 +87,8 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Christian', 'C
                 <ul class="finds">
                   {p.finds.map((f) => (
                     <li data-layer={f.entry.data.layer}>
-                      <a href={`/plates/${f.entry.id}/`}>
-                        <span class="f-no">Plate {String(f.entry.data.number).padStart(2, '0')}</span>
+                      <a href={`/details/${f.entry.id}/`}>
+                        <span class="f-no">Detail {String(f.entry.data.number).padStart(2, '0')}</span>
                         <span class="f-title">{f.entry.data.title}{f.best && <span class="star" title="Best example on the island"> ★</span>}</span>
                         <span class="f-where">{f.where}</span>
                       </a>

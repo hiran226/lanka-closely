@@ -34,4 +34,4 @@ The plan is simple and complete. Granite slab walls, about 20 cm thick and some 
 
 Walk round the outside first and follow the elephants along the base of the walls: an inscription records ten of them as gifts. Then step inside to the stage, cased in granite and banded with lions.
 
-Look down for the postholes: sixteen pillars in a four-by-four grid once held a roof over part of the interior, so worshippers walked under shelter round the open tree. Compare the whole with the terraced [bodhighara](/plates/bodhighara/) at the Sri Maha Bodhi in Anuradhapura, where only the terraces and a few sculptures of the ancient shrine remain. The carved door jambs reward a close look too: they are among the finest details here.
+Look down for the postholes: sixteen pillars in a four-by-four grid once held a roof over part of the interior, so worshippers walked under shelter round the open tree. Compare the whole with the terraced [bodhighara](/details/bodhighara/) at the Sri Maha Bodhi in Anuradhapura, where only the terraces and a few sculptures of the ancient shrine remain. The carved door jambs reward a close look too: they are among the finest details here.

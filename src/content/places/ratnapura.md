@@ -34,4 +34,4 @@ In 1618 the Portuguese captured the site. They destroyed the shrine and the near
 
 ## Look closely
 
-Notice the ground under your feet. The platform the [devale](/plates/devale/) stands on was raised by Portuguese filling, so the present shrine sits on the remains of the colonial occupation. Look, too, at the joins and changes in the buildings: they are the visible record of destruction and repeated rebuilding, from the 17th century onward.
+Notice the ground under your feet. The platform the [devale](/details/devale/) stands on was raised by Portuguese filling, so the present shrine sits on the remains of the colonial occupation. Look, too, at the joins and changes in the buildings: they are the visible record of destruction and repeated rebuilding, from the 17th century onward.

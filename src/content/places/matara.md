@@ -37,6 +37,6 @@ The Star Fort is younger and much smaller. The Dutch built it between 1763 and 1
 
 ## Look closely
 
-At the Star Fort, stop at the gate before going in. Above the arch are the VOC monogram and the governor's arms with a lion either side, the same language of power described in the [VOC gate](/plates/voc-gate/) plate. Look at the facing too: the entrance is faced with coral. A moat still surrounds the redoubt.
+At the Star Fort, stop at the gate before going in. Above the arch are the VOC monogram and the governor's arms with a lion either side, the same language of power described in the [VOC gate](/details/voc-gate/) page. Look at the facing too: the entrance is faced with coral. A moat still surrounds the redoubt.
 
 At the main fort, compare the gateway's mix of stone: local limestone, granite and coral. The rampart beside it runs right across the peninsula, about 13 metres thick.

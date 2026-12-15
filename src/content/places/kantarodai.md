@@ -33,6 +33,6 @@ The scholar P. E. Paul Pieris identified the ruins in 1917, when 56 stupas were 
 
 ## Look closely
 
-Run your eye over the surface of a stupa without touching it. The grey stone is coral, full of small holes, and it is not local: someone carried it here. Then look around the village. Coral blocks from fallen [stupas](/plates/stupa/) were reused in local wells, so part of the monastery survives outside the field.
+Run your eye over the surface of a stupa without touching it. The grey stone is coral, full of small holes, and it is not local: someone carried it here. Then look around the village. Coral blocks from fallen [stupas](/details/stupa/) were reused in local wells, so part of the monastery survives outside the field.
 
-The [guardstone](/plates/guardstone/) found here carries a punkalasa, the pot of abundance, the same motif you will see at the great sites of the north central plain.
+The [guardstone](/details/guardstone/) found here carries a punkalasa, the pot of abundance, the same motif you will see at the great sites of the north central plain.

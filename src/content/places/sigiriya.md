@@ -38,4 +38,4 @@ The rock was planned from the bottom up. Symmetrical water gardens line the appr
 
 The painted women in the fresco pocket are usually called celestial maidens, though some read them as court ladies or devotees carrying flowers in procession. Only a fraction of the original paintings survive.
 
-Below them, the [Mirror Wall](/plates/mirror-wall/) was once polished so highly that it shone. From about the 8th to the 10th century visitors scratched verses into it. The scholar Senerat Paranavitana deciphered and published 685 of them in 1956, and the total is estimated at well over 1,500. They are among the oldest Sinhala poetry to survive.
+Below them, the [Mirror Wall](/details/mirror-wall/) was once polished so highly that it shone. From about the 8th to the 10th century visitors scratched verses into it. The scholar Senerat Paranavitana deciphered and published 685 of them in 1956, and the total is estimated at well over 1,500. They are among the oldest Sinhala poetry to survive.

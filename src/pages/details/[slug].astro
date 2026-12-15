@@ -40,7 +40,7 @@ for (const p of d.places) {
 const pins = [...pinMap.values()];
 const allEntries = await getCollection('entries');
 const share = await shareImage(leadPhoto ? lead : undefined);
-const pageUrl = abs(`/plates/${entry.id}/`);
+const pageUrl = abs(`/details/${entry.id}/`);
 const mentioned = [...new Map(d.places.map((p) => placeBySlug(p.placeSlug)).filter(Boolean).map((pl) => [pl!.slug, pl!])).values()];
 const schema = {
   '@type': 'Article',
@@ -58,12 +58,12 @@ const schema = {
 };
 const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allEntries, (k) => !!photo(k), plateKeys);
 ---
-<Base title={d.title} description={d.summary} image={share} ogType="article" schema={schema} crumbs={[{ label: "Plates", href: "/#plates" }, { label: d.title }]}>
+<Base title={d.title} description={d.summary} image={share} ogType="article" schema={schema} crumbs={[{ label: "Details", href: "/#details" }, { label: d.title }]}>
   <article class="plate-page" data-layer={d.layer} data-plate={entry.id} data-total-cues={d.lookFor.length}>
     {leadPhoto ? (
       <PhotoHero k={lead} size="tall" class="plate-hero" position={isPortrait ? 'center 35%' : 'center'}>
         <div class="hero-copy">
-          <p class="eyebrow">Plate {no} of {String(total).padStart(2, '0')}</p>
+          <p class="eyebrow">Detail {no} of {String(total).padStart(2, '0')}</p>
           <p class={`native ${d.nativeLang}`} lang={d.nativeLang}>{d.native}</p>
           <h1>{d.title}</h1>
           <p class="romanised"><em>{d.romanised}</em></p>
@@ -72,7 +72,7 @@ const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allE
       </PhotoHero>
     ) : (
       <header class="wrap plate-head">
-        <p class="eyebrow">Plate {no} of {String(total).padStart(2, '0')}</p>
+        <p class="eyebrow">Detail {no} of {String(total).padStart(2, '0')}</p>
         <p class={`native ${d.nativeLang}`} lang={d.nativeLang}>{d.native}</p>
         <h1>{d.title}</h1>
         <p class="romanised"><em>{d.romanised}</em></p>
@@ -121,7 +121,7 @@ const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allE
     {entry.id === 'moonstone' && (
       <section class="wrap diagram" aria-labelledby="dia-h">
         <div class="diagram-card">
-          <div class="sec-head"><p class="eyebrow">Interactive plate</p><h2 id="dia-h" class="sec-title">Ring by ring</h2></div>
+          <div class="sec-head"><p class="eyebrow">Interactive diagram</p><h2 id="dia-h" class="sec-title">Ring by ring</h2></div>
           <Moonstone />
         </div>
       </section>
@@ -129,7 +129,7 @@ const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allE
     {entry.id === 'stupa' && (
       <section class="wrap diagram" aria-labelledby="dia-h">
         <div class="diagram-card">
-          <div class="sec-head"><p class="eyebrow">Interactive plate</p><h2 id="dia-h" class="sec-title">Take one apart</h2></div>
+          <div class="sec-head"><p class="eyebrow">Interactive diagram</p><h2 id="dia-h" class="sec-title">Take one apart</h2></div>
           <StupaDiagram />
         </div>
       </section>
@@ -206,12 +206,12 @@ const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, allE
       </section>
     )}
 
-    <nav class="wrap pager" aria-label="Plates">
+    <nav class="wrap pager" aria-label="Details">
       {prev ? (
-        <a href={`/plates/${prev.id}/`} class="pg prev"><span class="label">← Plate {String(prev.data.number).padStart(2, '0')}</span><span class="pg-t">{prev.data.title}</span></a>
+        <a href={`/details/${prev.id}/`} class="pg prev"><span class="label">← Detail {String(prev.data.number).padStart(2, '0')}</span><span class="pg-t">{prev.data.title}</span></a>
       ) : <span />}
       {next ? (
-        <a href={`/plates/${next.id}/`} class="pg next"><span class="label">Plate {String(next.data.number).padStart(2, '0')} →</span><span class="pg-t">{next.data.title}</span></a>
+        <a href={`/details/${next.id}/`} class="pg next"><span class="label">Detail {String(next.data.number).padStart(2, '0')} →</span><span class="pg-t">{next.data.title}</span></a>
       ) : <a href="/where-to-look/" class="pg next"><span class="label">Finished →</span><span class="pg-t">Where to look</span></a>}
     </nav>
   </article>

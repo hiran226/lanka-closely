@@ -32,4 +32,4 @@ Little else about the monastery is firmly recorded.
 
 ## Look closely
 
-Come for the [moonstone](/plates/moonstone/). This sandakada pahana belongs to the Anuradhapura period and is elaborately carved, so take time over its rings one by one. Seen out here, far from Anuradhapura, it shows how widely the same entrance language travelled.
+Come for the [moonstone](/details/moonstone/). This sandakada pahana belongs to the Anuradhapura period and is elaborately carved, so take time over its rings one by one. Seen out here, far from Anuradhapura, it shows how widely the same entrance language travelled.

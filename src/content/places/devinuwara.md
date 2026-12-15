@@ -37,6 +37,6 @@ In 1587 a Portuguese force under de Sousa d'Arronches raided the south coast and
 
 ## Look closely
 
-Most visitors see only the busy modern devale; for how such shrines work, see [devale](/plates/devale/). Ask the way to the Galge, about 500 metres from the main shrine. It is a small granite building, 26 by 16 feet, found in 1914. The scholar Paranavitana identified it as the sanctum of the original Upulvan temple, the only part built in stone; the rest was brick and timber. Its plain walls show South Indian features joined to early Sinhalese building, the family described in [gedige](/plates/gedige/).
+Most visitors see only the busy modern devale; for how such shrines work, see [devale](/details/devale/). Ask the way to the Galge, about 500 metres from the main shrine. It is a small granite building, 26 by 16 feet, found in 1914. The scholar Paranavitana identified it as the sanctum of the original Upulvan temple, the only part built in stone; the rest was brick and timber. Its plain walls show South Indian features joined to early Sinhalese building, the family described in [gedige](/details/gedige/).
 
 Then walk to the lighthouse at Dondra Head, the southernmost point of Sri Lanka. The British commissioned it in 1890: seven floors and 196 steps.

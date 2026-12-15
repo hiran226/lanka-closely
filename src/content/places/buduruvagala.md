@@ -32,6 +32,6 @@ The central Buddha, about 16 metres high, is the tallest on the island. Six figu
 
 ## Look closely
 
-Look at the Buddha's raised right hand, the abhaya "fear not" gesture (see [Buddha image](/plates/buddha-image/)), then at the surface of the rock: traces of the stucco that once covered the robe survive, with a streak of orange from its paint.
+Look at the Buddha's raised right hand, the abhaya "fear not" gesture (see [Buddha image](/details/buddha-image/)), then at the surface of the rock: traces of the stucco that once covered the robe survive, with a streak of orange from its paint.
 
 The side groups reward patience. Local legend names the third figure on the right as Prince Sudhana, and on the left one figure may be Vishnu or Sahampath Brahma. The identifications are debated, which is part of the interest.

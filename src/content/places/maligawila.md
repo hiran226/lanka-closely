@@ -33,6 +33,6 @@ Over the centuries the Buddha fell and broke. Treasure hunters damaged it around
 
 ## Look closely
 
-Stand back first. The [Buddha image](/plates/buddha-image/) is a single upright figure, the right hand lifted to the shoulder in blessing, the left gathering the robe. The pose is close to the Avukana Buddha, which makes the two a good pair to compare.
+Stand back first. The [Buddha image](/details/buddha-image/) is a single upright figure, the right hand lifted to the shoulder in blessing, the left gathering the robe. The pose is close to the Avukana Buddha, which makes the two a good pair to compare.
 
 Then walk close and look for the joins. The lines where the broken stone was fixed back together with epoxy are part of the statue's story now. Around it, the low walls of the image house, about 24 metres square and over a metre thick, show how large a building once sheltered the figure.

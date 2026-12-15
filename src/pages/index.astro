@@ -17,9 +17,9 @@ const entries = (await getCollection('entries')).sort((a, b) => a.data.number - 
 const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
 const schema = {
   '@type': 'ItemList',
-  name: 'The plates',
+  name: 'The details',
   numberOfItems: entries.length,
-  itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: abs(`/plates/${e.id}/`) })),
+  itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: abs(`/details/${e.id}/`) })),
 };
 const totalCues = entries.reduce((n, e) => n + e.data.lookFor.length, 0);
 
@@ -35,13 +35,13 @@ const pins = allPlaces.map((pl) => {
       <p class="eyebrow hero-label">A field guide to Sri Lanka</p>
       <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
       <p class="lede">Guidebooks tell you where to go in Sri Lanka. This one shows you what you're looking at when you get there: the carved thresholds, guardian stones, brick mountains, ancient tanks, painted towers and quiet details that repeat across the island, and what they meant to the people who made them.</p>
-      <button type="button" class="hero-search" data-qs-open aria-label="Search plates and places">
+      <button type="button" class="hero-search" data-qs-open aria-label="Search details and places">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span class="hs-text"><span class="hs-long">Search plates and places: moonstone, Kandy, fort…</span><span class="hs-short">Search plates and places</span></span>
+        <span class="hs-text"><span class="hs-long">Search details and places: moonstone, Kandy, fort…</span><span class="hs-short">Search details and places</span></span>
         <kbd class="hs-kbd">/</kbd>
       </button>
       <p class="hero-links">
-        <a href="#plates" class="btn btn-light">Browse the plates <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#details" class="btn btn-light">Browse the details <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="/where-to-look/" class="btn btn-ghost">Explore the places</a>
       </p>
     </div>
@@ -49,23 +49,24 @@ const pins = allPlaces.map((pl) => {
 
   <section class="wrap stats" aria-label="The guide in numbers">
     <div class="stats-inner card-ui">
-      <a href="#plates" class="stat"><span class="stat-n">{entries.length}</span><span class="stat-l">plates, details that recur across the island</span></a>
+      <a href="#details" class="stat"><span class="stat-n">{entries.length}</span><span class="stat-l">details that recur across the island</span></a>
       <a href="/where-to-look/" class="stat"><span class="stat-n">{pins.length}</span><span class="stat-l">places, each with its own page</span></a>
       <a href="/where-to-look/" class="stat"><span class="stat-n">{new Set(allPlaces.map((p) => p.region)).size}</span><span class="stat-l">provinces, Jaffna to the deep south</span></a>
-      <a href="#plates" class="stat"><span class="stat-n">{layers.length}</span><span class="stat-l">layers of history: Buddhist, Hindu, Muslim, royal, water, colonial, tea</span></a>
+      <a href="#details" class="stat"><span class="stat-n">{layers.length}</span><span class="stat-l">layers of history: Buddhist, Hindu, Muslim, royal, water, colonial, tea</span></a>
     </div>
   </section>
 
   <LayerTiles />
 
-  <section class="plates-sec" id="plates" aria-labelledby="plates-h">
+  <section class="plates-sec" id="details" aria-labelledby="plates-h">
+    <span id="plates" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The field guide</p>
-        <h2 id="plates-h" class="sec-title">The plates</h2>
-        <p class="sec-intro">{entries.length} details that recur across the island. Each plate covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
+        <h2 id="plates-h" class="sec-title">The details</h2>
+        <p class="sec-intro">{entries.length} details that recur across the island. Each one covers what to look for, what it meant, how it changed, the usual misreadings, and where the best examples are.</p>
       </div>
-      <div class="filters chip-row scroll-x" role="group" aria-label="Filter plates by layer">
+      <div class="filters chip-row scroll-x" role="group" aria-label="Filter details by layer">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
         {layers.map((l) => (
           <button type="button" class="chip" data-filter={l} aria-pressed="false"><span class="layer" data-layer={l}>{l}</span></button>
@@ -74,7 +75,7 @@ const pins = allPlaces.map((pl) => {
       <ul class="plate-grid">
         {entries.map((e, i) => <PlateCard entry={e} eager={false} />)}
       </ul>
-      <button type="button" class="btn btn-outline more-plates" data-more-plates>Show all {entries.length} plates</button>
+      <button type="button" class="btn btn-outline more-plates" data-more-plates>Show all {entries.length} details</button>
     </div>
   </section>
 
@@ -88,9 +89,9 @@ const pins = allPlaces.map((pl) => {
           <p><a href="/where-to-look/" class="btn">Open the map <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
           <div class="log" data-log hidden>
             <p class="label">Your field log</p>
-            <p class="log-line"><strong data-log-n>0</strong> of {totalCues} details spotted, across <span data-log-p>0</span> plates.</p>
+            <p class="log-line"><strong data-log-n>0</strong> of {totalCues} features spotted, across <span data-log-p>0</span> details.</p>
             <div class="log-bar"><span data-log-bar style="width:0%"></span></div>
-            <p class="log-note">Kept in this browser only. Tick details off on each plate as you find them.</p>
+            <p class="log-note">Kept in this browser only. Tick features off on each detail page as you find them.</p>
           </div>
         </div>
         <div class="mt-map"><IslandMap pins={pins} /></div>
@@ -101,12 +102,12 @@ const pins = allPlaces.map((pl) => {
   <section class="wrap begin" id="begin" aria-labelledby="begin-h">
     <div class="begin-card">
       <div class="sec-head begin-head">
-        <p class="eyebrow">Plate 01 · a first lesson</p>
+        <p class="eyebrow">Detail 01 · a first lesson</p>
         <h2 id="begin-h" class="sec-title">Every staircase begins with a&nbsp;lesson.</h2>
         <p class="sec-intro">At the foot of the steps into an ancient shrine you'll find a carved half-moon: the <em>sandakada pahana</em>, or moonstone. Most visitors photograph it and walk on. Look closer instead, ring by ring from the outside in, the way your feet approach it.</p>
       </div>
       <Moonstone />
-      <p class="begin-more"><a href="/plates/moonstone/" class="text-link">The full moonstone plate, with the best places to see one</a></p>
+      <p class="begin-more"><a href="/details/moonstone/" class="text-link">The full moonstone page, with the best places to see one</a></p>
     </div>
   </section>
 
@@ -162,6 +163,7 @@ const pins = allPlaces.map((pl) => {
   .stat-l { font-family: var(--f-ui); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
 
   .plates-sec { margin-top: var(--sec-gap); }
+  .anchor-alias { display: block; height: 0; }
   .filters { margin: 0 0 clamp(24px, 3vw, 36px); }
   .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 30px); }
   .plate-grid :global(.plate[hidden]) { display: none; }
@@ -234,16 +236,18 @@ const pins = allPlaces.map((pl) => {
   document.querySelector('[data-more-plates]')?.addEventListener('click', () => {
     document.querySelector('.plate-grid')?.classList.add('show-all');
   });
-  // layer tiles and ?layer= links open the plates filtered to that layer
+  // layer tiles and ?layer= links open the details filtered to that layer
   const pickLayer = (l: string) => document.querySelector<HTMLButtonElement>(`.chip[data-filter="${l}"]`)?.click();
   const wanted = new URLSearchParams(location.search).get('layer');
   if (wanted) pickLayer(wanted);
+  // old /#plates links: the empty #plates anchor keeps them landing here; show the new address
+  if (location.hash === '#plates') history.replaceState(null, '', location.pathname + location.search + '#details');
   document.querySelectorAll<HTMLAnchorElement>('[data-layer-jump]').forEach((a) =>
     a.addEventListener('click', (e) => {
       e.preventDefault();
       pickLayer(a.dataset.layerJump!);
-      history.replaceState(null, '', `/?layer=${a.dataset.layerJump}#plates`);
-      document.getElementById('plates')?.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', `/?layer=${a.dataset.layerJump}#details`);
+      document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' });
     })
   );
   // field log summary

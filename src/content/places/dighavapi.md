@@ -29,4 +29,4 @@ The great stupa is now being rebuilt by the army and the Department of Archaeolo
 
 ## Look closely
 
-Separate old from new. The rising [stupa](/plates/stupa/) is a modern reconstruction, not ancient fabric, so the oldest evidence here is in the inscriptions and the ground plan. The name is a clue too: a "long reservoir" names a [wewa](/plates/wewa/).
+Separate old from new. The rising [stupa](/details/stupa/) is a modern reconstruction, not ancient fabric, so the oldest evidence here is in the inscriptions and the ground plan. The name is a clue too: a "long reservoir" names a [wewa](/details/wewa/).

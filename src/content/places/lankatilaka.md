@@ -34,6 +34,6 @@ The temple stands on a natural rock called Panhalgala. Its image house was recor
 
 ## Look closely
 
-Start at the entrance, where the stair is flanked by gajasinha balustrades, creatures that are part elephant and part lion. Inside, notice that the building serves more than the Buddha: shrines to the gods, each a small [devale](/plates/devale/), are built into the same image house. It is a clear picture of how Buddhism and the worship of the gods sit side by side in Sri Lanka.
+Start at the entrance, where the stair is flanked by gajasinha balustrades, creatures that are part elephant and part lion. Inside, notice that the building serves more than the Buddha: shrines to the gods, each a small [devale](/details/devale/), are built into the same image house. It is a clear picture of how Buddhism and the worship of the gods sit side by side in Sri Lanka.
 
 Outside, look for the inscriptions cut into the rock, in Sinhala and in Tamil. Lankatilaka's sister temple [Gadaladeniya](/places/gadaladeniya/) was built in the same reign, and [Embekke](/places/embekke/) is close by.

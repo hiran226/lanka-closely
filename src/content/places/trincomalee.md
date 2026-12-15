@@ -39,4 +39,4 @@ Between 1622 and 1624 the Portuguese destroyed it and used its stones to build F
 
 ## Look closely
 
-The detail here is the route itself. Walk slowly through the fort gate and look for the [VOC monogram](/plates/voc-gate/) with British insignia above it. Then look at the walls: some of their stones came from the temple you are walking towards. Tradition says a Tamil inscription at the entrance foretold the temple's return. Near the entrance too is the Buddhist Gokanna Rajamaha Viharaya.
+The detail here is the route itself. Walk slowly through the fort gate and look for the [VOC monogram](/details/voc-gate/) with British insignia above it. Then look at the walls: some of their stones came from the temple you are walking towards. Tradition says a Tamil inscription at the entrance foretold the temple's return. Near the entrance too is the Buddhist Gokanna Rajamaha Viharaya.

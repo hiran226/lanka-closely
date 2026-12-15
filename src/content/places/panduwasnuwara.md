@@ -34,4 +34,4 @@ The city had a palace ringed by a moat and a brick rampart, two monasteries and 
 
 Walk the palace plan and keep Polonnaruwa in mind: the layout is almost the same, so this is the king's first draft of his later capital.
 
-The two monasteries follow the Panchayathana arrangement of five main shrines, with [stupas](/plates/stupa/) and [Bodhi shrines](/plates/bodhighara/) among them. Panda Wewa is a reminder that no capital here worked without its [tank](/plates/wewa/).
+The two monasteries follow the Panchayathana arrangement of five main shrines, with [stupas](/details/stupa/) and [Bodhi shrines](/details/bodhighara/) among them. Panda Wewa is a reminder that no capital here worked without its [tank](/details/wewa/).

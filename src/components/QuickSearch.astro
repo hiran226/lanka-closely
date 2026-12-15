@@ -1,11 +1,11 @@
 ---
-/* Site-wide quick search over plates and places. Opens with the search button, "/" or Ctrl+K. */
+/* Site-wide quick search over details and places. Opens with the search button, "/" or Ctrl+K. */
 import { getCollection } from 'astro:content';
 const entries = await getCollection('entries');
 const places = await getCollection('places');
 const index = [
   ...entries.map((e) => ({
-    t: 'Plate', u: `/plates/${e.id}/`, n: e.data.title, s: e.data.native,
+    t: 'Detail', u: `/details/${e.id}/`, n: e.data.title, s: e.data.native,
     d: e.data.kicker, k: `${e.data.title} ${e.data.romanised} ${e.data.layer} ${e.data.summary}`.toLowerCase(),
   })),
   ...places.map((p) => ({
@@ -14,16 +14,16 @@ const index = [
   })),
 ];
 ---
-<button type="button" class="qs-btn" data-qs-open aria-label="Search plates and places" title="Search (press /)">
+<button type="button" class="qs-btn" data-qs-open aria-label="Search details and places" title="Search (press /)">
   <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   <span class="qs-btn-text">Search</span>
   <kbd class="qs-kbd">/</kbd>
 </button>
-<dialog class="qs" data-qs aria-label="Search plates and places">
+<dialog class="qs" data-qs aria-label="Search details and places">
   <div class="qs-box">
     <div class="qs-field">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <input type="search" data-qs-input placeholder="Search plates and places: moonstone, Kandy, fort…" autocomplete="off" aria-controls="qs-results" />
+      <input type="search" data-qs-input placeholder="Search details and places: moonstone, Kandy, fort…" autocomplete="off" aria-controls="qs-results" />
       <button type="button" class="qs-close" data-qs-close aria-label="Close search">Esc</button>
     </div>
     <ul class="qs-results" id="qs-results" data-qs-results role="listbox"></ul>
@@ -86,7 +86,7 @@ const index = [
   function render() {
     if (!list || !input) return;
     const q = input.value.trim().toLowerCase();
-    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : data.filter((d) => d.t === 'Plate').slice(0, 8);
+    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : data.filter((d) => d.t === 'Detail').slice(0, 8);
     sel = 0;
     list.innerHTML = res.length
       ? res.map((it, i) => `<li><a href="${it.u}" role="option" aria-selected="${i === 0}"><span class="qs-t">${it.t}</span><span class="qs-n">${esc(it.n)}<span class="qs-s">${esc(it.s)}</span></span><span class="qs-d">${esc(it.d)}</span></a></li>`).join('')

@@ -46,7 +46,7 @@ sources:
 
 A gedige is a vaulted image house of stone or brick, built to shelter a Buddha image. The name stays attached to two famous buildings, Nalanda Gedige in the Central Province and the Lankatilaka Gedige at Polonnaruwa.
 
-Nalanda is the one to learn from. In 1910 H.C.P. Bell called it the sole example yet found in Ceylon of composite styles judiciously blended. Its ground plan is Buddhist; its hall and door jambs follow Hindu models; its moonstone, [makara](/plates/makara/) balustrade and dwarf figures are Buddhist again, and Tantric carvings appear among them. It is thought to have been a Mahayana sanctuary with Tantric leanings.
+Nalanda is the one to learn from. In 1910 H.C.P. Bell called it the sole example yet found in Ceylon of composite styles judiciously blended. Its ground plan is Buddhist; its hall and door jambs follow Hindu models; its moonstone, [makara](/details/makara/) balustrade and dwarf figures are Buddhist again, and Tantric carvings appear among them. It is thought to have been a Mahayana sanctuary with Tantric leanings.
 
 ## How it changed
 

@@ -47,6 +47,6 @@ The city's monasteries kept building for centuries: the Samadhi Buddha is usuall
 
 ## Look closely
 
-At Ratnaprasada, the chapter house built by Kanittha Tissa in the 2nd century CE, find the [guardstone](/plates/guardstone/) beside the stair and check which hand holds the pot of abundance. At Thuparamaya, the rows of stone pillars around the [stupa](/plates/stupa/) are the remains of a roofed [vatadage](/plates/vatadage/).
+At Ratnaprasada, the chapter house built by Kanittha Tissa in the 2nd century CE, find the [guardstone](/details/guardstone/) beside the stair and check which hand holds the pot of abundance. At Thuparamaya, the rows of stone pillars around the [stupa](/details/stupa/) are the remains of a roofed [vatadage](/details/vatadage/).
 
-At Abhayagiri, look at the base of the stupa for elephant heads alternating with rosettes. At Kuttam Pokuna, the twin [ponds](/plates/pokuna/), note that the two are not the same size. At Isurumuniya, elephants carved in the rock seem to rise out of the pool below them.
+At Abhayagiri, look at the base of the stupa for elephant heads alternating with rosettes. At Kuttam Pokuna, the twin [ponds](/details/pokuna/), note that the two are not the same size. At Isurumuniya, elephants carved in the rock seem to rise out of the pool below them.

@@ -35,4 +35,4 @@ The cathedral you see today was planned from 8 September 1872, commissioned by B
 
 Before going in, pick out the seven saints on the facade. Inside, find the dark-skinned statue of Our Lady of Kotahena to the left in front of the sanctuary, then look ahead to St Lucy on the main altar with her eyes on a dish.
 
-Listen too. The largest of the four bells from Marseilles and christened Anthony Thomas in 1903, weighs 4,300 pounds. The pipe organ was given in 1934. For churches across the island, see the [church](/plates/church/) plate.
+Listen too. The largest of the four bells from Marseilles and christened Anthony Thomas in 1903, weighs 4,300 pounds. The pipe organ was given in 1934. For churches across the island, see the [church](/details/church/) page.

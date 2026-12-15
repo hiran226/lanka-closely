@@ -34,4 +34,4 @@ In 2024 it was placed on UNESCO's Tentative List with Ritigala and other sites a
 
 The missing buildings are the point. There are no stupas, image houses or Bodhi shrines here, only what an ascetic meditation community needed: platforms to sit on, paths to walk and water to bathe in.
 
-On the double platforms, look at the small bridge between the two halves. Then follow the paved paths that link the meditation houses through the forest. The bathing reservoirs are a plainer cousin of the [pokuna](/plates/pokuna/).
+On the double platforms, look at the small bridge between the two halves. Then follow the paved paths that link the meditation houses through the forest. The bathing reservoirs are a plainer cousin of the [pokuna](/details/pokuna/).

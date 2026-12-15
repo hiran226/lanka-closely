@@ -29,4 +29,4 @@ In the Covid lockdown of 2020 and 2021 it closed for the first time in its histo
 
 ## Look closely
 
-Look up from the market crush. The Red Mosque's stripes, domes and minarets stand out in a street of shops, and the design came from pictures of Indo-Saracenic buildings. See [mosque](/plates/mosque/) for how Sri Lanka's mosques took their shapes.
+Look up from the market crush. The Red Mosque's stripes, domes and minarets stand out in a street of shops, and the design came from pictures of Indo-Saracenic buildings. See [mosque](/details/mosque/) for how Sri Lanka's mosques took their shapes.

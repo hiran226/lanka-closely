@@ -33,4 +33,4 @@ The Portuguese demolished the temple in 1578. In 1753 Kirti Sri Rajasinha, a Sin
 
 ## Look closely
 
-Start at the [gopuram](/plates/gopuram/) and its painted figures, then look for the inscribed slab, the record of a Kotte king's tax exemption. The complex is shared: a Kali shrine, shrines to Ganesha and Aiyanar, and a Buddhist vihara all sit within it (see [devale](/plates/devale/)). Animal offerings at the Kali shrine ended by government order in 2011.
+Start at the [gopuram](/details/gopuram/) and its painted figures, then look for the inscribed slab, the record of a Kotte king's tax exemption. The complex is shared: a Kali shrine, shrines to Ganesha and Aiyanar, and a Buddhist vihara all sit within it (see [devale](/details/devale/)). Animal offerings at the Kali shrine ended by government order in 2011.

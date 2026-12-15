@@ -29,4 +29,4 @@ The monastery was ruined around 1215 during Kalinga Magha's invasion and swallow
 
 ## Look closely
 
-Look at the [stupa](/plates/stupa/) as a container: its heart is the dhatugarbha, the relic chamber, and the whole mound exists to protect what lies inside. Then look outward. The rocky hill of Varahasonda rises close by, and Allai Tank, believed to be the old Seruvila lake, is a reminder that great monasteries stood beside a [wewa](/plates/wewa/).
+Look at the [stupa](/details/stupa/) as a container: its heart is the dhatugarbha, the relic chamber, and the whole mound exists to protect what lies inside. Then look outward. The rocky hill of Varahasonda rises close by, and Allai Tank, believed to be the old Seruvila lake, is a reminder that great monasteries stood beside a [wewa](/details/wewa/).

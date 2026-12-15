@@ -43,6 +43,6 @@ Negombo is often called "Little Rome" for its many churches and a Catholic prese
 
 ## Look closely
 
-At the gate, look up at the dated stone set under the gable, then at the arch itself: it is nearly all that survives of the fort. Compare it with the [VOC gate](/plates/voc-gate/) plate.
+At the gate, look up at the dated stone set under the gable, then at the arch itself: it is nearly all that survives of the fort. Compare it with the [VOC gate](/details/voc-gate/) page.
 
-In St Mary's, the fifth church on its site, look up. The ceiling paintings of the life of Christ are by N. S. Godamanne, a local Buddhist painter. For how this church fits the island's story, see [church](/plates/church/).
+In St Mary's, the fifth church on its site, look up. The ceiling paintings of the life of Christ are by N. S. Godamanne, a local Buddhist painter. For how this church fits the island's story, see [church](/details/church/).

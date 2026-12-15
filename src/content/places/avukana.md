@@ -37,6 +37,6 @@ Its height is given differently depending on what is counted. Measured from the 
 
 ## Look closely
 
-The right hand is raised, palm out, in a variation of the abhaya mudra; some read it instead as a gesture of blessing. The left hand gathers the robe at the shoulder. Follow the pleats of the robe down the body: fine, close and regular, with the right shoulder left bare, as on many early [Buddha images](/plates/buddha-image/).
+The right hand is raised, palm out, in a variation of the abhaya mudra; some read it instead as a gesture of blessing. The left hand gathers the robe at the shoulder. Follow the pleats of the robe down the body: fine, close and regular, with the right shoulder left bare, as on many early [Buddha images](/details/buddha-image/).
 
 The flame-like finial above the head is a later addition. Look at the sides of the figure, too: it was never cut free, and remains part of the rock behind it.

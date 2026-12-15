@@ -40,6 +40,6 @@ The temple was destroyed by the Portuguese in the 16th century and its lands wer
 
 ## Look closely
 
-Give most of your time to the walls of the image house. Solias Mendis painted them between about 1930 and 1950, and he did not follow the Kandyan conventions seen at older temples (compare the [murals](/plates/murals/) plate). He looked instead to the ancient paintings of Sigiriya and Ajanta, and the difference shows once you have seen a Kandyan wall. Look for the panels of Sanghamitta arriving with the Bo sapling, and for the story of the temple itself.
+Give most of your time to the walls of the image house. Solias Mendis painted them between about 1930 and 1950, and he did not follow the Kandyan conventions seen at older temples (compare the [murals](/details/murals/) page). He looked instead to the ancient paintings of Sigiriya and Ajanta, and the difference shows once you have seen a Kandyan wall. Look for the panels of Sanghamitta arriving with the Bo sapling, and for the story of the temple itself.
 
-For the forms of the [stupa](/plates/stupa/) and the reclining [Buddha image](/plates/buddha-image/), see those plates.
+For the forms of the [stupa](/details/stupa/) and the reclining [Buddha image](/details/buddha-image/), see those pages.

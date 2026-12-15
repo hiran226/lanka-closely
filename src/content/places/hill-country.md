@@ -33,4 +33,4 @@ The descendants of those workers, the Malaiyaha or Hill Country Tamils, still li
 
 ## Look closely
 
-The landscape is a record of labour as much as of tea. Look past the neat rows of bushes for the [line rooms](/plates/line-rooms/), long terraces of single rooms built for workers' families, and for the small kovils that serve each estate. In the factories, look for the withering lofts where fresh leaf is wilted before rolling and drying. All of these are working places and homes, so look with care and ask before you enter.
+The landscape is a record of labour as much as of tea. Look past the neat rows of bushes for the [line rooms](/details/line-rooms/), long terraces of single rooms built for workers' families, and for the small kovils that serve each estate. In the factories, look for the withering lofts where fresh leaf is wilted before rolling and drying. All of these are working places and homes, so look with care and ask before you enter.

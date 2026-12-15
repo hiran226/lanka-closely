@@ -43,4 +43,4 @@ Tradition says King Valagamba found the footprint while in exile in the 1st cent
 
 Two main routes lead up. From Hatton and Nallathanniya the path is the shortest and steepest, about 5 kilometres and some 5,500 steps, and the best lit. From Ratnapura and Palabaddala it is longer and gentler, the old pilgrim road that passes Bhagavalena.
 
-At the top the platform is small. Look past the crowd to the footprint itself, then listen for the bells: each ring counts a climb, so a pilgrim on their tenth ascent rings ten times. Beside the rock, the shrine of Saman holds images of the god; for shrines of this kind, see [devale](/plates/devale/).
+At the top the platform is small. Look past the crowd to the footprint itself, then listen for the bells: each ring counts a climb, so a pilgrim on their tenth ascent rings ten times. Beside the rock, the shrine of Saman holds images of the god; for shrines of this kind, see [devale](/details/devale/).

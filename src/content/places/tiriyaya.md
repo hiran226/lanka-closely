@@ -31,4 +31,4 @@ The stupa was enlarged in the 8th century. A Sanskrit inscription dated to the 2
 
 ## Look closely
 
-At the top, read the entrance as a set. Each of the four stairs carries [guardstones](/plates/guardstone/) and balustrades, so you can compare them side by side. Then step back: the small [stupa](/plates/stupa/) sits inside concentric rings of stone pillars, the frame of a [vatadage](/plates/vatadage/). On the way down, look for the ponds and the remains of the stone bridge on the lower terraces, where the monastery lived.
+At the top, read the entrance as a set. Each of the four stairs carries [guardstones](/details/guardstone/) and balustrades, so you can compare them side by side. Then step back: the small [stupa](/details/stupa/) sits inside concentric rings of stone pillars, the frame of a [vatadage](/details/vatadage/). On the way down, look for the ponds and the remains of the stone bridge on the lower terraces, where the monastery lived.

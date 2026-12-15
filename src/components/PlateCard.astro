@@ -9,10 +9,10 @@ const no = String(d.number).padStart(2, '0');
 const Tag = tag;
 ---
 <Tag class="plate reveal" data-layer={d.layer} data-filter-item={d.layer}>
-  <a href={`/plates/${entry.id}/`} class="plate-link">
+  <a href={`/details/${entry.id}/`} class="plate-link">
     <div class="plate-img">
       {p ? <Image src={p.img} alt={p.credit.alt || p.credit.caption || d.title} widths={[400, 700, 1000]} sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 30vw" loading={eager ? 'eager' : 'lazy'} format="webp" quality={72} /> : <div class="plate-ph" aria-hidden="true"><span class:list={[d.nativeLang]}>{d.native}</span></div>}
-      <span class="plate-no">Plate {no}</span>
+      <span class="plate-no">Detail {no}</span>
     </div>
     <div class="plate-body">
       <p class="plate-native" lang={d.nativeLang} class:list={[d.nativeLang]}>{d.native}</p>

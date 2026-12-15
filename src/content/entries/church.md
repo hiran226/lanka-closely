@@ -76,7 +76,7 @@ The Portuguese, from 1505, built many Catholic churches, but almost none survive
 
 The British brought Gothic Revival: pointed arches and stained glass, in garrison and planters' churches such as Holy Trinity at Nuwara Eliya, built largely by soldiers and consecrated in 1852. Catholic building flourished again too, most grandly at St Lucia's, raised between the 1870s and 1902.
 
-In the 20th century some churches looked to the island itself. Trinity College Chapel in Kandy, dedicated in 1935, took the Magul Maduwa and the Embekke devale as its models, under a [Kandyan roof](/plates/kandyan-roof/).
+In the 20th century some churches looked to the island itself. Trinity College Chapel in Kandy, dedicated in 1935, took the Magul Maduwa and the Embekke devale as its models, under a [Kandyan roof](/details/kandyan-roof/).
 
 ## Notice this
 

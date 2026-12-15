@@ -40,4 +40,4 @@ The present church was begun under Bishop Bonjean in 1872 (one source gives the 
 
 Watch who comes. Catholics, Buddhists, Hindus and Muslims all pray at Madhu, and during the civil war the shrine sheltered civilians of every faith. The statue is the focus of all of it, so take time near the altar rather than hurrying past.
 
-Then walk round the outside to see how the shrine was built up over time, from the church to the chapel and the Lourdes grotto. For churches across the island, see the [church](/plates/church/) plate.
+Then walk round the outside to see how the shrine was built up over time, from the church to the chapel and the Lourdes grotto. For churches across the island, see the [church](/details/church/) page.

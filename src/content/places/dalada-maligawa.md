@@ -40,6 +40,6 @@ On 25 January 1998 a truck bomb at the entrance killed seventeen people and dama
 
 ## Look closely
 
-Before you go in, look along the moat and the low wall beside it. At the Mahawahalkada, find the [moonstone](/plates/moonstone/) at the foot of the steps, with a pair of elephant figures beside it, then look up at the tiered [roofs](/plates/kandyan-roof/) and the eight sides of the Pattirippuwa.
+Before you go in, look along the moat and the low wall beside it. At the Mahawahalkada, find the [moonstone](/details/moonstone/) at the foot of the steps, with a pair of elephant figures beside it, then look up at the tiered [roofs](/details/kandyan-roof/) and the eight sides of the Pattirippuwa.
 
-Inside, drummers play in the Digge, the hall of the lower shrine. The door of the relic chamber is carved in ivory, and behind it the tooth rests within seven golden caskets, the innermost studded with gems. Each year, in July or August, the Esala Perahera carries the relic through the streets, joined by the processions of the four [devales](/plates/devale/) that guard the city.
+Inside, drummers play in the Digge, the hall of the lower shrine. The door of the relic chamber is carved in ivory, and behind it the tooth rests within seven golden caskets, the innermost studded with gems. Each year, in July or August, the Esala Perahera carries the relic through the streets, joined by the processions of the four [devales](/details/devale/) that guard the city.

@@ -41,6 +41,6 @@ His successor Nissankamalla left his name everywhere. He built the Hatadage, rep
 
 ## Look closely
 
-The Quadrangle is the place to read a whole entrance at once. At the [vatadage](/plates/vatadage/), the [moonstone](/plates/moonstone/) shows the later style, busier and without the bull, with [guardstones](/plates/guardstone/) still beside it. At Lankatilaka the [makara](/plates/makara/) appears twice, on the balustrade and as the arch framing the Buddha, in one of the [gedige](/plates/gedige/) image houses.
+The Quadrangle is the place to read a whole entrance at once. At the [vatadage](/details/vatadage/), the [moonstone](/details/moonstone/) shows the later style, busier and without the bull, with [guardstones](/details/guardstone/) still beside it. At Lankatilaka the [makara](/details/makara/) appears twice, on the balustrade and as the arch framing the Buddha, in one of the [gedige](/details/gedige/) image houses.
 
-At Gal Vihara, look at the standing figure, arms crossed over the chest, and then at the robes: the sculptors used a darker natural band in the granite for a robe border (see [Buddha image](/plates/buddha-image/)). Rankoth Vehera is a textbook bubble-shaped [stupa](/plates/stupa/), and the Nelum Pokuna is a small granite [pokuna](/plates/pokuna/) shaped as an open lotus.
+At Gal Vihara, look at the standing figure, arms crossed over the chest, and then at the robes: the sculptors used a darker natural band in the granite for a robe border (see [Buddha image](/details/buddha-image/)). Rankoth Vehera is a textbook bubble-shaped [stupa](/details/stupa/), and the Nelum Pokuna is a small granite [pokuna](/details/pokuna/) shaped as an open lotus.

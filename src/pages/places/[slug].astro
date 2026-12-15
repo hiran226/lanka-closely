@@ -20,7 +20,7 @@ const all = await getPlaces();
 const self = all.find((p) => p.slug === place.id)!;
 const lang = isTamilScript(d.nativeName) ? 'ta' : 'si';
 
-// Plates that name this place
+// Details that name this place
 const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
 const finds = entries.flatMap((e) =>
   e.data.places.filter((p) => p.placeSlug === place.id).map((p) => ({ entry: e, ...p }))
@@ -122,15 +122,15 @@ const schema = {
     {finds.length > 0 && (
       <section class="wrap finds-sec" aria-labelledby="det-h">
         <div class="sec-head">
-          <p class="eyebrow">Plates</p>
+          <p class="eyebrow">The field guide</p>
           <h2 id="det-h" class="sec-title">Details to find <em>here</em></h2>
         </div>
         <ul class="card-grid">
           {finds.map((f) => (
             <PlaceCard
-              href={`/plates/${f.entry.id}/`}
+              href={`/details/${f.entry.id}/`}
               k={plateKeys(f.entry.id)[0]}
-              meta={`Plate ${String(f.entry.data.number).padStart(2, '0')} · ${f.entry.data.layer}`}
+              meta={`Detail ${String(f.entry.data.number).padStart(2, '0')} · ${f.entry.data.layer}`}
               title={f.entry.data.title}
               text={f.where}
               badge={f.best ? '★ Best example on the island' : undefined}

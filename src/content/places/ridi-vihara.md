@@ -36,4 +36,4 @@ The cave became a shrine in the Kandyan era. King Kirti Sri Rajasinha made major
 
 Look down at the platform of the reclining Buddha. Its Dutch tiles are Bible scenes, reportedly a gift from a Dutch envoy or governor to Kirti Sri Rajasinha that passed to the temple. They show that contact with the Dutch went on even through the war between Kandy and the Dutch.
 
-At the approach, look for the [moonstone](/plates/moonstone/) and the steps flanked by elephants. Near the entrance, Waraka Welandu Viharaya is a small stone [gedige](/plates/gedige/)-type building that looks like a South Indian shrine.
+At the approach, look for the [moonstone](/details/moonstone/) and the steps flanked by elephants. Near the entrance, Waraka Welandu Viharaya is a small stone [gedige](/details/gedige/)-type building that looks like a South Indian shrine.

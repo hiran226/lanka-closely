@@ -41,6 +41,6 @@ Near the fort stands the Public Library, opened in 1933 and run by the municipal
 
 ## Look closely
 
-At Nallur, look past the bright towers. The [gopurams](/plates/gopuram/) are the newest part of the temple, with major ones raised in 2011 and 2015, so their colour says nothing about the age of the shrine behind them. Inside, the focus of worship is the vel, a spear, not a statue.
+At Nallur, look past the bright towers. The [gopurams](/details/gopuram/) are the newest part of the temple, with major ones raised in 2011 and 2015, so their colour says nothing about the age of the shrine behind them. Inside, the focus of worship is the vel, a spear, not a statue.
 
-At the fort, stop under the entrance arch and find the ANNO lettering above it, then look for the King's House, the Queen's House, the Kruys Church and the parade ground: compare them with the [Dutch gate at Galle](/plates/voc-gate/). At the library, look for the memorial to what was lost in 1981.
+At the fort, stop under the entrance arch and find the ANNO lettering above it, then look for the King's House, the Queen's House, the Kruys Church and the parade ground: compare them with the [Dutch gate at Galle](/details/voc-gate/). At the library, look for the memorial to what was lost in 1981.

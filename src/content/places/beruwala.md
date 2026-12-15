@@ -29,4 +29,4 @@ Tradition holds that Arab traders first settled at Beruwala. The date of the Kec
 
 ## Look closely
 
-Notice the setting: the mosque stands on a headland above a harbour, the kind of place where the trading story begins. See [mosque](/plates/mosque/) for the wider story.
+Notice the setting: the mosque stands on a headland above a harbour, the kind of place where the trading story begins. See [mosque](/details/mosque/) for the wider story.

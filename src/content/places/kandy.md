@@ -44,6 +44,6 @@ Around the temple stand four devales, shrines to the gods Natha, Vishnu, Katarag
 
 ## Look closely
 
-The city's parts still work as one in the Esala Perahera. It opens with the kap situveema, when a young jackfruit tree is cut and planted at each of the four [devales](/plates/devale/), and each shrine then sends its own procession behind the Tooth Relic's.
+The city's parts still work as one in the Esala Perahera. It opens with the kap situveema, when a young jackfruit tree is cut and planted at each of the four [devales](/details/devale/), and each shrine then sends its own procession behind the Tooth Relic's.
 
-At the temple itself, look down before you climb: a Kandyan-style [moonstone](/plates/moonstone/) sits at the foot of the Mahawahalkada steps, flatter and simpler than the Anuradhapura ones. Then look up at the tiled [roofs](/plates/kandyan-roof/) and the carved pillars of the audience hall. At the Natha Devale, notice the small domed stupa form over the inner chamber, a Buddhist touch on a South Indian building.
+At the temple itself, look down before you climb: a Kandyan-style [moonstone](/details/moonstone/) sits at the foot of the Mahawahalkada steps, flatter and simpler than the Anuradhapura ones. Then look up at the tiled [roofs](/details/kandyan-roof/) and the carved pillars of the audience hall. At the Natha Devale, notice the small domed stupa form over the inner chamber, a Buddhist touch on a South Indian building.

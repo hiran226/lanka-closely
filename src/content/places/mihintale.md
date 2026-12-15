@@ -41,6 +41,6 @@ Mihintale is not a World Heritage Site in its own right, but it remains a living
 
 ## Look closely
 
-At the Kantaka Cetiya, slow down at the four vahalkada, the frontispieces facing the cardinal points. Elephants, lions, dwarf ganas and deities stand there as guardians and signs of good fortune, a cousin of the [guardstone](/plates/guardstone/) at a shrine door.
+At the Kantaka Cetiya, slow down at the four vahalkada, the frontispieces facing the cardinal points. Elephants, lions, dwarf ganas and deities stand there as guardians and signs of good fortune, a cousin of the [guardstone](/details/guardstone/) at a shrine door.
 
-The Ambasthala Dagoba is a small [stupa](/plates/stupa/) with a bell-shaped dome. Lower down, find Naga Pokuna and Sinha Pokuna, two of the hill's monastic [ponds](/plates/pokuna/).
+The Ambasthala Dagoba is a small [stupa](/details/stupa/) with a bell-shaped dome. Lower down, find Naga Pokuna and Sinha Pokuna, two of the hill's monastic [ponds](/details/pokuna/).

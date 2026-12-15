@@ -31,4 +31,4 @@ The town was also a port for Muslim traders, and the Meeran Jumma Mosque, commis
 
 ## Look closely
 
-At the Old Gate, look on the inner face for the [VOC relief](/plates/voc-gate/): a rooster on a rock above the company's shield, lions either side and the date ANNO MDCLXIX. On the ramparts, the bastions carry names such as Flag Rock, Triton, Aurora, Star, Sun and Moon. For the mosque, see [mosque](/plates/mosque/).
+At the Old Gate, look on the inner face for the [VOC relief](/details/voc-gate/): a rooster on a rock above the company's shield, lions either side and the date ANNO MDCLXIX. On the ramparts, the bastions carry names such as Flag Rock, Triton, Aurora, Star, Sun and Moon. For the mosque, see [mosque](/details/mosque/).

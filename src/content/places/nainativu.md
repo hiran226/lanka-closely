@@ -38,6 +38,6 @@ A short walk away stands Nagapooshani Amman Kovil, honoured as a Shakti Peetha: 
 
 ## Look closely
 
-At Nagadeepa, find the rock inscription before the modern throne: one is the old evidence, the other a 2011 gift recalling the story. The white [stupa](/plates/stupa/) itself is the visible sign of the vihara's place among the sixteen.
+At Nagadeepa, find the rock inscription before the modern throne: one is the old evidence, the other a 2011 gift recalling the story. The white [stupa](/details/stupa/) itself is the visible sign of the vihara's place among the sixteen.
 
-At the kovil, compare the towers. Four [gopurams](/plates/gopuram/) of about 20 to 25 feet stand beside the 108-foot eastern Raja Raja Gopuram, so you can read the temple's growth in the gap between them.
+At the kovil, compare the towers. Four [gopurams](/details/gopuram/) of about 20 to 25 feet stand beside the 108-foot eastern Raja Raja Gopuram, so you can read the temple's growth in the gap between them.

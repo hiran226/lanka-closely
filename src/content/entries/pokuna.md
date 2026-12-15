@@ -57,7 +57,7 @@ A large monastery could have several. On the hill at Mihintale, Naga Pokuna (the
 
 Kuttam Pokuna is usually attributed to Aggabodhi I (575 to 608 CE), though the Central Cultural Fund places it in the 8th or 9th century. The pair were not built at once: the smaller northern pond is the older, and the southern one, about 40 metres long, followed it.
 
-Royal gardens took water further. At Sigiriya, Kashyapa I (477 to 495 CE) laid out his water gardens symmetrically, and their fountains, fed by gravity, still play in the rainy season. The same knowledge that filled the island's great [tanks](/plates/wewa/) was put to work on a smaller, finer scale.
+Royal gardens took water further. At Sigiriya, Kashyapa I (477 to 495 CE) laid out his water gardens symmetrically, and their fountains, fed by gravity, still play in the rainy season. The same knowledge that filled the island's great [tanks](/details/wewa/) was put to work on a smaller, finer scale.
 
 ## Notice this
 

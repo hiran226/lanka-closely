@@ -37,4 +37,4 @@ The tank beside the town, Tissa Wewa, has the same split story. Some sources giv
 
 ## Look closely
 
-Take in the [stupa](/plates/stupa/) from the edge of the lawn: the whitewashed bell, the conical spire and the finial read best from a distance. Then walk to the water. Tissa Wewa is a [wewa](/plates/wewa/), a man-made reservoir, and seeing it beside the stupa shows how closely early religious building and water building went together in Ruhuna.
+Take in the [stupa](/details/stupa/) from the edge of the lawn: the whitewashed bell, the conical spire and the finial read best from a distance. Then walk to the water. Tissa Wewa is a [wewa](/details/wewa/), a man-made reservoir, and seeing it beside the stupa shows how closely early religious building and water building went together in Ruhuna.

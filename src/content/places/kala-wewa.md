@@ -38,6 +38,6 @@ More than fifteen centuries on, the tank is still part of a working irrigation s
 
 ## Look closely
 
-The Yoda Ela is the detail to understand. Over its first 17 miles it falls only about six inches per mile, roughly 10 cm per kilometre: a gradient no eye can see, but water can. It is a fine example of the surveying behind the [tank](/plates/wewa/) system.
+The Yoda Ela is the detail to understand. Over its first 17 miles it falls only about six inches per mile, roughly 10 cm per kilometre: a gradient no eye can see, but water can. It is a fine example of the surveying behind the [tank](/details/wewa/) system.
 
 At the sluice, water passes through a bisokotuwa, a stone-lined valve pit that regulated the outflow and eased the pressure of the water behind the bund. Then visit the [Avukana](/places/avukana/) Buddha nearby, which gazes out over the tank.

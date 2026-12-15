@@ -39,6 +39,6 @@ The site has suffered over time. Some of its carvings were taken away by village
 
 ## Look closely
 
-Walk round the outer ring and count the circles of pillars: three, set round the [stupa](/plates/stupa/). This is the [vatadage](/plates/vatadage/) at its most complete, and you can picture the roof the pillars once held.
+Walk round the outer ring and count the circles of pillars: three, set round the [stupa](/details/stupa/). This is the [vatadage](/details/vatadage/) at its most complete, and you can picture the roof the pillars once held.
 
-At the stair, read the entrance as a set: the [moonstone](/plates/moonstone/) at your feet and the [guardstones](/plates/guardstone/) either side. Then go round to the east to find the one seated Buddha that survives whole.
+At the stair, read the entrance as a set: the [moonstone](/details/moonstone/) at your feet and the [guardstones](/details/guardstone/) either side. Then go round to the east to find the one seated Buddha that survives whole.

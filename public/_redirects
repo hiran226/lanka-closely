@@ -1,0 +1,6 @@
+# The section once called Plates now lives at /details/<slug>/.
+/plates /#details 301
+/plates/ /#details 301
+/details /#details 302
+/details/ /#details 302
+/plates/* /details/:splat 301

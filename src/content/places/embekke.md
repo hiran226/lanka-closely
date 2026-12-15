@@ -31,4 +31,4 @@ Embekke Devalaya, in Udunuwara near Kandy, is a shrine to the god Kataragama. It
 
 The hall is the reason to come. Its timber pillars, brackets and roof carry what is considered the largest collection of wood carving in Sri Lanka. Most visitors look at the pillars at eye level and move on. Look up as well, to where the brackets carry the roof, and you will see the carving continue overhead.
 
-The shrine is a [devale](/plates/devale/), a house for a god, and its roof is a fine example of the [Kandyan roof](/plates/kandyan-roof/).
+The shrine is a [devale](/details/devale/), a house for a god, and its roof is a fine example of the [Kandyan roof](/details/kandyan-roof/).

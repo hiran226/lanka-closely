@@ -42,4 +42,4 @@ A new church was begun in 1828 and consecrated on 1 June 1834; the enlarged chur
 
 Come on a Tuesday, St Anthony's day, and watch the crowd: thousands of devotees of every faith bring candles and offerings, and novenas are said in Tamil, Sinhala and English. The feast on 13 June is preceded by a flag hoisting and novenas and ends with an evening procession.
 
-Inside, find the old statue from Goa and Fr Antonio's tomb, the two oldest threads of the story. For churches across the island, see the [church](/plates/church/) plate.
+Inside, find the old statue from Goa and Fr Antonio's tomb, the two oldest threads of the story. For churches across the island, see the [church](/details/church/) page.

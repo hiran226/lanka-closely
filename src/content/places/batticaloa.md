@@ -32,4 +32,4 @@ It is now a protected archaeological monument, open to the public, and governmen
 
 ## Look closely
 
-Walk the outside first. Water does the defending here: the lagoon guards two sides and a canal the other two, so the fort is ringed by water. Then look at the walls up close, where granite and coral stone sit together. Compare it with the [VOC gate at Galle](/plates/voc-gate/), the work of the same Dutch company.
+Walk the outside first. Water does the defending here: the lagoon guards two sides and a canal the other two, so the fort is ringed by water. Then look at the walls up close, where granite and coral stone sit together. Compare it with the [VOC gate at Galle](/details/voc-gate/), the work of the same Dutch company.

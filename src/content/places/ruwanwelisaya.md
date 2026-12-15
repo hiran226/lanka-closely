@@ -39,6 +39,6 @@ It stands inside the Sacred City of Anuradhapura, inscribed by UNESCO in 1982. F
 
 ## Look closely
 
-Start at the elephant wall. The elephants line the platform all the way round, and part of the row is ancient while part is restored. Then read the [stupa](/plates/stupa/) itself from the ground up: the four vahalkada at the cardinal points, the dome, the square box above it, and the spire. The bubble shape you see is the product of restoration; the builders made a heap of paddy.
+Start at the elephant wall. The elephants line the platform all the way round, and part of the row is ancient while part is restored. Then read the [stupa](/details/stupa/) itself from the ground up: the four vahalkada at the cardinal points, the dome, the square box above it, and the spire. The bubble shape you see is the product of restoration; the builders made a heap of paddy.
 
 Kings have long added to the crown. Aggabodhi I fixed a stone chatra, the parasol at the top, and Dhatusena gave another. Today the highest point is the crystal. Down at eye level, look for the statues of Dutugemunu and his mother by the main entrance, and King Bhatikabhaya shown in worship.

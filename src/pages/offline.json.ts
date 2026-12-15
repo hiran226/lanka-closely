@@ -4,6 +4,6 @@ import { getCollection } from 'astro:content';
 export async function GET() {
   const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
   const places = await getCollection('places');
-  const pages = ['/', '/where-to-look/', '/how-to-look/', '/about/', ...entries.map((e) => `/plates/${e.id}/`), ...places.map((p) => `/places/${p.id}/`)];
+  const pages = ['/', '/where-to-look/', '/how-to-look/', '/about/', ...entries.map((e) => `/details/${e.id}/`), ...places.map((p) => `/places/${p.id}/`)];
   return new Response(JSON.stringify({ pages }), { headers: { 'content-type': 'application/json' } });
 }

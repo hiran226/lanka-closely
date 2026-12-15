@@ -32,6 +32,6 @@ The Buddhist stupa, Kiri Vehera, is dated to around the 1st century BCE, and a 5
 
 ## Look closely
 
-At the Maha Devale, a [devale](/plates/devale/) unlike most, notice what is missing: there is no image. Worship is directed to a yantra kept behind a curtain and covered with a leopard skin, and the priests veil their mouths with white cloth while they serve it.
+At the Maha Devale, a [devale](/details/devale/) unlike most, notice what is missing: there is no image. Worship is directed to a yantra kept behind a curtain and covered with a leopard skin, and the priests veil their mouths with white cloth while they serve it.
 
-Then walk the town as a single site. The Valli shrine stands in front of the [mosque](/plates/mosque/), and the white dome of Kiri Vehera, a classic bell-shaped [stupa](/plates/stupa/), rises beyond. Each keeps its own forms, a few minutes' walk from the others.
+Then walk the town as a single site. The Valli shrine stands in front of the [mosque](/details/mosque/), and the white dome of Kiri Vehera, a classic bell-shaped [stupa](/details/stupa/), rises beyond. Each keeps its own forms, a few minutes' walk from the others.

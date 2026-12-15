@@ -45,4 +45,4 @@ In 1955 the Papal Seminary moved to Pune in India. The Kandy buildings became th
 
 Start with the main building: four storeys of granite blocks, raised in the 1890s for students from across South Asia. Then find the two chapels. The small one on the hill is the first, paid for by Zaleski and now dedicated to Joseph Vaz. St Xavier's Chapel, the old seminary chapel, has been renovated with a new altar.
 
-Before you leave, look out from the hilltop over the Dumbara valley. For churches across the island, see the [church](/plates/church/) plate.
+Before you leave, look out from the hilltop over the Dumbara valley. For churches across the island, see the [church](/details/church/) page.

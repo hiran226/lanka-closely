@@ -39,6 +39,6 @@ The tree lies within the Sacred City of Anuradhapura, a UNESCO site since 1982. 
 
 ## Look closely
 
-This is the first [bodhighara](/plates/bodhighara/), and its shape is still the classic one: a sacred tree lifted on terraces, railed, with lesser trees below. Stand back and count the levels. The main tree rises from the top terrace; the Parivara Bodhi on the four terraces beneath were planted as a living guard around it.
+This is the first [bodhighara](/details/bodhighara/), and its shape is still the classic one: a sacred tree lifted on terraces, railed, with lesser trees below. Stand back and count the levels. The main tree rises from the top terrace; the Parivara Bodhi on the four terraces beneath were planted as a living guard around it.
 
 Then look at what people bring: flowers, lamps, water and fruit, offered with drumming and chanting at the daily rituals. Look up too at the leaves, each one drawn out into a long, slender tip.

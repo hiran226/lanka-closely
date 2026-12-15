@@ -37,4 +37,4 @@ In the 1980s, with the Bowatenna reservoir threatening to flood it, the shrine w
 
 ## Look closely
 
-The building mixes two traditions in plain sight. The plan and the door jambs follow Hindu temple practice, but at the entrance you will find the Sinhala Buddhist set: a plain [moonstone](/plates/moonstone/), [makara](/plates/makara/) balustrades and rows of dwarf figures. Then walk to the south side and look up at the tympanum over the sanctuary for Kubera, the god of wealth, a placement seen only in Sri Lanka.
+The building mixes two traditions in plain sight. The plan and the door jambs follow Hindu temple practice, but at the entrance you will find the Sinhala Buddhist set: a plain [moonstone](/details/moonstone/), [makara](/details/makara/) balustrades and rows of dwarf figures. Then walk to the south side and look up at the tympanum over the sanctuary for Kubera, the god of wealth, a placement seen only in Sri Lanka.

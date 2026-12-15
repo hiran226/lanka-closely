@@ -40,4 +40,4 @@ The caves sit among huge rock formations near Matale, and some carry ancient ins
 
 The temple tells its own founding story in paint. In the Sangayana cave, look for the arahants bent over their palm leaves, writing. It is a picture of the event that made the place famous, painted many centuries later.
 
-Elsewhere, the caves hold seated, standing and reclining [Buddha images](/plates/buddha-image/), among them a reclining figure about ten metres long. Above it, check the ceiling for painted lotuses, and on the walls look for Jataka tales such as the Dahamsonda and Huridatta stories.
+Elsewhere, the caves hold seated, standing and reclining [Buddha images](/details/buddha-image/), among them a reclining figure about ten metres long. Above it, check the ceiling for painted lotuses, and on the walls look for Jataka tales such as the Dahamsonda and Huridatta stories.

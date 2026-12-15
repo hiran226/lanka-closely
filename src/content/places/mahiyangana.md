@@ -36,6 +36,6 @@ Mahiyangana is one of the sixteen Solosmasthana, the most sacred Buddhist places
 
 ## Look closely
 
-The dome you see is the outer shell of a [stupa](/plates/stupa/) that has been enlarged again and again; the chronicle's small first mound lies within it. Think of it as layers rather than one building.
+The dome you see is the outer shell of a [stupa](/details/stupa/) that has been enlarged again and again; the chronicle's small first mound lies within it. Think of it as layers rather than one building.
 
 The paintings once found in the relic chamber, dated to the 9th to 11th centuries, are no longer here: they are in the Anuradhapura Archaeological Museum, so look for them there if you are travelling north.

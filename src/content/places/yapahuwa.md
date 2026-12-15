@@ -32,6 +32,6 @@ The royal moment was short. After 1284 the Pandyans carried the relic away, and 
 
 ## Look closely
 
-The stair is the reason to come. Its steepness gave defenders the high ground, but the top flight is built for ceremony as much as defence. At the doorway, look at the [makara](/plates/makara/) balustrades and the dwarf figures before you look at the lions.
+The stair is the reason to come. Its steepness gave defenders the high ground, but the top flight is built for ceremony as much as defence. At the doorway, look at the [makara](/details/makara/) balustrades and the dwarf figures before you look at the lions.
 
 On the climb above, look for traces of the battle defences on the rock itself.
