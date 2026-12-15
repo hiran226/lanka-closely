@@ -49,9 +49,17 @@ const canonical = new URL(path, Astro.site).toString();
     <meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
+    {path === '/' && (
+      <script type="application/ld+json" set:html={JSON.stringify([
+        { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sri Lanka in Detail', alternateName: 'srilankaindetail.com', url: 'https://srilankaindetail.com/' },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: 'Sri Lanka in Detail', url: 'https://srilankaindetail.com/', logo: 'https://srilankaindetail.com/logo.png' },
+      ])} />
+    )}
     <meta name="google-site-verification" content="z3ai35IuMVA-oTRwrksXyqF0P3wjNxdvcs17Vsmoszg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
