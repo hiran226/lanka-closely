@@ -61,7 +61,7 @@ const side: Record<string, 'l' | 'r'> = {
   .pin.is-active .pin-label { background: var(--ink); color: var(--paper); }
   .pin { transition: opacity 0.3s; }
   .pin.is-dim { opacity: 0.2; }
-  .small .pin-label { display: none; }
-  .small .pin a { pointer-events: none; }
+  .small .pin-label { opacity: 0; transition: opacity 0.2s; }
+  .small .pin a:hover .pin-label, .small .pin a:focus-visible .pin-label, .small .pin.is-active .pin-label { opacity: 1; }
   @media (max-width: 600px) { .pin-label { font-size: 0.56rem; } .dot { width: 11px; height: 11px; } }
 </style>

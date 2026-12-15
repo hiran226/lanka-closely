@@ -81,7 +81,7 @@ const schema = {
       <dl class="facts card-ui">
         <div><dt class="label">What</dt><dd>{d.kind}</dd></div>
         <div><dt class="label">When</dt><dd>{d.period}</dd></div>
-        <div><dt class="label">Where</dt><dd>{d.region} province · <a href={mapsUrl} rel="noopener">open in maps</a></dd></div>
+        <div><dt class="label">Where</dt><dd>{d.region} province · <a href={mapsUrl} target="_blank" rel="noopener">open in maps</a></dd></div>
         {d.unesco ? <div><dt class="label">Status</dt><dd>UNESCO World Heritage</dd></div> : <div><dt class="label">Coordinates</dt><dd class="mono-num">{d.lat.toFixed(3)}, {d.lon.toFixed(3)}</dd></div>}
       </dl>
     </div>
@@ -114,7 +114,7 @@ const schema = {
         )}
         <section class="side-card side-map" aria-label={`${d.name} on the map`}>
           <div class="mini-map"><IslandMap pins={pins} small label={`${d.name} and nearby places`} /></div>
-          <a href={mapsUrl} rel="noopener" class="btn btn-outline side-maps">Open in maps</a>
+          <a href={mapsUrl} target="_blank" rel="noopener" class="btn btn-outline side-maps">Open in maps</a>
         </section>
       </aside>
     </div>
@@ -174,7 +174,7 @@ const schema = {
     {d.sources.length > 0 && (
       <section class="wrap sources" aria-labelledby="src-h">
         <h2 id="src-h" class="label">Sources</h2>
-        <ul>{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
+        <ul>{d.sources.map((s) => <li>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.label}</a> : s.label}</li>)}</ul>
       </section>
     )}
   </article>

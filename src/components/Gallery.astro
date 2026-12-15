@@ -27,8 +27,8 @@ const hasLead = n === 3 || n === 5;
             <figcaption>
               <span class="cap">{p.credit.caption}</span>
               {p.credit.author && <span class="credit">
-                Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a> : p.credit.author},{' '}
-                {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a> : p.credit.license}
+                Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author},{' '}
+                {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} target="_blank" rel="license noopener">{p.credit.license}</a> : p.credit.license}
               </span>}
             </figcaption>
           </figure>

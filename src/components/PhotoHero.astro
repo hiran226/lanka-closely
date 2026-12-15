@@ -15,7 +15,7 @@ const widths = [...ws, Math.min(p.img.width, 2400)];
     <slot />
   </div>
   <p class="ph-credit">
-    {p.credit.caption}{p.credit.author && <Fragment> · Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} rel="noopener">{p.credit.author}</a> : p.credit.author}, {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} rel="license noopener">{p.credit.license}</a> : p.credit.license}</Fragment>}
+    {p.credit.caption}{p.credit.author && <Fragment> · Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author}, {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} target="_blank" rel="license noopener">{p.credit.license}</a> : p.credit.license}</Fragment>}
   </p>
 </section>
 <style>

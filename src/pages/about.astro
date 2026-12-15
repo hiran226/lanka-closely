@@ -39,13 +39,13 @@ import maker from '../assets/about/maker.jpg';
         {allCredits.map((c) => (
           <li>
             <span class="c-cap">{c.caption}</span>
-            <span class="c-by">{c.sourceUrl ? <a href={c.sourceUrl} rel="noopener">{c.author}</a> : c.author} · {c.licenseUrl ? <a href={c.licenseUrl} rel="license noopener">{c.license}</a> : c.license}</span>
+            <span class="c-by">{c.sourceUrl ? <a href={c.sourceUrl} target="_blank" rel="noopener">{c.author}</a> : c.author} · {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="license noopener">{c.license}</a> : c.license}</span>
           </li>
         ))}
         {mapCredit && (
           <li>
             <span class="c-cap">Base map of Sri Lanka</span>
-            <span class="c-by"><a href={mapCredit.sourceUrl} rel="noopener">{mapCredit.author}</a> · <a href={mapCredit.licenseUrl} rel="license noopener">{mapCredit.license}</a> · recoloured</span>
+            <span class="c-by"><a href={mapCredit.sourceUrl} target="_blank" rel="noopener">{mapCredit.author}</a> · <a href={mapCredit.licenseUrl} target="_blank" rel="license noopener">{mapCredit.license}</a> · recoloured</span>
           </li>
         )}
       </ul>
