@@ -1,0 +1,126 @@
+---
+/* Homepage showcase: places with photographs, browsable by province. */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { getPlaces, isTamilScript } from '../lib/places';
+import { photo, plateKeys } from '../lib/photos';
+
+const entries = await getCollection('entries');
+const places = (await getPlaces())
+  .map((pl) => {
+    const linked = entries.filter((e) => e.data.places.some((p) => p.placeSlug === pl.slug));
+    const key = pl.photo && photo(pl.photo) ? pl.photo : photo(`place-${pl.slug}`) ? `place-${pl.slug}` : linked.length ? plateKeys(linked[0].id)[0] : undefined;
+    return { ...pl, thumb: key ? photo(key) : undefined };
+  })
+  .filter((p) => p.thumb);
+const order = ['Northern', 'North Central', 'Eastern', 'North Western', 'Central', 'Uva', 'Sabaragamuwa', 'Western', 'Southern'];
+const regions = order.filter((r) => places.some((p) => p.region === r));
+---
+<section class="ps" aria-labelledby="ps-h" data-ps>
+  <div class="wrap ps-head">
+    <div>
+      <p class="label">The places</p>
+      <h2 id="ps-h">Pick a province, <em>then look closer.</em></h2>
+    </div>
+    <div class="ps-tabs" role="group" aria-label="Show places by province">
+      <button type="button" class="chip" data-r="all" aria-pressed="true">All</button>
+      {regions.map((r) => <button type="button" class="chip" data-r={r} aria-pressed="false">{r}</button>)}
+    </div>
+  </div>
+  <div class="ps-rail-wrap">
+    <ul class="ps-rail" data-rail>
+      {places.map((p) => (
+        <li class="ps-card" data-region={p.region}>
+          <a href={`/places/${p.slug}/`}>
+            <div class="ps-img">
+              <Image src={p.thumb!.img} alt={p.thumb!.credit.alt} widths={[320, 520]} sizes="(max-width: 600px) 70vw, 260px" loading="lazy" format="webp" quality={72} />
+              {p.unesco && <span class="ps-badge mono">UNESCO</span>}
+            </div>
+            <p class="ps-meta label">{p.region} · {p.kind}</p>
+            <p class="ps-name">{p.name}</p>
+            <p class:list={['ps-native', isTamilScript(p.nativeName) ? 'ta' : 'si']} lang={isTamilScript(p.nativeName) ? 'ta' : 'si'}>{p.nativeName}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="wrap ps-foot">
+    <div class="ps-arrows">
+      <button type="button" class="ps-arrow" data-dir="-1" aria-label="Scroll places left">←</button>
+      <button type="button" class="ps-arrow" data-dir="1" aria-label="Scroll places right">→</button>
+    </div>
+    <a href="/where-to-look/" class="text-link">All places, with map and search →</a>
+  </div>
+</section>
+
+<style>
+  .ps { margin-top: clamp(80px, 11vw, 160px); }
+  .ps-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 64px; align-items: end; }
+  .ps-head h2 { font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4.4rem); font-weight: 340; margin-top: 10px; }
+  .ps-head h2 em { font-style: italic; color: var(--laterite); }
+  .ps-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .chip {
+    appearance: none; background: transparent; border: 1px solid var(--rule-strong); color: var(--ink); padding: 7px 14px;
+    border-radius: 999px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .ps-rail-wrap { margin-top: clamp(28px, 4vw, 44px); }
+  .ps-rail {
+    list-style: none; margin: 0; display: flex; gap: clamp(14px, 1.8vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 18px;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+    scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+  }
+  .ps-card { flex: 0 0 clamp(210px, 22vw, 260px); scroll-snap-align: start; }
+  .ps-card[hidden] { display: none; }
+  .ps-card a { display: block; text-decoration: none; color: inherit; }
+  .ps-img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); }
+  .ps-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease), filter 0.6s var(--ease); filter: saturate(0.92); }
+  .ps-card a:hover .ps-img :global(img), .ps-card a:focus-visible .ps-img :global(img) { transform: scale(1.04); filter: saturate(1.05); }
+  .ps-badge {
+    position: absolute; left: 10px; top: 10px; background: color-mix(in srgb, var(--paper) 90%, transparent); color: var(--ink);
+    font-size: 0.6rem; letter-spacing: 0.1em; padding: 4px 7px;
+  }
+  .ps-meta { margin: 12px 0 2px; font-size: 0.62rem; }
+  .ps-name { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.1; margin: 0; }
+  .ps-card a:hover .ps-name { color: var(--laterite-ink); }
+  .ps-native { margin: 2px 0 0; color: var(--ink-3); font-size: 0.95rem; }
+
+  .ps-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; }
+  .ps-arrows { display: flex; gap: 8px; }
+  .ps-arrow {
+    appearance: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent;
+    color: var(--ink); cursor: pointer; font-size: 1rem;
+  }
+  .ps-arrow:hover { background: var(--ink); color: var(--paper); }
+  .text-link { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  @media (max-width: 760px) {
+    .ps-head { grid-template-columns: 1fr; }
+    .ps-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .ps-tabs .chip { white-space: nowrap; }
+    .ps-card { flex-basis: 68vw; }
+    .ps-arrows { display: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ps]').forEach((root) => {
+    const rail = root.querySelector<HTMLElement>('[data-rail]')!;
+    const cards = root.querySelectorAll<HTMLElement>('.ps-card');
+    const chips = root.querySelectorAll<HTMLButtonElement>('.chip[data-r]');
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        const r = c.dataset.r!;
+        chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
+        cards.forEach((card) => (card.hidden = r !== 'all' && card.dataset.region !== r));
+        rail.scrollTo({ left: 0, behavior: 'smooth' });
+      })
+    );
+    root.querySelectorAll<HTMLButtonElement>('.ps-arrow').forEach((b) =>
+      b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: 'smooth' }))
+    );
+  });
+</script>

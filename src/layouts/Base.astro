@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import OfflineSave from '../components/OfflineSave.astro';
 import LogoMark from '../components/LogoMark.astro';
+import Ornament from '../components/Ornament.astro';
 
 interface Props {
   title?: string;
@@ -20,7 +21,7 @@ const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Plates', match: (p: string) => p === '/' || p.startsWith('/plates') },
   { href: '/where-to-look/', label: 'Places', match: (p: string) => p.startsWith('/where-to-look') || p.startsWith('/places') },
-  { href: '/how-to-look/', label: 'How to look', match: (p: string) => p.startsWith('/how-to-look') },
+  { href: '/how-to-look/', label: 'Etiquette', match: (p: string) => p.startsWith('/how-to-look') },
   { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
 ];
 const canonical = new URL(path, Astro.site).toString();
@@ -89,6 +90,7 @@ const canonical = new URL(path, Astro.site).toString();
     </main>
 
     <footer class="site-foot">
+      <div class="wrap foot-orn"><Ornament /></div>
       <div class="wrap foot-inner">
         <div class="foot-brand">
           <p class="foot-title"><LogoMark class="foot-mark" /><span>Sri Lanka <em>in Detail</em></span></p>
@@ -98,8 +100,8 @@ const canonical = new URL(path, Astro.site).toString();
         <div class="foot-cols">
           <ul>
             <li><a href="/">The plates</a></li>
-            <li><a href="/where-to-look/">Where to look</a></li>
-            <li><a href="/how-to-look/">How to look, respectfully</a></li>
+            <li><a href="/where-to-look/">Places and map</a></li>
+            <li><a href="/how-to-look/">Visiting etiquette</a></li>
             <li><a href="/about/">About &amp; sources</a></li>
             <li><a href="/about/#credits">Image credits</a></li>
           </ul>
@@ -156,6 +158,7 @@ const canonical = new URL(path, Astro.site).toString();
   }
 
   .site-foot { border-top: 1px solid var(--rule); margin-top: clamp(64px, 10vw, 140px); padding: 48px 0 64px; background: var(--paper-2); }
+  .foot-orn { margin: -8px auto 40px; }
   .foot-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
   .foot-title { font-family: var(--f-display); font-size: 1.9rem; margin: 0 0 0.3em; }
   .foot-title em { font-style: italic; }

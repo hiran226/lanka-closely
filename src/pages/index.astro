@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Moonstone from '../components/Moonstone.astro';
 import PlateCard from '../components/PlateCard.astro';
-import Photo from '../components/Photo.astro';
 import IslandMap from '../components/IslandMap.astro';
 import OfflineSave from '../components/OfflineSave.astro';
+import PlaceStrip from '../components/PlaceStrip.astro';
+import Ornament from '../components/Ornament.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import { getPlaces } from '../lib/places';
 import { getImage } from 'astro:assets';
 import { photo } from '../lib/photos';
@@ -24,18 +26,23 @@ const pins = allPlaces.map((pl) => {
 });
 ---
 <Base image={heroImg}>
-  <section class="hero wrap">
-    <p class="label hero-label">A field guide to Sri Lanka · {entries.length} plates · {pins.length} places</p>
+  <PhotoHero k="hero" size="tall" class="home-hero">
+    <p class="label hero-label">A field guide to Sri Lanka</p>
     <h1 class="hero-title">Notice what others <em>walk&nbsp;past.</em></h1>
     <div class="hero-sub">
       <p class="lede">Guidebooks tell you where to go in Sri Lanka. This one shows you what you're looking at when you get there: the carved thresholds, guardian stones, brick mountains, ancient tanks, painted towers and quiet details that repeat across the island, and what they meant to the people who made them.</p>
-      <p class="hero-links"><a href="#begin" class="btn">Start at the bottom step</a> <a href="#plates" class="text-link">Browse the plates</a></p>
+      <p class="hero-links"><a href="#plates" class="btn btn-light">Browse the plates</a> <a href="/where-to-look/" class="btn btn-ghost">Explore the places</a></p>
+    </div>
+  </PhotoHero>
+
+  <section class="stats" aria-label="The guide in numbers">
+    <div class="wrap stats-inner">
+      <a href="#plates" class="stat"><span class="stat-n">{entries.length}</span><span class="label">plates, details that recur across the island</span></a>
+      <a href="/where-to-look/" class="stat"><span class="stat-n">{pins.length}</span><span class="label">places, each with its own page</span></a>
+      <a href="/where-to-look/" class="stat"><span class="stat-n">{new Set(allPlaces.map((p) => p.region)).size}</span><span class="label">provinces, Jaffna to the deep south</span></a>
+      <a href="#plates" class="stat"><span class="stat-n">{layers.length}</span><span class="label">layers of history: Buddhist, Hindu, Muslim, royal, water, colonial, tea</span></a>
     </div>
   </section>
-
-  <div class="hero-photo">
-    <Photo k="hero" eager sizes="100vw" widths={[640, 1000, 1400, 1800]} />
-  </div>
 
   <section class="wrap begin" id="begin" aria-labelledby="begin-h">
     <div class="begin-head">
@@ -64,6 +71,10 @@ const pins = allPlaces.map((pl) => {
       </ul>
     </div>
   </section>
+
+  <PlaceStrip />
+
+  <div class="wrap orn-gap"><Ornament /></div>
 
   <section class="wrap why" aria-labelledby="why-h">
     <blockquote class="reveal">
@@ -97,25 +108,32 @@ const pins = allPlaces.map((pl) => {
 </Base>
 
 <style>
-  .hero { padding-top: clamp(40px, 8vw, 110px); padding-bottom: clamp(28px, 4vw, 48px); }
-  .hero-title {
-    font-size: clamp(3.4rem, 1.2rem + 10vw, 11.5rem); line-height: 0.86; letter-spacing: -0.045em; font-weight: 320;
-    margin: 18px 0 0; font-variation-settings: 'opsz' 72;
+  :global(.home-hero) .hero-title {
+    font-size: clamp(3.4rem, 1.2rem + 9.5vw, 10.5rem); line-height: 0.86; letter-spacing: -0.045em; font-weight: 320;
+    margin: 14px 0 0; font-variation-settings: 'opsz' 72; max-width: 11ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
   }
-  .hero-title em { font-style: italic; color: var(--laterite); font-weight: 300; }
-  .hero-sub { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 64px; margin-top: clamp(28px, 4vw, 56px); align-items: end; }
-  .lede { font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.5rem); line-height: 1.4; margin: 0; max-width: 40ch; }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 0; justify-self: end; }
+  :global(.home-hero) .hero-title em { font-style: italic; color: #f0a37f; font-weight: 300; }
+  .hero-sub { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 64px; margin-top: clamp(24px, 3vw, 44px); align-items: end; }
+  .lede { font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.45; margin: 0; max-width: 44ch; color: rgba(246, 239, 226, 0.9); }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; justify-self: end; }
   .btn {
-    display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 13px 20px;
-    font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 1px;
+    display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 14px 22px;
+    font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
   }
   .btn:hover { background: var(--laterite); color: #fff; }
+  .btn-light { background: #f6efe2; color: #1d1814; }
+  .btn-ghost { background: transparent; color: #f6efe2; border: 1px solid rgba(246, 239, 226, 0.55); }
+  .btn-ghost:hover { background: rgba(246, 239, 226, 0.12); border-color: #f6efe2; color: #fff; }
   .text-link { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-  .hero-photo { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
-  .hero-photo :global(.photo-frame) { aspect-ratio: 21 / 9; }
-  .hero-photo :global(figcaption) { max-width: var(--wrap); }
+  .stats { background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+  .stats-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stat { display: grid; gap: 6px; align-content: start; padding: clamp(22px, 3vw, 36px) clamp(12px, 2vw, 28px); text-decoration: none; border-left: 1px solid var(--rule); transition: background 0.3s; }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat:hover { background: var(--paper-3); color: inherit; }
+  .stat-n { font-family: var(--f-display); font-size: clamp(2.6rem, 1.6rem + 3vw, 4.4rem); line-height: 0.9; color: var(--laterite); font-weight: 340; font-variant-numeric: lining-nums; }
+  .stat .label { line-height: 1.5; text-transform: none; letter-spacing: 0.02em; font-size: 0.78rem; }
 
   .begin { margin-top: clamp(72px, 10vw, 150px); }
   .begin-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px 64px; align-items: end; margin-bottom: clamp(28px, 4vw, 56px); }
@@ -137,7 +155,8 @@ const pins = allPlaces.map((pl) => {
   .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 32px); }
   .plate-grid :global(.plate[hidden]) { display: none; }
 
-  .why { margin-top: clamp(80px, 11vw, 160px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+  .orn-gap { margin-top: clamp(64px, 9vw, 120px); }
+  .why { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
   blockquote { margin: 0; }
   blockquote p { font-family: var(--f-display); font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem); line-height: 1.05; font-style: italic; font-weight: 320; margin: 0 0 16px; letter-spacing: -0.02em; }
   .why-text h2 { margin-bottom: 14px; }
@@ -158,9 +177,10 @@ const pins = allPlaces.map((pl) => {
   @media (max-width: 760px) {
     .hero-sub, .begin-head, .plates-head, .why, .map-teaser { grid-template-columns: 1fr; }
     .hero-links { justify-self: start; }
-    .hero-photo { padding-inline: 0; }
-    .hero-photo :global(.photo-frame) { aspect-ratio: 4 / 3; }
-    .hero-photo :global(figcaption) { padding-inline: var(--gutter); }
+    .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat { border-top: 1px solid var(--rule); }
+    .stat:nth-child(-n+2) { border-top: 0; }
     .mt-map { max-width: 340px; }
   }
   @media (max-width: 560px) { .plate-grid { grid-template-columns: 1fr; } }

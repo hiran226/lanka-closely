@@ -50,12 +50,13 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
     <ol class="wtl-list">
       {places.map((p) => (
         <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.kind} ${p.region} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
+          {p.thumb ? <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt="" widths={[260, 520]} sizes="(max-width: 600px) 100vw, 220px" loading="lazy" format="webp" quality={72} /></a> : <span class="pl-thumb pl-thumb-empty" aria-hidden="true"></span>}
+          <div class="pl-body">
           <div class="pl-top">
             <div>
               <p class="pl-region label">{p.region} province · {p.kind}{p.unesco ? ' · UNESCO' : ''}</p>
               <h2><a href={`/places/${p.slug}/`}>{p.name}</a> <span class:list={['pl-native', isTamilScript(p.nativeName) ? 'ta' : 'si']} lang={isTamilScript(p.nativeName) ? 'ta' : 'si'}>{p.nativeName}</span></h2>
             </div>
-            {p.thumb && <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt="" widths={[160, 320]} sizes="120px" loading="lazy" format="webp" quality={70} /></a>}
           </div>
           <p class="pl-blurb">{p.blurb}</p>
           {p.finds.length > 0 && (
@@ -72,6 +73,7 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
             </ul>
           )}
           <p class="pl-more"><a href={`/places/${p.slug}/`} class="text-link">The full {p.name} page →</a></p>
+          </div>
         </li>
       ))}
     </ol>
@@ -99,15 +101,18 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   .pl-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
   .pl h2 a { text-decoration: none; color: inherit; }
   .pl h2 a:hover { color: var(--laterite-ink); }
-  .pl-thumb { display: block; width: 120px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-3); }
-  .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .pl { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 24px; align-items: start; }
+  .pl-thumb { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); border-radius: 2px; }
+  .pl-thumb-empty { background: repeating-linear-gradient(135deg, var(--paper-2) 0 8px, var(--paper-3) 8px 9px); }
+  .pl-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+  .pl-thumb:hover :global(img) { transform: scale(1.05); }
   .pl-more { margin: 14px 0 0; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
   .pl.is-hidden { display: none; }
   .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .search { display: flex; flex-direction: column; gap: 4px; }
   .search input, .search select { font: inherit; font-size: 1rem; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 1px; width: 100%; }
   .count { margin: 0 0 8px; }
-  @media (max-width: 600px) { .pl-thumb { width: 88px; } }
+  @media (max-width: 600px) { .pl { grid-template-columns: 1fr; } .pl-thumb { aspect-ratio: 16 / 9; margin-bottom: 14px; } .pl-thumb-empty { display: none; } }
   .finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .finds a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; text-decoration: none; padding: 10px 12px; background: var(--paper-2); border-left: 3px solid var(--layer-c); }
   .finds a:hover { background: var(--paper-3); }
