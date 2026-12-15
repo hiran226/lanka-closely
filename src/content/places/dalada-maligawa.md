@@ -1,5 +1,5 @@
 ---
-name: "Sri Dalada Maligawa"
+name: "Sri Dalada Maligawa (Temple of the Tooth)"
 nativeName: "ශ්‍රී දළදා මාලිගාව"
 region: "Central"
 lat: 7.2936

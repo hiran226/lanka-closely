@@ -41,11 +41,17 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   </header>
   <div class="wrap" data-wtl>
     <div class="toolbar card-ui">
+      <div class="search-wrap">
       <label class="search">
-        <span class="visually-hidden">Search</span>
+        <span class="visually-hidden">Search places</span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input type="search" data-q placeholder="Kandy, stupa, fort…" autocomplete="off" />
+        <input type="search" data-q placeholder="Kandy, stupa, fort…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sr-list" aria-autocomplete="list" />
       </label>
+      <div class="sr" data-sr hidden>
+        <ul class="sr-list" id="sr-list" role="listbox" aria-label="Matching places"></ul>
+        <button type="button" class="sr-all" data-sr-all></button>
+      </div>
+      </div>
       <div class="tool-row">
         <span class="label tool-l" id="f-layer">Layer</span>
         <div class="filters chip-row scroll-x" role="group" aria-labelledby="f-layer">
@@ -71,7 +77,7 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       </div>
       <ol class="wtl-list">
         {places.map((p) => (
-          <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.kind} ${p.region} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
+          <li id={`place-${p.slug}`} class="pl" data-layers={p.layers.join(' ')} data-region={p.region} data-text={`${p.name} ${p.nativeName} ${p.kind} ${p.region} ${p.blurb} ${p.finds.map((f) => f.entry.data.title).join(' ')}`.toLowerCase()} tabindex="-1">
             {p.thumb ? <a href={`/places/${p.slug}/`} class="pl-thumb" tabindex="-1" aria-hidden="true"><Image src={p.thumb.img} alt={p.thumb.credit.alt || p.name} widths={[360, 560, 800]} sizes="(max-width: 600px) 92vw, (max-width: 1100px) 44vw, 360px" loading="lazy" format="webp" quality={72} />{p.unesco && <span class="pl-badge">UNESCO</span>}</a> : <span class="pl-thumb pl-thumb-empty" aria-hidden="true"></span>}
             <div class="pl-body">
               <p class="pl-region label">{p.region} province · {p.kind}{p.unesco ? ' · UNESCO' : ''}</p>
@@ -110,6 +116,24 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   .search svg { width: 20px; height: 20px; color: var(--laterite); flex: none; }
   .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--f-ui); font-size: 1.02rem; }
   .search input::placeholder { color: var(--ink-3); }
+  .search input::-webkit-search-cancel-button { cursor: pointer; }
+  .search-wrap { position: relative; }
+  .sr {
+    position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; padding: 8px;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-2);
+    max-height: min(70vh, 460px); overflow-y: auto;
+  }
+  .sr[hidden] { display: none; }
+  .sr-list { list-style: none; margin: 0; padding: 0; }
+  .sr-list :global(a) { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); text-decoration: none; color: var(--ink); }
+  .sr-list :global(img), .sr-list :global(.sr-ph) { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: none; background: var(--paper-2); }
+  .sr-list :global(a[aria-selected='true']), .sr-list :global(a:hover) { background: color-mix(in srgb, var(--laterite) 10%, var(--paper-raised)); }
+  .sr-list :global(.sr-n) { display: block; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.2; }
+  .sr-list :global(.sr-m) { display: block; font-family: var(--f-ui); font-size: 0.8rem; color: var(--ink-3); margin-top: 2px; }
+  .sr-list :global(.sr-empty) { padding: 14px 12px; color: var(--ink-2); font-family: var(--f-ui); font-size: 0.92rem; }
+  .sr-all { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--laterite-ink); font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer; border-radius: 0 0 var(--r-md) var(--r-md); }
+  .sr-all:hover { background: color-mix(in srgb, var(--laterite) 8%, transparent); }
+  .sr-all[hidden] { display: none; }
   .tool-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
   .tool-l { margin: 0; }
 
@@ -119,7 +143,7 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
   .count { margin: 0 0 8px; font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
   .map-credit { font-family: var(--f-ui); font-size: 0.72rem; color: var(--ink-3); margin: 8px 0 0; }
 
-  .wtl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .wtl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); scroll-margin-top: 100px; }
   .pl {
     display: flex; flex-direction: column; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden;
     box-shadow: var(--shadow-1); scroll-margin-top: 96px; transition: box-shadow 0.4s var(--ease), border-color 0.3s, transform 0.4s var(--ease);
@@ -198,7 +222,9 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       let n = 0;
       items.forEach((i) => {
         const okLayer = layer === 'all' || (i.dataset.layers || '').split(' ').includes(layer);
-        const ok = okLayer && (!r || i.dataset.region === r) && (!text || (i.dataset.text || '').includes(text));
+        const words = text.split(/\s+/).filter(Boolean);
+        const hay = i.dataset.text || '';
+        const ok = okLayer && (!r || i.dataset.region === r) && words.every((w) => hay.includes(w));
         i.classList.toggle('is-hidden', !ok);
         const pin = root!.querySelector<HTMLElement>(`.pin[data-pin="${i.id.slice(6)}"]`);
         pin?.classList.toggle('is-dim', !ok);
@@ -212,6 +238,49 @@ const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Pl
       apply();
     }));
     q?.addEventListener('input', apply);
+
+    // live results under the search box
+    const sr = root.querySelector<HTMLElement>('[data-sr]');
+    const srList = root.querySelector<HTMLUListElement>('#sr-list');
+    const srAll = root.querySelector<HTMLButtonElement>('[data-sr-all]');
+    const list = root.querySelector<HTMLElement>('.wtl-list');
+    let sel = -1;
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const close = () => { if (sr) sr.hidden = true; q?.setAttribute('aria-expanded', 'false'); sel = -1; };
+    const links = () => [...(srList?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+    const mark = () => links().forEach((a, k) => a.setAttribute('aria-selected', String(k === sel)));
+    function render() {
+      if (!q || !sr || !srList || !srAll) return;
+      const text = q.value.trim().toLowerCase();
+      if (!text) { close(); return; }
+      const shown = [...items].filter((i) => !i.classList.contains('is-hidden'));
+      const name = (i: HTMLElement) => (i.querySelector('h2 a')?.textContent || '').toLowerCase();
+      shown.sort((a, b) => Number(!name(a).includes(text)) - Number(!name(b).includes(text)));
+      srList.innerHTML = shown.length
+        ? shown.slice(0, 6).map((i, k) => {
+            const a = i.querySelector<HTMLAnchorElement>('h2 a')!;
+            const img = i.querySelector<HTMLImageElement>('.pl-thumb img');
+            const meta = i.querySelector('.pl-region')?.textContent || '';
+            return `<li role="presentation"><a role="option" id="sr-${k}" href="${a.getAttribute('href')}">${img ? `<img src="${img.currentSrc || img.src}" alt="" loading="lazy">` : '<span class="sr-ph"></span>'}<span><span class="sr-n">${esc(a.textContent || '')}</span><span class="sr-m">${esc(meta)}</span></span></a></li>`;
+          }).join('')
+        : `<li class="sr-empty">No places match “${esc(q.value.trim())}”. Try a town, a province or a detail like stupa or fort.</li>`;
+      srAll.hidden = shown.length === 0;
+      srAll.textContent = shown.length > 6 ? `Show all ${shown.length} places in the list ↓` : `Show ${shown.length === 1 ? 'it' : 'them'} in the list ↓`;
+      sr.hidden = false;
+      q.setAttribute('aria-expanded', 'true');
+      sel = -1;
+    }
+    q?.addEventListener('input', render);
+    q?.addEventListener('focus', render);
+    q?.addEventListener('keydown', (e) => {
+      const ls = links();
+      if (e.key === 'ArrowDown' && ls.length) { e.preventDefault(); sel = (sel + 1) % ls.length; mark(); ls[sel].scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'ArrowUp' && ls.length) { e.preventDefault(); sel = (sel - 1 + ls.length) % ls.length; mark(); ls[sel].scrollIntoView({ block: 'nearest' }); }
+      else if (e.key === 'Enter' && ls.length) { e.preventDefault(); location.href = ls[Math.max(sel, 0)].href; }
+      else if (e.key === 'Escape') close();
+    });
+    srAll?.addEventListener('click', () => { close(); list?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+    document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.search-wrap')) close(); });
     const pickRegion = (r: string) => {
       region = r;
       regChips.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.region === r)));
