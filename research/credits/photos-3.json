@@ -1,0 +1,50 @@
+{
+  "devale": {
+    "file": "photos/devale.jpg",
+    "commonsTitle": "File:Embekke Temple, 0569.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embekke_Temple,_0569.jpg",
+    "author": "Michael Gunther",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1350,
+    "alt": "A long open hall with a low tiled roof resting on rows of carved wooden pillars, set on a stone platform",
+    "caption": "Embekke Devalaya, Udunuwara"
+  },
+  "devale-2": {
+    "file": "photos/devale-2.jpg",
+    "commonsTitle": "File:Maha Saman Devalaya.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maha_Saman_Devalaya.jpg",
+    "author": "L Manju",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1350,
+    "alt": "A white pillared entrance gate with a tiled roof at the end of a paved drive, white shrine buildings and a tiled roof behind it",
+    "caption": "Maha Saman Devalaya, Ratnapura"
+  },
+  "pokuna": {
+    "file": "photos/pokuna.jpg",
+    "commonsTitle": "File:Twin ponds (Kuttam Pokuna).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Twin_ponds_(Kuttam_Pokuna).jpg",
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 1198,
+    "alt": "A rectangular pond lined with stepped granite slabs, with flights of steps down to the water and pot-shaped stone finials on the rim",
+    "caption": "Kuttam Pokuna, Anuradhapura"
+  },
+  "pokuna-2": {
+    "file": "photos/pokuna-2.jpg",
+    "commonsTitle": "File:Sigiriya 0218.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sigiriya_0218.jpg",
+    "author": "Michael Gunther",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1800,
+    "height": 2255,
+    "alt": "A long narrow pool edged with stepped brick and stone between lawns, with the Sigiriya rock rising above the trees beyond",
+    "caption": "Water gardens, Sigiriya"
+  }
+}
