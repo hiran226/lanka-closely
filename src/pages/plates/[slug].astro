@@ -36,10 +36,10 @@ for (const p of d.places) {
 }
 const pins = [...pinMap.values()];
 ---
-<Base title={d.title} description={d.summary} image={leadPhoto?.img.src} back={{ href: "/#plates", label: "All plates" }}>
+<Base title={d.title} description={d.summary} image={leadPhoto?.img.src} crumbs={[{ label: "Plates", href: "/#plates" }, { label: d.title }]}>
   <article class="plate-page" data-layer={d.layer} data-plate={entry.id} data-total-cues={d.lookFor.length}>
     <header class="wrap plate-head">
-      <p class="crumbs label"><a href="/#plates">The plates</a> <span aria-hidden="true">/</span> Plate {no} of {String(total).padStart(2, '0')}</p>
+      <p class="crumbs label">Plate {no} of {String(total).padStart(2, '0')}</p>
       <div class="head-grid">
         <div>
           <p class={`native ${d.nativeLang}`} lang={d.nativeLang}>{d.native}</p>

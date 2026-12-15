@@ -9,14 +9,14 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
-  back?: { href: string; label: string };
+  crumbs?: { label: string; href?: string }[];
 }
 const {
   title,
   description = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
   image,
   noindex = false,
-  back,
+  crumbs,
 } = Astro.props;
 const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Detail: a field guide to the island's heritage";
 const path = Astro.url.pathname;
@@ -87,19 +87,22 @@ const canonical = new URL(path, Astro.site).toString();
       </div>
     </header>
 
-    {back && (
-      <nav class="backbar wrap" aria-label="Back">
-        <a href={back.href} class="back-btn" data-back data-fallback={back.label}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-back-text>{back.label}</span>
-        </a>
+    {crumbs && crumbs.length > 0 && (
+      <nav class="crumbbar" aria-label="Breadcrumb">
+        <ol class="wrap crumb-list">
+          <li><a href="/" class="crumb-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.8l6.5 5.4M5.5 8v8h3.6v-4.6h1.8V16h3.6V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a></li>
+          {crumbs.map((c, i) => (
+            <li>
+              <svg class="crumb-sep" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+        <script type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+          itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href ?? path, Astro.site).toString() })),
+        })} />
       </nav>
-    )}
-    {back && (
-      <a href={back.href} class="back-float" data-back aria-label={`Back to ${back.label}`} tabindex="-1">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Back</span>
-      </a>
     )}
 
     <main id="main">
@@ -190,23 +193,21 @@ const canonical = new URL(path, Astro.site).toString();
   @media (max-width: 760px) {
     .foot-inner, .foot-cols { grid-template-columns: 1fr; gap: 24px; }
   }
-  .backbar { position: relative; z-index: 5; padding-top: 14px; margin-bottom: -6px; }
-  .back-btn {
-    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink-2);
-    font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 7px 14px 7px 9px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper);
-    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  .crumbbar { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .crumb-list {
+    list-style: none; margin: 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 2px;
+    padding-top: 10px; padding-bottom: 10px; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
   }
-  .back-btn svg, .back-float svg { width: 15px; height: 15px; flex: none; }
-  .back-btn:hover { color: var(--ink); border-color: var(--rule-strong); background: var(--paper-2); }
-  .back-float {
-    position: fixed; left: 16px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 16px 10px 11px; border-radius: 999px; text-decoration: none;
-    background: var(--ink); color: var(--paper); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
-    font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
-    opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  .crumb-list li { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+  .crumb-list a, .crumb-list [aria-current] {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
   }
-  .back-float.is-on { opacity: 1; visibility: visible; transform: none; }
-  .back-float:hover { background: var(--laterite); color: #fff; }
-  @media print { .backbar, .back-float { display: none !important; } }
+  .crumb-list li:first-child a { padding-left: 0; }
+  .crumb-list a { color: var(--ink-3); transition: color 0.2s, background 0.2s; }
+  .crumb-list a:hover { color: var(--ink); background: var(--paper-3); }
+  .crumb-list li:first-child a:hover { padding-left: 8px; margin-left: -8px; }
+  .crumb-list [aria-current] { color: var(--ink); overflow: hidden; text-overflow: ellipsis; max-width: 60vw; display: block; }
+  .crumb-home svg { width: 14px; height: 14px; }
+  .crumb-sep { width: 12px; height: 12px; color: var(--laterite); opacity: 0.7; flex: none; }
+  @media print { .crumbbar { display: none !important; } }
 </style>

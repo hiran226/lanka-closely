@@ -35,26 +35,3 @@ import { registerSW, initOfflineButtons } from './offline';
 registerSW();
 initOfflineButtons();
 
-// Back buttons: go back in history when the visitor came from this site, else follow the link to the parent page
-const backLinks = document.querySelectorAll<HTMLAnchorElement>('[data-back]');
-let cameFromHere = false;
-try { cameFromHere = !!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch {}
-if (cameFromHere) {
-  const t = document.querySelector('[data-back-text]');
-  if (t) t.textContent = 'Back';
-}
-backLinks.forEach((a) =>
-  a.addEventListener('click', (e) => {
-    if (cameFromHere) { e.preventDefault(); history.back(); }
-  })
-);
-const floatBtn = document.querySelector<HTMLElement>('.back-float');
-if (floatBtn) {
-  let on = false;
-  const check = () => {
-    const want = window.scrollY > 700;
-    if (want !== on) { on = want; floatBtn.classList.toggle('is-on', on); floatBtn.tabIndex = on ? 0 : -1; }
-  };
-  addEventListener('scroll', check, { passive: true });
-  check();
-}

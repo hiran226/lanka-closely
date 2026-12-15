@@ -42,18 +42,18 @@ const pins = [
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;
 const ogImage = shownPhoto ? photo(shownPhoto)?.img.src : undefined;
 ---
-<Base title={d.name} description={d.blurb} image={ogImage} back={{ href: "/where-to-look/", label: "All places" }}>
+<Base title={d.name} description={d.blurb} image={ogImage} crumbs={[{ label: "Places", href: "/where-to-look/" }, { label: `${d.region} province`, href: `/where-to-look/?province=${encodeURIComponent(d.region)}` }, { label: d.name }]}>
   <article class="place-page" data-layer={layers[0] ?? 'Royal'}>
     {shownPhoto ? (
       <PhotoHero k={shownPhoto} size="mid" class="place-hero">
-        <p class="crumbs label"><a href="/where-to-look/">Places</a> <span aria-hidden="true">/</span> {d.region} province</p>
+        <p class="crumbs label">{d.region} province · {d.kind}</p>
         <p class:list={['native', lang]} lang={lang}>{d.nativeName}</p>
         <h1>{d.name}</h1>
         <p class="blurb">{d.blurb}</p>
       </PhotoHero>
     ) : (
       <header class="wrap place-head">
-        <p class="crumbs label"><a href="/where-to-look/">Places</a> <span aria-hidden="true">/</span> {d.region} province</p>
+        <p class="crumbs label">{d.region} province · {d.kind}</p>
         <p class:list={['native', lang]} lang={lang}>{d.nativeName}</p>
         <h1>{d.name}</h1>
         <p class="blurb">{d.blurb}</p>
