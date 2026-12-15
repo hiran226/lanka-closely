@@ -5,7 +5,7 @@ region: "Central"
 lat: 7.2936
 lon: 80.6414
 kind: "Royal temple city"
-layers: ["Buddhist", "Royal", "Colonial", "Christian"]
+layers: ["Buddhist", "Royal", "Colonial"]
 period: "Late 16th to early 19th century"
 unesco: true
 blurb: "The last royal capital, where the Temple of the Tooth, four guardian shrines and a king's lake still work together in the Esala Perahera."
