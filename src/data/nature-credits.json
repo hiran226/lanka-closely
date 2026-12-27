@@ -193,51 +193,51 @@
   },
   "hakgala-botanic-garden": {
     "file": "nature/hakgala-botanic-garden.jpg",
-    "commonsTitle": "File:Hakgale botanical garden 2017-10-23 (3).jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgale_botanical_garden_2017-10-23_(3).jpg",
+    "commonsTitle": "File:Hakgale botanical garden 2017-10-23 (12).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgale_botanical_garden_2017-10-23_(12).jpg",
     "author": "Z thomas",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "width": 1920,
     "height": 1440,
-    "alt": "A still pond beneath tree ferns and tall trees in the shaded fern garden at Hakgala Botanic Garden near Nuwara Eliya.",
-    "caption": "Hakgala Botanic Garden, fern pond"
+    "alt": "Terraced rose garden at Hakgala Botanic Garden, with flower beds, a flight of steps and forested hills rising behind",
+    "caption": "Hakgala Botanic Garden, the rose garden"
   },
   "hakgala-botanic-garden-2": {
     "file": "nature/hakgala-botanic-garden-2.jpg",
-    "commonsTitle": "File:Hakgala.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgala.jpg",
-    "author": "Udesh Wijeraja",
+    "commonsTitle": "File:Hakgale botanical garden 2017-10-23 (20).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgale_botanical_garden_2017-10-23_(20).jpg",
+    "author": "Z thomas",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "width": 1920,
     "height": 1440,
-    "alt": "The sheer face of Hakgala Rock rising above forest under a blue sky streaked with high cloud, near the botanic garden.",
-    "caption": "Hakgala Rock above the garden"
+    "alt": "A long garden bungalow with a green roof and flower beds on a lawn, Hakgala Rock rising in the background",
+    "caption": "Hakgala Botanic Garden, with Hakgala Rock behind"
   },
   "hakgala-botanic-garden-3": {
     "file": "nature/hakgala-botanic-garden-3.jpg",
-    "commonsTitle": "File:Flower bed Hakgala Garden.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flower_bed_Hakgala_Garden.jpg",
-    "author": "Sancheevis",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 1920,
-    "height": 1433,
-    "alt": "Bright red salvia flowers in a sunny flower bed at Hakgala Botanic Garden, with more planted beds on the slope behind.",
-    "caption": "Hakgala Botanic Garden, flower bed"
-  },
-  "hakgala-botanic-garden-4": {
-    "file": "nature/hakgala-botanic-garden-4.jpg",
-    "commonsTitle": "File:Hakgala botanical gardens 1.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgala_botanical_gardens_1.jpg",
-    "author": "Prabothd",
+    "commonsTitle": "File:Hakgale botanical garden 2017-10-23 (14).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgale_botanical_garden_2017-10-23_(14).jpg",
+    "author": "Z thomas",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "width": 1920,
     "height": 1440,
-    "alt": "A dense bed of white daisy like flowers with yellow centres, and red blooms in one corner, at Hakgala Botanic Garden.",
-    "caption": "Hakgala Botanic Garden, white flowers"
+    "alt": "Circular rose garden beds edged with wooden fencing on a sloping lawn, with a small gazebo and hills beyond",
+    "caption": "Hakgala Botanic Garden, circular rose beds"
+  },
+  "hakgala-botanic-garden-4": {
+    "file": "nature/hakgala-botanic-garden-4.jpg",
+    "commonsTitle": "File:Hakgale botanical garden 2017-10-23 (21).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hakgale_botanical_garden_2017-10-23_(21).jpg",
+    "author": "Z thomas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1920,
+    "height": 1440,
+    "alt": "Rock garden slopes planted thick with red, orange, pink and blue flowers beneath palms and tall trees",
+    "caption": "Hakgala Botanic Garden, the flower slopes"
   },
   "hanthana": {
     "file": "nature/hanthana.jpg",
@@ -2005,6 +2005,30 @@
   },
   "unawatuna-beach": {
     "file": "nature/unawatuna-beach.jpg",
+    "commonsTitle": "",
+    "sourceUrl": "",
+    "author": "",
+    "license": "",
+    "licenseUrl": "",
+    "width": 1350,
+    "height": 1800,
+    "alt": "Waves breaking on the golden sand of Unawatuna Beach, a glass bottom boat moored in the bay and the green headland curving round behind",
+    "caption": "Unawatuna Beach, looking across the bay"
+  },
+  "unawatuna-beach-2": {
+    "file": "nature/unawatuna-beach-2.jpg",
+    "commonsTitle": "",
+    "sourceUrl": "",
+    "author": "",
+    "license": "",
+    "licenseUrl": "",
+    "width": 1350,
+    "height": 1800,
+    "alt": "Swimmers in the calm water of Unawatuna bay under a cloudy evening sky, with beach cafes, palms and the wooded headland at the far end",
+    "caption": "Unawatuna Beach on a cloudy evening"
+  },
+  "unawatuna-beach-3": {
+    "file": "nature/unawatuna-beach-3.jpg",
     "commonsTitle": "File:Unawatuna Beach from above.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unawatuna_Beach_from_above.jpg",
     "author": "Kondephy",
@@ -2014,30 +2038,6 @@
     "height": 1278,
     "alt": "Unawatuna Beach seen from above, a curve of sand and shallow water backed by palms and wooded hills, with swimmers in the sheltered bay.",
     "caption": "Unawatuna Beach from above"
-  },
-  "unawatuna-beach-2": {
-    "file": "nature/unawatuna-beach-2.jpg",
-    "commonsTitle": "File:Unawatuna Beach.jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unawatuna_Beach.jpg",
-    "author": "Kondephy",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 1920,
-    "height": 1278,
-    "alt": "The long sandy curve of Unawatuna Beach with gentle surf, coconut palms and a wooded point at the far end under white clouds.",
-    "caption": "Unawatuna Beach"
-  },
-  "unawatuna-beach-3": {
-    "file": "nature/unawatuna-beach-3.jpg",
-    "commonsTitle": "File:Colorful sky during sunset (Unsplash).jpg",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_sky_during_sunset_(Unsplash).jpg",
-    "author": "Rowan Heuvel insolitus",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "width": 1920,
-    "height": 1280,
-    "alt": "Coconut palms in silhouette against a fiery orange and pink sunset sky with dark clouds at Unawatuna.",
-    "caption": "Sunset at Unawatuna"
   },
   "weligama-bay": {
     "file": "nature/weligama-bay.jpg",
@@ -2530,5 +2530,17 @@
     "height": 2560,
     "alt": "A little cormorant perched on a bare branch over the green, reflective water of Thalangama lake, its dark plumage glossy in the light.",
     "caption": "Talangama Wetland, a little cormorant"
+  },
+  "unawatuna-beach-4": {
+    "file": "nature/unawatuna-beach-4.jpg",
+    "commonsTitle": "File:Colorful sky during sunset (Unsplash).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_sky_during_sunset_(Unsplash).jpg",
+    "author": "Rowan Heuvel insolitus",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Coconut palms in silhouette against a fiery orange and pink sunset sky with dark clouds at Unawatuna.",
+    "caption": "Sunset at Unawatuna"
   }
 }
