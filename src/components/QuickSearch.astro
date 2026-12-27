@@ -1,11 +1,13 @@
 ---
 /* Site-wide quick search over details and places. Opens with the search button, "/" or Ctrl+K. */
 import { getEntries, getLPlaces } from '../i18n/content';
-import { langFromUrl, localize, useT, provinceName, layerName } from '../i18n/ui';
+import { getHubs, spotPath, cityPath } from '../lib/nature';
+import { langFromUrl, localize, useT, provinceName, layerName, kindName, regionName } from '../i18n/ui';
 const lang = langFromUrl(Astro.url);
 const tr = useT(lang);
 const entries = await getEntries(lang);
 const places = await getLPlaces(lang);
+const hubs = await getHubs(lang);
 // n: shown name, e: English name (also matched on Sinhala pages), k: everything searchable
 const index = [
   ...entries.map((e) => ({
@@ -18,6 +20,17 @@ const index = [
     d: `${provinceName(lang, p.data.region)} · ${p.data.kind}`,
     k: [p.data.name, p.en.data.name, p.data.nativeName, p.data.kind, p.data.region, provinceName(lang, p.data.region), p.data.blurb].join(' ').toLowerCase(),
   })),
+  // beautiful places: each hub city page, then each place
+  ...hubs.map((h) => ({
+    t: tr('searchTypeNature'), u: localize(lang, cityPath(h.slug)), n: tr('nCityTitle', { city: h.name }), e: `Beautiful places in ${h.nameEn}`, s: '',
+    d: h.spots.length === 1 ? tr('nCount1') : tr('nCountN', { n: h.spots.length }),
+    k: [h.name, h.nameEn, 'beautiful nature', tr('navNature'), regionName(lang, h.region)].join(' ').toLowerCase(),
+  })),
+  ...hubs.flatMap((h) => h.spots.map((s) => ({
+    t: tr('searchTypeNature'), u: localize(lang, spotPath(s)), n: s.data.name, e: s.nameEn, s: lang === 'si' && s.data.nativeName === s.data.name ? '' : s.data.nativeName,
+    d: `${h.name} · ${kindName(lang, s.data.kind)}`,
+    k: [s.data.name, s.nameEn, s.data.nativeName, s.data.kind, kindName(lang, s.data.kind), h.name, h.nameEn, tr('navNature'), s.data.blurb].join(' ').toLowerCase(),
+  }))),
 ];
 ---
 <button type="button" class="qs-btn" data-qs-open aria-label={tr('searchAria')} title={tr('searchTitle')}>

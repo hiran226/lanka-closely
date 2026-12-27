@@ -1,0 +1,82 @@
+---
+/* Card for one beautiful place: photo, type, effort, city. Filterable by data attributes on the hub page.
+   A spot without a photo gets a soft painted landscape instead of an empty box. */
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { kindTone } from '../lib/nature';
+import { langFromUrl, useT, kindName, effortName } from '../i18n/ui';
+interface Props {
+  href: string; k?: string; title: string; native?: string; kind: string; effort: string; city?: string; text?: string;
+  sizes?: string; level?: 'h2' | 'h3'; attrs?: Record<string, string | undefined>; textLang?: string; eager?: boolean;
+}
+const { href, k, title, native, kind, effort, city, text, sizes = '(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 30vw', level = 'h3', attrs = {}, textLang, eager = false } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const p = k ? photo(k) : undefined;
+const H = level;
+---
+<li class="sc" data-layer={kindTone(kind)} {...attrs}>
+  <div class="sc-img">
+    {p
+      ? <Image src={p.img} alt={p.credit.alt || title} widths={[400, 700, 1000]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} format="webp" quality={72} />
+      : (
+        <span class="sc-empty" aria-hidden="true">
+          <svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><path d="M0 62 28 34l16 14 22-26 28 30 26-16v44H0Z" fill="currentColor" opacity=".22"/><path d="M0 70 34 50l20 10 26-14 40 20v14H0Z" fill="currentColor" opacity=".35"/><circle cx="92" cy="18" r="7" fill="currentColor" opacity=".3"/></svg>
+          <span class="sc-empty-t">{tr('nNoPhoto')}</span>
+        </span>
+      )}
+    <span class="sc-effort" data-effort={effort}>{effortName(lang, effort)}</span>
+  </div>
+  <div class="sc-body">
+    <p class="sc-meta label"><span class="sc-kind">{kindName(lang, kind)}</span>{city && <Fragment> · {city}</Fragment>}</p>
+    <H class="sc-title"><a href={href} class="sc-link" lang={textLang}>{title}</a></H>
+    {native && <p class="sc-native" lang="si">{native}</p>}
+    {text && <p class="sc-text" lang={textLang}>{text}</p>}
+  </div>
+</li>
+<style>
+  .sc {
+    list-style: none; position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s;
+  }
+  .sc:hover, .sc:focus-within { transform: translateY(-5px); box-shadow: var(--shadow-2); border-color: var(--rule-strong); }
+  .sc.is-hidden { display: none; }
+  .sc-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-3); margin: 8px 8px 0; border-radius: calc(var(--r-lg) - 6px); }
+  .sc-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .sc:hover .sc-img :global(img), .sc:focus-within .sc-img :global(img) { transform: scale(1.06); }
+  .sc-empty {
+    position: absolute; inset: 0; display: grid; place-items: end start; color: var(--layer-c);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--layer-c) 16%, var(--paper-2)), color-mix(in srgb, var(--layer-c) 6%, var(--paper-3)));
+  }
+  .sc-empty svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sc-empty-t { position: relative; margin: 0 0 12px 14px; font-family: var(--f-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-2); }
+  .sc-effort {
+    position: absolute; right: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(247, 241, 230, 0.94); color: #1d1814;
+    font-family: var(--f-ui); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .sc-effort::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4d8a3a; }
+  .sc-effort[data-effort='Moderate']::before { background: #c98a1c; }
+  .sc-effort[data-effort='Hard']::before { background: #b23a2a; }
+  .sc-body { padding: 14px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .sc-meta { margin: 0 0 6px; }
+  .sc-kind { color: var(--layer-c); font-weight: 600; }
+  .sc-title { font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.6rem); line-height: 1.12; letter-spacing: -0.015em; }
+  .sc-link { text-decoration: none; color: inherit; }
+  .sc-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  .sc-link:focus-visible { outline: none; }
+  .sc:has(.sc-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .sc:hover .sc-title { color: var(--laterite-ink); }
+  .sc-native { margin: 2px 0 0; color: var(--ink-3); font-size: 0.95rem; font-family: var(--f-si); }
+  .sc-text { margin: 8px 0 0; color: var(--ink-2); font-size: 0.96rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 560px) {
+    .sc { flex-direction: row; align-items: flex-start; }
+    .sc-img { width: 108px; flex: none; aspect-ratio: 1 / 1; margin: 8px 0 8px 8px; border-radius: calc(var(--r-lg) - 8px); }
+    .sc-effort { right: auto; left: 5px; top: 5px; padding: 3px 7px; font-size: 0.58rem; }
+    .sc-effort::before { width: 5px; height: 5px; }
+    .sc-body { padding: 10px 14px 12px; min-width: 0; }
+    .sc-meta { font-size: 0.64rem; margin-bottom: 3px; }
+    .sc-title { font-size: 1.14rem; }
+    .sc-text { font-size: 0.9rem; line-height: 1.42; margin-top: 6px; }
+  }
+</style>

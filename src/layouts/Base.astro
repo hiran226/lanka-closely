@@ -13,6 +13,7 @@ import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-la
 import sansLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import { getEntries } from '../i18n/content';
 import { getPlaces } from '../lib/places';
+import { getHubs, cityPath } from '../lib/nature';
 import { langFromUrl, localize, alternates, useT, regionName, htmlLang, hreflang, ogLocale, REGIONS } from '../i18n/ui';
 import OfflineSave from '../components/OfflineSave.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
@@ -57,6 +58,7 @@ const otherLang = lang === 'si' ? 'en' : 'si';
 const nav = [
   { href: '/', label: tr('navDetails'), match: (p: string) => p === '/' || p.startsWith('/details') },
   { href: '/where-to-look/', label: tr('navPlaces'), match: (p: string) => p.startsWith('/where-to-look') || p.startsWith('/places') },
+  { href: '/beautiful-places/', label: tr('navNature'), match: (p: string) => p.startsWith('/beautiful-places') },
   { href: '/how-to-look/', label: tr('navEtiquette'), match: (p: string) => p.startsWith('/how-to-look') },
   { href: '/about/', label: tr('navAbout'), match: (p: string) => p.startsWith('/about') },
 ];
@@ -75,6 +77,8 @@ const plates = await getEntries(lang);
 const placeRegions = new Set((await getPlaces(lang)).map((p) => p.region));
 const provinces = REGIONS.filter((r) => placeRegions.has(r));
 const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent(r)}`);
+// beautiful places: hub cities that have at least one published place
+const natureHubs = await getHubs(lang);
 ---
 <!doctype html>
 <html lang={htmlLang[lang]} class="no-js">
@@ -170,6 +174,12 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
             <ul class="menu-prov">
               {provinces.map((r) => <li><a href={provHref(r)}>{regionName(lang, r)}</a></li>)}
             </ul>
+            {natureHubs.length > 0 && <p class="label menu-sub">{tr('menuNatureCities')}</p>}
+            {natureHubs.length > 0 && (
+              <ul class="menu-prov">
+                {natureHubs.map((h) => <li><a href={L(cityPath(h.slug))}>{h.name}</a></li>)}
+              </ul>
+            )}
           </nav>
         </div>
       </div>
@@ -210,6 +220,7 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
             <ul>
               <li><a href={L('/')}>{tr('footDetails')}</a></li>
               <li><a href={L('/where-to-look/')}>{tr('footPlaces')}</a></li>
+              <li><a href={L('/beautiful-places/')}>{tr('footNature')}</a></li>
               <li><a href={L('/how-to-look/')}>{tr('footEtiquette')}</a></li>
               <li><a href={L('/about/')}>{tr('footAbout')}</a></li>
               <li><a href={L('/about/#credits')}>{tr('footCredits')}</a></li>
@@ -219,6 +230,13 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
             <p class="foot-h">{tr('footProvinces')}</p>
             <ul>
               {provinces.map((r) => <li><a href={provHref(r)}>{regionName(lang, r)}</a></li>)}
+            </ul>
+          </div>
+          <div class="foot-col">
+            <p class="foot-h">{tr('footNatureH')}</p>
+            <ul>
+              {natureHubs.map((h) => <li><a href={L(cityPath(h.slug))}>{h.name}</a></li>)}
+              <li><a href={L('/beautiful-places/')}>{tr('footNatureAll')}</a></li>
             </ul>
           </div>
           <div class="foot-col foot-plates">
@@ -319,7 +337,10 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
     font-family: var(--f-ui); font-size: 0.86rem; text-decoration: none; color: var(--ink-2); background: var(--paper);
   }
 
-  @media (max-width: 940px) {
+  @media (max-width: 1260px) {
+    .nav a { padding: 0 10px; }
+  }
+  @media (max-width: 1080px) {
     .nav { display: none; }
     .menu-btn { display: grid; }
     .head-actions { margin-left: auto; }
@@ -334,7 +355,7 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
   }
   /* small phones: the switch lives in the menu instead */
   @media (max-width: 560px) { .lang-btn { display: none; } }
-  @media (min-width: 941px) { .menu-panel { display: none; } }
+  @media (min-width: 1081px) { .menu-panel { display: none; } }
 
   /* homepage: header floats over the photo until you scroll */
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .head-bar {
@@ -392,7 +413,7 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
   .foot-title em { font-style: italic; }
   .foot-title :global(.foot-mark) { width: 40px; height: 40px; color: var(--laterite); flex: none; }
   .foot-line { color: var(--ink-2); max-width: 36ch; margin-bottom: 22px; }
-  .foot-nav { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 32px; }
+  .foot-nav { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 32px; }
   .foot-h { font-family: var(--f-ui); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--laterite-ink); margin: 0 0 14px; }
   .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .foot-plates ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
@@ -407,6 +428,10 @@ const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent
   .foot-links > a:not(.foot-top-link):hover, .foot-links button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
   @media (max-width: 1000px) {
     .foot-top { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-plates { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
     .foot-nav { grid-template-columns: 1fr 1fr; }

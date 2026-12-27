@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "kandy",
+    "name": "Kandy",
+    "nameSi": "මහනුවර",
+    "region": "Central",
+    "lat": 7.2931,
+    "lon": 80.635,
+    "intro": "Kandy sits in a bowl of green hills where the Mahaweli loops around the city, so forest, tea and mountain views begin within minutes of the lake. It makes an easy base for ridge walks on Hanthana, the quiet Bellwood hills, a famous botanic garden and drives up to the Knuckles.",
+    "introSi": ""
+  },
+  {
+    "slug": "nuwara-eliya",
+    "name": "Nuwara Eliya",
+    "nameSi": "නුවර එළිය",
+    "region": "Central",
+    "lat": 6.9667,
+    "lon": 80.7667,
+    "intro": "Nuwara Eliya is the highest and coolest town of the hill country, set among tea estates below Pidurutalagala, the island's tallest mountain. From here you reach a misty lake, a garden beneath a great rock, small waterfalls in the tea and the high plateau of Horton Plains.",
+    "introSi": ""
+  },
+  {
+    "slug": "ella",
+    "name": "Ella",
+    "nameSi": "ඇල්ල",
+    "region": "Uva",
+    "lat": 6.8753,
+    "lon": 81.0383,
+    "intro": "Ella is a small hill town at about 1,000 m, perched at the top of the Ella Gap where the highlands fall away towards the southern plains. Easy walks lead from the main street to tea covered peaks, a famous railway viaduct and a roadside waterfall.",
+    "introSi": ""
+  },
+  {
+    "slug": "haputale",
+    "name": "Haputale",
+    "nameSi": "හපුතලේ",
+    "region": "Uva",
+    "lat": 6.7678,
+    "lon": 80.9586,
+    "intro": "Haputale clings to a narrow ridge at the southern edge of the hill country, so on clear mornings it looks over both the highlands and the plains far below. Around it lie Lipton's famous tea estate lookout, misty forest trails and two of the tallest waterfalls on the island.",
+    "introSi": ""
+  },
+  {
+    "slug": "hatton",
+    "name": "Hatton",
+    "nameSi": "හැටන්",
+    "region": "Central",
+    "lat": 6.8897,
+    "lon": 80.5981,
+    "intro": "Hatton is a busy tea town in the heart of the hill country and the usual gateway to the Nallathanniya path up Adam's Peak. The valleys around it hold big tea estates, reservoirs and some of the tallest and widest waterfalls in Sri Lanka.",
+    "introSi": ""
+  },
+  {
+    "slug": "kitulgala",
+    "name": "Kitulgala",
+    "nameSi": "කිතුල්ගල",
+    "region": "Sabaragamuwa",
+    "lat": 6.9972,
+    "lon": 80.4111,
+    "intro": "Kitulgala is a small village in a deep, rain soaked valley on the Kelani river, on the road from Colombo to Hatton and Adam's Peak. It is Sri Lanka's white water rafting centre, with lowland rainforest just across the river.",
+    "introSi": ""
+  },
+  {
+    "slug": "sigiriya",
+    "name": "Sigiriya",
+    "nameSi": "සීගිරිය",
+    "region": "Central",
+    "lat": 7.9569,
+    "lon": 80.7597,
+    "intro": "The flat dry zone plains around Sigiriya are dotted with huge granite rocks, old irrigation reservoirs and wild jungle. Beyond the famous rock fortress, this is the best base on the island for sunrise rock climbs and for watching wild elephants gather at the tanks.",
+    "introSi": ""
+  },
+  {
+    "slug": "trincomalee",
+    "name": "Trincomalee",
+    "nameSi": "ත්‍රිකුණාමළය",
+    "region": "Eastern",
+    "lat": 8.5667,
+    "lon": 81.2333,
+    "intro": "Trincomalee sits on one of the world's great natural harbours, with long pale beaches running north towards Nilaveli. Its calm season, roughly April to September, is the opposite of the south coast, making it the island's summer beach and snorkelling base.",
+    "introSi": ""
+  },
+  {
+    "slug": "jaffna",
+    "name": "Jaffna",
+    "nameSi": "යාපනය",
+    "region": "Northern",
+    "lat": 9.6647,
+    "lon": 80.0167,
+    "intro": "Jaffna sits on a flat peninsula at the northern tip of Sri Lanka, surrounded by lagoons, islands joined by causeways and long shallow beaches. Its landscapes feel very different from the south, with palmyra palms, sand dunes, wild horses and baobab trees.",
+    "introSi": ""
+  },
+  {
+    "slug": "arugam-bay",
+    "name": "Arugam Bay",
+    "nameSi": "ආරුගම් බොක්ක",
+    "region": "Eastern",
+    "lat": 6.85,
+    "lon": 81.833,
+    "intro": "Arugam Bay is a laid back surf village on the south east coast, close to the town of Pottuvil. Between May and September it opens onto quiet headlands, mangrove lagoons full of birds and the wild elephant country of Kumana and Lahugala.",
+    "introSi": ""
+  },
+  {
+    "slug": "mirissa",
+    "name": "Mirissa and Weligama",
+    "nameSi": "මිරිස්ස සහ වැලිගම",
+    "region": "Southern",
+    "lat": 5.9458,
+    "lon": 80.4597,
+    "intro": "Mirissa and Weligama are neighbouring bays on the south coast, a few kilometres apart, known for palm covered headlands, gentle surf and blue whale trips. The sea is calmest from about December to March and turns rough from May to October.",
+    "introSi": ""
+  },
+  {
+    "slug": "galle",
+    "name": "Galle",
+    "nameSi": "ගාල්ල",
+    "region": "Southern",
+    "lat": 6.0328,
+    "lon": 80.2156,
+    "intro": "Galle is best known for its Dutch fort, yet within half an hour lie sheltered bays, a forest covered headland, a mangrove lake dotted with islands and lowland rainforest. The coast here is calmest from about December to March.",
+    "introSi": ""
+  },
+  {
+    "slug": "ratnapura",
+    "name": "Ratnapura and Sinharaja",
+    "nameSi": "රත්නපුර සහ සිංහරාජ",
+    "region": "Sabaragamuwa",
+    "lat": 6.6806,
+    "lon": 80.4022,
+    "intro": "Ratnapura, the city of gems, sits in one of the wettest corners of the island, ringed by rainforest, rivers and waterfalls. It is the northern gateway to Sinharaja, Sri Lanka's best known rainforest, and a fair base for the elephants of Udawalawe to the south east.",
+    "introSi": ""
+  },
+  {
+    "slug": "colombo",
+    "name": "Colombo",
+    "nameSi": "කොළඹ",
+    "region": "Western",
+    "lat": 6.9344,
+    "lon": 79.8428,
+    "intro": "Colombo is a busy capital, yet it keeps a surprising ring of wetlands, parks and seafront where water birds, monitor lizards and even rare monkeys live within reach of the traffic. These make easy, restful outings for the first or last day of a trip.",
+    "introSi": ""
+  }
+]

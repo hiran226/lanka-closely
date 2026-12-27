@@ -61,4 +61,34 @@ const placesSi = defineCollection({
   schema: placeSchema,
 });
 
-export const collections = { entries, places, entriesSi, placesSi };
+// Beautiful places: natural, scenic spots grouped by hub city (src/data/nature-hubs.json).
+export const NATURE_KINDS = ['Viewpoint', 'Waterfall', 'Hike', 'Mountain', 'Lake', 'Forest', 'Garden', 'Beach', 'Island', 'Wildlife', 'Tea country', 'River', 'Cave', 'Plain'] as const;
+export const NATURE_EFFORT = ['Easy', 'Moderate', 'Hard'] as const;
+// Sinhala blurbs run longer in characters than the English, so they get a little more room.
+const natureSchema = (blurbMax: number) => z.object({
+  name: z.string(),
+  nativeName: z.string(),
+  city: z.string(),
+  lat: z.number(),
+  lon: z.number(),
+  kind: z.enum(NATURE_KINDS),
+  effort: z.enum(NATURE_EFFORT),
+  walk: z.string().optional(),
+  bestTime: z.string(),
+  ticketed: z.boolean().optional(),
+  blurb: z.string().max(blurbMax),
+  highlights: z.array(z.string()).default([]),
+  tips: z.array(z.string()).default([]),
+  photo: z.string().optional(),
+  sources: z.array(src).default([]),
+});
+const nature = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/nature' }),
+  schema: natureSchema(200),
+});
+const natureSi = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/si/nature' }),
+  schema: natureSchema(320),
+});
+
+export const collections = { entries, places, entriesSi, placesSi, nature, natureSi };

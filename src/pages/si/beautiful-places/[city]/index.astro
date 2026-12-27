@@ -1,0 +1,6 @@
+---
+import NatureCity from '../../../../views/NatureCity.astro';
+import { natureCityPaths } from '../../../../lib/nature';
+export const getStaticPaths = () => natureCityPaths('si');
+---
+<NatureCity {...Astro.props} />

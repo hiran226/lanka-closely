@@ -1,0 +1,251 @@
+---
+/* Beautiful places hub page: /beautiful-places/ and /si/beautiful-places/.
+   City chips are plain links to the city pages; with JavaScript they filter this page instantly instead. */
+import Base from '../layouts/Base.astro';
+import IslandMap from '../components/IslandMap.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import SpotCard from '../components/SpotCard.astro';
+import HubTile from '../components/HubTile.astro';
+import { abs, shareImage } from '../lib/seo';
+import { getHubs, cityPath, spotPath, kindTone } from '../lib/nature';
+import { langFromUrl, localize, useT, kindName, effortName, regionName, htmlLang } from '../i18n/ui';
+
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const L = (p: string) => localize(lang, p);
+const hubs = await getHubs(lang);
+const hubName = new Map(hubs.map((h) => [h.slug, h]));
+const spots = hubs.flatMap((h) => h.spots).sort((a, b) => b.data.lat - a.data.lat);
+const kindOrder = ['Viewpoint', 'Hike', 'Mountain', 'Waterfall', 'Lake', 'River', 'Forest', 'Garden', 'Tea country', 'Wildlife', 'Beach', 'Island', 'Cave', 'Plain'];
+const kinds = kindOrder.filter((k) => spots.some((s) => s.data.kind === k));
+const lead = spots.find((s) => s.data.kind === 'Viewpoint' || s.data.kind === 'Mountain') ?? spots[0];
+const pins = spots.map((s) => ({ slug: s.slug, name: s.data.name, lat: s.data.lat, lon: s.data.lon, layers: [kindTone(s.data.kind)], count: 0, href: L(spotPath(s)) }));
+const share = lead ? await shareImage(lead.photoKey) : undefined;
+const schema = {
+  '@type': 'CollectionPage',
+  name: tr('nTitle'),
+  description: tr('nDescription'),
+  url: abs(L('/beautiful-places/')),
+  inLanguage: htmlLang[lang],
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: spots.length,
+    itemListElement: spots.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.data.name, url: abs(L(spotPath(s))) })),
+  },
+};
+const msgs = { count1: tr('nCount1'), countN: tr('nCountN') };
+const hay = (s: (typeof spots)[number]) => {
+  const h = hubName.get(s.data.city)!;
+  return [s.data.name, s.nameEn, s.data.nativeName, s.data.kind, kindName(lang, s.data.kind), effortName(lang, s.data.effort), h.name, h.nameEn, regionName(lang, h.region), s.data.blurb]
+    .filter(Boolean).join(' ').toLowerCase();
+};
+const statLine = tr('nStats', { n: spots.length, c: hubs.length });
+---
+<Base crumbs={[{ label: tr('nCrumb') }]} schema={schema} title={tr('nTitle')} description={tr('nDescription')} image={share}>
+  {lead ? (
+    <PhotoHero k={lead.photoKey} size="mid" class="bp-hero">
+      <div class="bp-copy">
+        <p class="eyebrow">{tr('nEyebrow')}</p>
+        <h1 set:html={tr('nH1Html')} />
+        <p class="bp-intro">{tr('nIntro')}</p>
+        <p class="bp-stat">{statLine}</p>
+      </div>
+    </PhotoHero>
+  ) : (
+    <header class="wrap page-head">
+      <p class="eyebrow">{tr('nEyebrow')}</p>
+      <h1 set:html={tr('nH1Html')} />
+      <p class="bp-intro plain">{tr('nIntro')}</p>
+    </header>
+  )}
+
+  {spots.length === 0 && (
+    <section class="wrap soon" aria-labelledby="soon-h">
+      <div class="soon-card card-ui">
+        <svg class="soon-art" viewBox="0 0 120 80" aria-hidden="true"><path d="M0 62 28 34l16 14 22-26 28 30 26-16v44H0Z" fill="currentColor" opacity=".25"/><path d="M0 70 34 50l20 10 26-14 40 20v14H0Z" fill="currentColor" opacity=".45"/><circle cx="92" cy="18" r="7" fill="currentColor" opacity=".35"/></svg>
+        <div>
+          <h2 id="soon-h" class="soon-h">{tr('nComingTitle')}</h2>
+          <p>{tr('nComingText')}</p>
+          <p><a href={L('/where-to-look/')} class="btn">{tr('nComingLink')} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {hubs.length > 0 && (
+    <section class="wrap cities" aria-labelledby="cities-h">
+      <div class="sec-head">
+        <p class="eyebrow">{tr('nCitiesEyebrow')}</p>
+        <h2 id="cities-h" class="sec-title" set:html={tr('nCitiesTitleHtml')} />
+      </div>
+      <ul class="hub-rail">
+        {hubs.map((h) => <HubTile hub={h} />)}
+      </ul>
+    </section>
+  )}
+
+  {spots.length > 0 && (
+    <section class="wrap explore" data-bp data-msgs={JSON.stringify(msgs)} aria-label={tr('nSearch')}>
+      <div class="toolbar card-ui">
+        <label class="search js-only">
+          <span class="visually-hidden">{tr('nSearch')}</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" data-q placeholder={tr('nPlaceholder')} autocomplete="off" />
+        </label>
+        <div class="tool-row">
+          <span class="label tool-l" id="f-city">{tr('nCity')}</span>
+          <div class="chip-row scroll-x" role="group" aria-labelledby="f-city">
+            <a class="chip js-only" href={L('/beautiful-places/')} data-city="" aria-current="true">{tr('nAllCities')}</a>
+            {hubs.map((h) => <a class="chip" href={L(cityPath(h.slug))} data-city={h.slug}>{h.name}</a>)}
+          </div>
+        </div>
+        {kinds.length > 1 && (
+          <div class="tool-row js-only">
+            <span class="label tool-l" id="f-kind">{tr('nKind')}</span>
+            <div class="chip-row scroll-x" role="group" aria-labelledby="f-kind">
+              <button type="button" class="chip" data-kind="" aria-pressed="true">{tr('all')}</button>
+              {kinds.map((k) => <button type="button" class="chip" data-kind={k} aria-pressed="false"><span class="layer" data-layer={kindTone(k)}>{kindName(lang, k)}</span></button>)}
+            </div>
+          </div>
+        )}
+      </div>
+      <div class="bp-grid">
+        <div class="bp-map">
+          <div class="map-card card-ui">
+            <p class="count" data-count aria-live="polite">{spots.length === 1 ? tr('nCount1') : tr('nCountN', { n: spots.length })}</p>
+            <IslandMap pins={pins} label={tr('nMapLabel')} />
+            <p class="map-credit">{tr('wMapCredit')}</p>
+          </div>
+        </div>
+        <div>
+          <ul class="spot-grid">
+            {spots.map((s) => (
+              <SpotCard
+                href={L(spotPath(s))}
+                k={s.photoKey}
+                title={s.data.name}
+                kind={s.data.kind}
+                effort={s.data.effort}
+                city={hubName.get(s.data.city)!.name}
+                text={s.data.blurb}
+                textLang={s.translated ? undefined : 'en'}
+                level="h2"
+                sizes="(max-width: 600px) 92vw, (max-width: 1100px) 44vw, 360px"
+                attrs={{ 'data-city': s.data.city, 'data-kind': s.data.kind, 'data-slug': s.slug, 'data-text': hay(s) }}
+              />
+            ))}
+          </ul>
+          <p class="no-match" data-empty hidden>{tr('nNoMatch')}</p>
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .bp-copy { max-width: 900px; }
+  h1 { font-size: clamp(2.8rem, 1.4rem + 5.4vw, 6.4rem); font-weight: 330; letter-spacing: -0.04em; line-height: 0.95; margin-top: 14px; }
+  h1 :global(em) { color: var(--laterite); }
+  :global(.bp-hero) h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, 0.3); }
+  :global(.bp-hero) h1 :global(em) { color: var(--on-photo-accent); }
+  :global(html[lang='si']) h1 { font-size: clamp(2.3rem, 1.2rem + 4vw, 5rem); line-height: 1.2; }
+  .bp-intro { max-width: 56ch; font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem); margin-top: 20px; color: var(--on-photo-2); }
+  .bp-intro.plain { color: var(--ink-2); }
+  .bp-stat { margin: 18px 0 0; font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; color: var(--on-photo); }
+  .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: clamp(20px, 3vw, 36px); }
+
+  .soon { margin-top: clamp(16px, 3vw, 32px); }
+  .soon-card { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(24px, 4vw, 48px); border-radius: var(--r-xl); }
+  .soon-art { width: 100%; color: var(--layer-plantation); }
+  .soon-h { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); font-weight: 360; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .soon-card p { color: var(--ink-2); max-width: 56ch; }
+  @media (max-width: 600px) { .soon-card { grid-template-columns: 1fr; } .soon-art { max-width: 140px; } }
+
+  .cities { margin-top: var(--sec-gap); }
+  .hub-rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(14px, 2vw, 24px); }
+
+  .explore { margin-top: var(--sec-gap); }
+  .toolbar { position: relative; z-index: 4; display: grid; gap: 14px; padding: clamp(16px, 2vw, 24px); border-radius: var(--r-xl); margin-bottom: clamp(28px, 4vw, 44px); }
+  .search { display: flex; align-items: center; gap: 12px; padding: 0 18px; min-height: 54px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule-strong); transition: border-color 0.2s, box-shadow 0.2s; }
+  .search:focus-within { border-color: var(--laterite); box-shadow: 0 0 0 3px var(--laterite-soft); }
+  .search svg { width: 20px; height: 20px; color: var(--laterite); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--f-ui); font-size: 1.02rem; }
+  .search input::placeholder { color: var(--ink-3); }
+  .tool-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; }
+  :global(html[lang='si']) .tool-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .tool-l { margin: 0; }
+  a.chip { text-decoration: none; }
+  a.chip[aria-current='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: var(--shadow-1); }
+  :global(.no-js) .js-only { display: none; }
+
+  .bp-grid { display: grid; grid-template-columns: minmax(260px, 0.66fr) minmax(0, 1.5fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .bp-map { position: sticky; top: 92px; }
+  .map-card { padding: 18px; border-radius: var(--r-xl); }
+  .count { margin: 0 0 8px; font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .map-credit { font-family: var(--f-ui); font-size: 0.72rem; color: var(--ink-3); margin: 8px 0 0; }
+  .spot-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .no-match { padding: 28px; text-align: center; color: var(--ink-2); font-family: var(--f-ui); background: var(--paper-2); border-radius: var(--r-lg); }
+  .no-match[hidden] { display: none; }
+
+  @media (max-width: 860px) {
+    .bp-grid { grid-template-columns: 1fr; }
+    .bp-map { position: static; max-width: 420px; margin-inline: auto; width: 100%; }
+    .tool-row, :global(html[lang='si']) .tool-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .spot-grid { grid-template-columns: 1fr; gap: 12px; }
+    .hub-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-bp]');
+  if (root) {
+    let m: Record<string, string> = {};
+    try { m = JSON.parse(root.dataset.msgs || '{}'); } catch {}
+    const items = [...root.querySelectorAll<HTMLElement>('.spot-grid > li')];
+    const cityChips = [...root.querySelectorAll<HTMLAnchorElement>('a.chip[data-city]')];
+    const kindChips = [...root.querySelectorAll<HTMLButtonElement>('button.chip[data-kind]')];
+    const q = root.querySelector<HTMLInputElement>('[data-q]');
+    const count = root.querySelector('[data-count]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    let city = '';
+    let kind = '';
+    function apply() {
+      const words = (q?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      for (const i of items) {
+        const hay = i.dataset.text || '';
+        const ok = (!city || i.dataset.city === city) && (!kind || i.dataset.kind === kind) && words.every((w) => hay.includes(w));
+        i.classList.toggle('is-hidden', !ok);
+        root!.querySelector(`.pin[data-pin="${i.dataset.slug}"]`)?.classList.toggle('is-dim', !ok);
+        if (ok) n++;
+      }
+      if (count) count.textContent = n === 1 ? (m.count1 || '1 place') : (m.countN || '{n} places').replace('{n}', String(n));
+      if (empty) empty.hidden = n > 0;
+    }
+    function pickCity(c: string, push: boolean) {
+      city = c;
+      cityChips.forEach((o) => o.setAttribute('aria-current', String((o.dataset.city || '') === c)));
+      apply();
+      if (push) {
+        const u = new URL(location.href);
+        if (c) u.searchParams.set('city', c); else u.searchParams.delete('city');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    }
+    cityChips.forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let new-tab clicks open the city page
+      e.preventDefault();
+      pickCity(a.dataset.city || '', true);
+    }));
+    kindChips.forEach((b) => b.addEventListener('click', () => {
+      kind = b.dataset.kind || '';
+      kindChips.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      apply();
+    }));
+    q?.addEventListener('input', apply);
+    const want = new URLSearchParams(location.search).get('city');
+    if (want && cityChips.some((o) => o.dataset.city === want)) pickCity(want, false);
+  }
+</script>

@@ -38,6 +38,8 @@ export default defineConfig({
         if (path === '/') { item.changefreq = 'weekly'; item.priority = 1.0; }
         else if (path.startsWith('/details/') || path === '/where-to-look/') { item.changefreq = 'monthly'; item.priority = 0.8; }
         else if (path.startsWith('/places/')) { item.changefreq = 'monthly'; item.priority = 0.7; }
+        else if (path === '/beautiful-places/') { item.changefreq = 'weekly'; item.priority = 0.8; }
+        else if (path.startsWith('/beautiful-places/')) { item.changefreq = 'monthly'; item.priority = path.split('/').length > 4 ? 0.7 : 0.8; }
         else { item.changefreq = 'yearly'; item.priority = 0.5; }
         return item;
       },

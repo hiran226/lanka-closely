@@ -8,6 +8,7 @@ import PlaceStrip from '../components/PlaceStrip.astro';
 import Ornament from '../components/Ornament.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import LayerTiles from '../components/LayerTiles.astro';
+import NatureTeaser from '../components/NatureTeaser.astro';
 import { getPlaces } from '../lib/places';
 import { abs } from '../lib/seo';
 import { getEntries } from '../i18n/content';
@@ -104,6 +105,8 @@ const pins = allPlaces.map((pl) => {
       </section>
     </div>
   </PlaceStrip>
+
+  <NatureTeaser />
 
   <section class="wrap begin" id="begin" aria-labelledby="begin-h">
     <div class="begin-card">

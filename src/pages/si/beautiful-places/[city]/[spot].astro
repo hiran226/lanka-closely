@@ -1,0 +1,6 @@
+---
+import NatureSpot from '../../../../views/NatureSpot.astro';
+import { natureSpotPaths } from '../../../../lib/nature';
+export const getStaticPaths = () => natureSpotPaths('si');
+---
+<NatureSpot {...Astro.props} />

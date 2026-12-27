@@ -1,7 +1,14 @@
 import type { ImageMetadata } from 'astro';
 import credits from '../data/credits.json';
+import natureCredits from '../data/nature-credits.json';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.jpg', { eager: true });
+// Beautiful places: src/assets/nature/<key>.jpg, credited in src/data/nature-credits.json.
+// Everywhere else on the site they are addressed as "nature/<key>", so the two sets never collide.
+const natureFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/nature/*.jpg', { eager: true });
+export const NATURE_PREFIX = 'nature/';
+/** Site-wide photo key of a nature photo, for photo(), PhotoHero, Gallery, PlaceCard and shareImage. */
+export const natureKey = (key: string) => `${NATURE_PREFIX}${key}`;
 
 export interface Credit {
   file: string;
@@ -15,14 +22,19 @@ export interface Credit {
 }
 
 export function photo(key: string) {
-  const img = files[`/src/assets/photos/${key}.jpg`]?.default;
-  const credit = (credits as Record<string, Credit>)[key];
+  const nature = key.startsWith(NATURE_PREFIX);
+  const k = nature ? key.slice(NATURE_PREFIX.length) : key;
+  const img = (nature ? natureFiles[`/src/assets/nature/${k}.jpg`] : files[`/src/assets/photos/${k}.jpg`])?.default;
+  const credit = ((nature ? natureCredits : credits) as Record<string, Credit>)[k];
   if (!img || !credit) return undefined;
   return { img, credit, key };
 }
 
-export const allCredits = Object.entries(credits as Record<string, any>)
-  .filter(([k, v]) => !k.startsWith('_') && (v as any).author)
+export const allCredits = [
+  ...Object.entries(credits as Record<string, any>).map(([k, v]) => [k, v] as const),
+  ...Object.entries(natureCredits as Record<string, any>).map(([k, v]) => [natureKey(k), v] as const),
+]
+  .filter(([k, v]) => !k.split('/').pop()!.startsWith('_') && (v as any).author)
   .map(([key, c]) => ({ key, ...(c as Credit) }));
 export const mapCredit = (credits as any)._map;
 

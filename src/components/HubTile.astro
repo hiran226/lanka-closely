@@ -1,0 +1,45 @@
+---
+/* Photo tile for one beautiful places hub city: name, province, number of places. */
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { cityPath, type Hub } from '../lib/nature';
+import { langFromUrl, localize, useT, regionName } from '../i18n/ui';
+interface Props { hub: Hub; note?: string; sizes?: string; active?: boolean }
+const { hub, note, sizes = '(max-width: 600px) 80vw, (max-width: 1000px) 40vw, 300px', active = false } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+// lead photo: prefer a view over the city, else the first place
+const lead = hub.spots.find((s) => ['Viewpoint', 'Mountain', 'Hike'].includes(s.data.kind)) ?? hub.spots[0];
+const p = lead ? photo(lead.photoKey) : undefined;
+const n = hub.spots.length;
+---
+<li class="ht">
+  <a href={localize(lang, cityPath(hub.slug))} aria-current={active ? 'page' : undefined}>
+    {p ? <Image src={p.img} alt="" widths={[360, 560, 800]} sizes={sizes} loading="lazy" format="webp" quality={72} /> : <span class="ht-empty" aria-hidden="true"></span>}
+    <span class="ht-shade" aria-hidden="true"></span>
+    <span class="ht-copy">
+      <span class="ht-meta">{regionName(lang, hub.region)}{note ? ` · ${note}` : ''}</span>
+      <span class="ht-name">{hub.name}</span>
+      <span class="ht-count">{n === 1 ? tr('nCount1') : tr('nCountN', { n })} <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+</li>
+<style>
+  .ht { list-style: none; }
+  .ht a {
+    position: relative; display: flex; align-items: flex-end; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate;
+    border-radius: var(--r-lg); text-decoration: none; color: var(--on-photo); background: #2a3a2c; box-shadow: var(--shadow-1);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  }
+  .ht a:hover, .ht a:focus-visible { transform: translateY(-5px); box-shadow: var(--shadow-2); color: var(--on-photo); }
+  .ht :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.1s var(--ease); }
+  .ht a:hover :global(img) { transform: scale(1.06); }
+  .ht-empty { position: absolute; inset: 0; z-index: -2; background: linear-gradient(160deg, #46624a, #1f2c22); }
+  .ht-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(12, 10, 8, 0.86) 0%, rgba(12, 10, 8, 0.3) 45%, rgba(12, 10, 8, 0) 70%); }
+  .ht-copy { display: grid; gap: 4px; padding: 18px 20px 20px; }
+  .ht-meta { font-family: var(--f-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-photo-accent); }
+  .ht-name { font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .ht-count { font-family: var(--f-ui); font-size: 0.86rem; color: var(--on-photo-2); }
+  .ht a[aria-current='page'] { outline: 3px solid var(--laterite); outline-offset: 3px; }
+  :global(html[lang='si']) .ht-meta { letter-spacing: 0; text-transform: none; }
+</style>
