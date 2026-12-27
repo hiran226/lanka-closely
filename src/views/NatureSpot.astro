@@ -48,7 +48,8 @@ const pins = [
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;
 const share = await shareImage(spot.photoKey);
 const pageUrl = abs(L(spotPath(spot)));
-const title = `${d.name}, ${hub.name}`;
+const cityShort = hub.name.split(' and ')[0];
+const title = d.name.toLowerCase().includes(cityShort.toLowerCase()) || (d.name.length + cityShort.length) > 46 ? d.name : `${d.name}, ${cityShort}`;
 const schema = {
   '@type': 'TouristAttraction',
   name: d.name,

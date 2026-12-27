@@ -8,7 +8,7 @@ export async function offlinePages(lang: Lang): Promise<string[]> {
   const places = await getLPlaces(lang);
   const hubs = await getHubs(lang);
   const base = [
-    '/', '/where-to-look/', '/beautiful-places/', '/how-to-look/', '/about/',
+    '/', '/details/', '/where-to-look/', '/beautiful-places/', '/how-to-look/', '/about/',
     ...entries.map((e) => `/details/${e.id}/`),
     ...places.map((p) => `/places/${p.id}/`),
     ...hubs.flatMap((h) => [cityPath(h.slug), ...h.spots.map((s) => spotPath(s))]),

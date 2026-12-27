@@ -1,0 +1,97 @@
+---
+/* /details/ and /si/details/: every detail, server rendered, with an optional layer filter on top. */
+import Base from '../layouts/Base.astro';
+import PlateCard from '../components/PlateCard.astro';
+import PillarCard from '../components/PillarCard.astro';
+import { getPlaces } from '../lib/places';
+import { getSpots } from '../lib/nature';
+import { abs, shareImage } from '../lib/seo';
+import { getEntries } from '../i18n/content';
+import { langFromUrl, localize, useT, layerName, htmlLang } from '../i18n/ui';
+
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const L = (p: string) => localize(lang, p);
+const entries = await getEntries(lang);
+const places = await getPlaces(lang);
+const spots = await getSpots(lang);
+const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Christian', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
+const share = await shareImage('moonstone');
+const schema = {
+  '@type': 'CollectionPage',
+  name: tr('dxTitle'),
+  description: tr('dxDescription', { n: entries.length }),
+  url: abs(L('/details/')),
+  inLanguage: htmlLang[lang],
+  ...(share ? { image: share.url } : {}),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: entries.length,
+    itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: abs(L(`/details/${e.id}/`)) })),
+  },
+};
+---
+<Base crumbs={[{ label: tr('navDetails') }]} schema={schema} title={tr('dxTitle')} description={tr('dxDescription', { n: entries.length })} image={share}>
+  <div data-pillar="detail">
+    <header class="wrap page-head">
+      <p class="eyebrow page-eyebrow">{tr('homeDetailsEyebrow')}</p>
+      <h1 class="page-title" set:html={tr('dxH1Html')} />
+      <p class="page-intro">{tr('homeDetailsIntro', { n: entries.length })}</p>
+    </header>
+    <section class="wrap" aria-labelledby="dx-all-h">
+      <h2 id="dx-all-h" class="visually-hidden">{tr('footDetailsAll', { n: entries.length })}</h2>
+      <div class="filters chip-row scroll-x" role="group" aria-label={tr('homeFilterAria')} data-dx-filters hidden>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{tr('all')}</button>
+        {layers.map((l) => (
+          <button type="button" class="chip" data-filter={l} aria-pressed="false"><span class="layer" data-layer={l}>{layerName(lang, l)}</span></button>
+        ))}
+      </div>
+      <ul class="plate-grid">
+        {entries.map((e, i) => <PlateCard entry={e} eager={i < 3} />)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="wrap sec dx-next" aria-labelledby="dx-next-h">
+    <div class="sec-head">
+      <p class="eyebrow">{tr('dxNextEyebrow')}</p>
+      <h2 id="dx-next-h" class="sec-title" set:html={tr('dxNextTitleHtml')} />
+    </div>
+    <ul class="dx-pillars">
+      <PillarCard pillar="heritage" href={L('/where-to-look/')} k="place-ruwanwelisaya" title={tr('pHeritageTitle')} text={tr('pHeritageText')} count={tr('pHeritageCount', { n: places.length })} cta={tr('pHeritageCta')} />
+      <PillarCard pillar="nature" href={L('/beautiful-places/')} k="nature/little-adams-peak" title={tr('pNatureTitle')} text={tr('pNatureText')} count={tr('pNatureCount', { n: spots.length })} cta={tr('pNatureCta')} />
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .filters { margin: 0 0 clamp(24px, 3vw, 36px); }
+  .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 30px); }
+  .plate-grid :global(.plate[hidden]) { display: none; }
+  .dx-pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 30px); }
+  @media (max-width: 1000px) { .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .plate-grid { gap: 12px; } }
+  @media (max-width: 760px) { .dx-pillars { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // The full list is in the page; the layer chips only narrow it down.
+  const bar = document.querySelector<HTMLElement>('[data-dx-filters]');
+  if (bar) {
+    bar.hidden = false;
+    const chips = bar.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
+    const items = document.querySelectorAll<HTMLElement>('[data-filter-item]');
+    const pick = (f: string, push = true) => {
+      chips.forEach((o) => o.setAttribute('aria-pressed', String(o.dataset.filter === f)));
+      items.forEach((it) => {
+        const show = f === 'all' || it.dataset.filterItem === f;
+        it.hidden = !show;
+        if (show) it.classList.add('is-in');
+      });
+      if (push) history.replaceState(null, '', f === 'all' ? location.pathname : `${location.pathname}?layer=${f}`);
+    };
+    chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.filter!)));
+    const wanted = new URLSearchParams(location.search).get('layer');
+    if (wanted && [...chips].some((c) => c.dataset.filter === wanted)) pick(wanted, false);
+  }
+</script>

@@ -8,7 +8,7 @@ const tr = useT(lang);
   <section class="wrap" style="padding-block: clamp(60px,12vw,160px)">
     <p class="eyebrow">{tr('nfEyebrow')}</p>
     <h1 class="nf-h">{tr('nfHeading')}</h1>
-    <p style="max-width:44ch;color:var(--ink-2)" set:html={tr('nfTextHtml', { details: localize(lang, '/'), map: localize(lang, '/where-to-look/') })} />
+    <p style="max-width:44ch;color:var(--ink-2)" set:html={tr('nfTextHtml', { details: localize(lang, '/details/'), map: localize(lang, '/where-to-look/') })} />
   </section>
 </Base>
 <style>

@@ -2,37 +2,56 @@
 import Base from '../layouts/Base.astro';
 import Moonstone from '../components/Moonstone.astro';
 import PlateCard from '../components/PlateCard.astro';
+import PillarCard from '../components/PillarCard.astro';
+import HubTile from '../components/HubTile.astro';
 import IslandMap from '../components/IslandMap.astro';
 import OfflineSave from '../components/OfflineSave.astro';
-import PlaceStrip from '../components/PlaceStrip.astro';
 import Ornament from '../components/Ornament.astro';
 import PhotoHero from '../components/PhotoHero.astro';
-import LayerTiles from '../components/LayerTiles.astro';
 import NatureTeaser from '../components/NatureTeaser.astro';
 import { getPlaces } from '../lib/places';
+import { getHubs, getSpots, spotPath } from '../lib/nature';
 import { abs } from '../lib/seo';
 import { getEntries } from '../i18n/content';
-import { langFromUrl, localize, useT, layerName, htmlLang } from '../i18n/ui';
+import { langFromUrl, localize, useT, htmlLang } from '../i18n/ui';
 
 const lang = langFromUrl(Astro.url);
 const tr = useT(lang);
 const L = (p: string) => localize(lang, p);
 const entries = await getEntries(lang);
-const layers = ['Buddhist', 'Royal', 'Water', 'Hindu', 'Muslim', 'Colonial', 'Plantation'].filter((l) => entries.some((e) => e.data.layer === l));
+const allPlaces = await getPlaces(lang);
+const hubs = await getHubs(lang);
+const spots = await getSpots(lang);
+
+// a varied first look at the details: one or two from each layer
+const featuredIds = ['moonstone', 'guardstone', 'stupa', 'wewa', 'gopuram', 'mosque', 'voc-gate', 'line-rooms'];
+const featured = [
+  ...featuredIds.map((id) => entries.find((e) => e.id === id)).filter((e) => !!e),
+  ...entries.filter((e) => !featuredIds.includes(e.id)),
+].slice(0, 8);
+
+// cities with the most beautiful places first
+const cities = [...hubs].sort((a, b) => b.spots.length - a.spots.length);
+
+// one map: heritage places (round) and beautiful places (square)
+const pins = [
+  ...allPlaces.map((pl) => ({ slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, region: pl.region, layers: [], count: 0, href: L(`/places/${pl.slug}/`), type: 'heritage' as const })),
+  ...spots.map((s) => ({ slug: `n-${s.slug}`, name: s.data.name, lat: s.data.lat, lon: s.data.lon, layers: [], count: 0, href: L(spotPath(s)), type: 'nature' as const })),
+];
+
+const sections = [
+  { name: tr('navDetails'), url: abs(L('/details/')), n: entries.length },
+  { name: tr('navPlaces'), url: abs(L('/where-to-look/')), n: allPlaces.length },
+  { name: tr('navNature'), url: abs(L('/beautiful-places/')), n: spots.length },
+];
 const schema = {
   '@type': 'ItemList',
-  name: tr('homeDetailsTitle'),
+  name: tr('homeSectionsName'),
   inLanguage: htmlLang[lang],
-  numberOfItems: entries.length,
-  itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.data.title, url: abs(L(`/details/${e.id}/`)) })),
+  numberOfItems: sections.length,
+  itemListElement: sections.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url })),
 };
-const totalCues = entries.reduce((n, e) => n + e.data.lookFor.length, 0);
-
-const allPlaces = await getPlaces(lang);
-const pins = allPlaces.map((pl) => {
-  const es = entries.filter((e) => e.data.places.some((p) => p.placeSlug === pl.slug));
-  return { slug: pl.slug, name: pl.name, lat: pl.lat, lon: pl.lon, region: pl.region, layers: [...new Set(es.map((e) => e.data.layer))], count: es.length, href: L(`/places/${pl.slug}/`) };
-});
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base schema={schema} overlay>
   <PhotoHero k="hero" size="full" class="home-hero">
@@ -45,74 +64,53 @@ const pins = allPlaces.map((pl) => {
         <span class="hs-text"><span class="hs-long">{tr('searchPlaceholder')}</span><span class="hs-short">{tr('searchShort')}</span></span>
         <kbd class="hs-kbd">/</kbd>
       </button>
-      <p class="hero-links">
-        <a href="#details" class="btn btn-light">{tr('homeBrowse')} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href={L('/where-to-look/')} class="btn btn-ghost">{tr('homeExplore')}</a>
-      </p>
     </div>
   </PhotoHero>
 
-  <section class="wrap stats" aria-label={tr('homeStatsAria')}>
-    <div class="stats-inner card-ui">
-      <a href="#details" class="stat"><span class="stat-n">{entries.length}</span><span class="stat-l">{tr('homeStatDetails')}</span></a>
-      <a href={L('/where-to-look/')} class="stat"><span class="stat-n">{pins.length}</span><span class="stat-l">{tr('homeStatPlaces')}</span></a>
-      <a href={L('/where-to-look/')} class="stat"><span class="stat-n">{new Set(allPlaces.map((p) => p.region)).size}</span><span class="stat-l">{tr('homeStatProvinces')}</span></a>
-      <a href="#details" class="stat"><span class="stat-n">{layers.length}</span><span class="stat-l">{tr('homeStatLayers')}</span></a>
-    </div>
+  <section class="wrap pillars" aria-labelledby="pillars-h">
+    <h2 id="pillars-h" class="visually-hidden">{tr('pillarsAria')}</h2>
+    <ul class="pillar-grid">
+      <PillarCard pillar="detail" href={L('/details/')} k="moonstone" title={tr('pDetailTitle')} text={tr('pDetailText')} count={tr('pDetailCount', { n: entries.length })} cta={tr('pDetailCta')} />
+      <PillarCard pillar="heritage" href={L('/where-to-look/')} k="place-ruwanwelisaya" title={tr('pHeritageTitle')} text={tr('pHeritageText')} count={tr('pHeritageCount', { n: allPlaces.length })} cta={tr('pHeritageCta')} />
+      <PillarCard pillar="nature" href={L('/beautiful-places/')} k="nature/little-adams-peak" title={tr('pNatureTitle')} text={tr('pNatureText')} count={tr('pNatureCount', { n: spots.length })} cta={tr('pNatureCta')} />
+    </ul>
   </section>
 
-  <LayerTiles />
-
-  <section class="plates-sec" id="details" aria-labelledby="plates-h">
-    <span id="plates" class="anchor-alias" aria-hidden="true"></span>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">{tr('homeGuideEyebrow')}</p>
-        <h2 id="plates-h" class="sec-title">{tr('homeDetailsTitle')}</h2>
-        <p class="sec-intro">{tr('homeDetailsIntro', { n: entries.length })}</p>
+  {cities.length > 0 && (
+    <section class="sec cities" aria-labelledby="cities-h" data-pillar="nature" data-rail-root>
+      <div class="wrap sec-head">
+        <p class="eyebrow">{tr('homeCitiesEyebrow')}</p>
+        <h2 id="cities-h" class="sec-title" set:html={tr('homeCitiesTitleHtml')} />
+        <p class="sec-intro">{tr('homeCitiesIntro')}</p>
       </div>
-      <div class="filters chip-row scroll-x" role="group" aria-label={tr('homeFilterAria')}>
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">{tr('all')}</button>
-        {layers.map((l) => (
-          <button type="button" class="chip" data-filter={l} aria-pressed="false"><span class="layer" data-layer={l}>{layerName(lang, l)}</span></button>
-        ))}
-      </div>
-      <ul class="plate-grid">
-        {entries.map((e, i) => <PlateCard entry={e} eager={false} />)}
+      <ul class="city-rail" data-rail>
+        {cities.map((h) => <HubTile hub={h} sizes="(max-width: 600px) 46vw, 220px" />)}
       </ul>
-      <button type="button" class="btn btn-outline more-plates" data-more-plates>{tr('homeShowAll', { n: entries.length })}</button>
-    </div>
-  </section>
-
-  <PlaceStrip>
-    <div class="wrap">
-      <section class="map-teaser" aria-labelledby="map-h">
-        <div class="mt-text">
-          <p class="eyebrow">{tr('homeMapEyebrow')}</p>
-          <h2 id="map-h">{tr('homeMapTitle', { n: pins.length })}</h2>
-          <p>{tr('homeMapText')}</p>
-          <p><a href={L('/where-to-look/')} class="btn">{tr('homeOpenMap')} <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-          <div class="log" data-log data-total={totalCues} hidden>
-            <p class="label">{tr('homeLogTitle')}</p>
-            {lang === 'si'
-              ? <p class="log-line">විස්තර <span data-log-p>0</span>ක් පුරා, ලක්ෂණ {totalCues}න් <strong data-log-n>0</strong>ක් හඳුනාගෙන ඇත.</p>
-              : <p class="log-line"><strong data-log-n>0</strong> of {totalCues} features spotted, across <span data-log-p>0</span> details.</p>}
-            <div class="log-bar"><span data-log-bar style="width:0%"></span></div>
-            <p class="log-note">{tr('homeLogNote')}</p>
-          </div>
+      <div class="wrap sec-foot">
+        <a href={L('/beautiful-places/')} class="text-link">{tr('homeCitiesAll', { n: cities.length })}</a>
+        <div class="rail-arrows">
+          <button type="button" class="rail-arrow" data-dir="-1" aria-label={tr('homeCitiesLeft')}>←</button>
+          <button type="button" class="rail-arrow" data-dir="1" aria-label={tr('homeCitiesRight')}>→</button>
         </div>
-        <div class="mt-map"><IslandMap pins={pins} /></div>
-      </section>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap sec details" id="details" aria-labelledby="details-h" data-pillar="detail">
+    <div class="sec-head">
+      <p class="eyebrow">{tr('homeDetailsEyebrow')}</p>
+      <h2 id="details-h" class="sec-title" set:html={tr('homeDetailsTitleHtml')} />
+      <p class="sec-intro">{tr('homeDetailsIntro', { n: entries.length })}</p>
     </div>
-  </PlaceStrip>
+    <ul class="plate-grid">
+      {featured.map((e) => <PlateCard entry={e} />)}
+    </ul>
+    <p class="sec-foot"><a href={L('/details/')} class="btn btn-pillar">{tr('homeSeeAllDetails', { n: entries.length })} <Fragment set:html={arrow} /></a></p>
 
-  <NatureTeaser />
-
-  <section class="wrap begin" id="begin" aria-labelledby="begin-h">
-    <div class="begin-card">
-      <div class="sec-head begin-head">
-        <p class="eyebrow">{tr('homeBeginEyebrow')}</p>
-        <h2 id="begin-h" class="sec-title" set:html={tr('homeBeginTitleHtml')} />
+    <div class="begin-card" id="begin">
+      <div class="begin-head">
+        <p class="pillar-tag">{tr('homeBeginEyebrow')}</p>
+        <h3 class="begin-title" set:html={tr('homeBeginTitleHtml')} />
         <p class="sec-intro" set:html={tr('homeBeginIntroHtml')} />
       </div>
       <Moonstone />
@@ -120,7 +118,28 @@ const pins = allPlaces.map((pl) => {
     </div>
   </section>
 
-  <section class="wrap why" aria-labelledby="why-h">
+  <section class="wrap sec" aria-labelledby="map-h">
+    <div class="map-card">
+      <div class="mt-text">
+        <p class="eyebrow">{tr('homeMapEyebrow')}</p>
+        <h2 id="map-h" class="sec-title" set:html={tr('homeMapTitleHtml')} />
+        <p>{tr('homeMapText2')}</p>
+        <div class="map-toggle" role="group" aria-label={tr('homeMapShow')}>
+          <button type="button" class="chip" data-pin-type="heritage" aria-pressed="true" data-pillar="heritage"><span class="key key-round"></span>{tr('navPlaces')} <span class="key-n">{allPlaces.length}</span></button>
+          <button type="button" class="chip" data-pin-type="nature" aria-pressed="true" data-pillar="nature"><span class="key key-square"></span>{tr('navNature')} <span class="key-n">{spots.length}</span></button>
+        </div>
+        <p class="map-links">
+          <a href={L('/where-to-look/')} class="text-link" data-pillar="heritage">{tr('homeOpenMap')}</a>
+          <a href={L('/beautiful-places/')} class="text-link" data-pillar="nature">{tr('homeOpenNature')}</a>
+        </p>
+      </div>
+      <div class="mt-map" data-home-map><IslandMap pins={pins} pillar /></div>
+    </div>
+  </section>
+
+  <NatureTeaser />
+
+  <section class="wrap sec why" aria-labelledby="why-h">
     <div class="why-orn"><Ornament /></div>
     <div class="why-grid">
       <blockquote class="reveal">
@@ -131,26 +150,26 @@ const pins = allPlaces.map((pl) => {
         <h2 id="why-h" class="eyebrow">{tr('homeWhyTitle')}</h2>
         <p>{tr('homeWhy1')}</p>
         <p set:html={tr('homeWhy2Html')} />
+        <p>{tr('homeWhy3')}</p>
       </div>
     </div>
   </section>
 
-  <section class="wrap take" aria-label={tr('homeSaveAria')}><OfflineSave /></section>
+  <section class="wrap sec" aria-label={tr('homeSaveAria')}><OfflineSave /></section>
 </Base>
 
 <style>
   :global(.overlay-ready) :global(.home-hero) { margin-top: calc(-1 * var(--head-h, 70px)); }
-  .hero-copy { max-width: 900px; padding-bottom: clamp(24px, 4vw, 56px); }
-  :global(.home-hero .ph-credit) { bottom: clamp(44px, 5vw, 70px); }
+  .hero-copy { max-width: 900px; padding-bottom: clamp(56px, 7vw, 110px); }
+  :global(.home-hero .ph-credit) { bottom: clamp(70px, 7vw, 110px); }
   :global(.home-hero) .hero-title {
-    font-size: clamp(3.3rem, 1.2rem + 8.4vw, 9.4rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 320;
-    margin: 18px 0 0; font-variation-settings: 'opsz' 72; max-width: 11ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+    font-size: clamp(3.2rem, 1.2rem + 7.2vw, 8.4rem); line-height: 0.9; letter-spacing: -0.045em; font-weight: 320;
+    margin: 18px 0 0; font-variation-settings: 'opsz' 72; max-width: 12ch; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
   }
-  :global(html[lang='si']) :global(.home-hero) .hero-title { font-size: clamp(2.5rem, 1rem + 5.4vw, 6rem); line-height: 1.2; max-width: 13ch; font-weight: 400; }
+  :global(html[lang='si']) :global(.home-hero) .hero-title { font-size: clamp(2.5rem, 1rem + 5.4vw, 6rem); line-height: 1.2; max-width: 14ch; font-weight: 400; }
   :global(html[lang='si']) blockquote p { font-size: clamp(1.7rem, 1rem + 2.4vw, 3.2rem); line-height: 1.35; }
-  :global(html[lang='si']) .mt-text h2 { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.1rem); line-height: 1.3; }
   :global(.home-hero) .hero-title :global(em) { font-style: italic; color: var(--on-photo-accent); font-weight: 300; }
-  .lede { font-size: clamp(1.08rem, 0.95rem + 0.5vw, 1.32rem); line-height: 1.5; margin: clamp(20px, 2.6vw, 32px) 0 0; max-width: 52ch; color: var(--on-photo-2); }
+  .lede { font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.5; margin: clamp(20px, 2.6vw, 32px) 0 0; max-width: 46ch; color: var(--on-photo-2); }
   .hero-search {
     appearance: none; display: flex; align-items: center; gap: 14px; width: min(100%, 580px); min-height: 60px; margin-top: clamp(24px, 3vw, 36px);
     padding: 0 12px 0 22px; border-radius: 999px; cursor: text; text-align: left;
@@ -164,40 +183,57 @@ const pins = allPlaces.map((pl) => {
   .hs-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hs-short { display: none; }
   .hs-kbd { font-family: var(--f-ui); font-size: 0.78rem; font-weight: 600; color: #4c4239; border: 1px solid rgba(29, 24, 20, 0.25); border-radius: 8px; padding: 4px 10px; }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 0; }
 
-  .stats { position: relative; z-index: 3; margin-top: clamp(-56px, -4vw, -32px); }
-  .stats-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px; border-radius: var(--r-xl); box-shadow: var(--shadow-2); }
-  .stat { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2.4vw, 30px) clamp(16px, 2vw, 28px); text-decoration: none; border-radius: var(--r-lg); transition: background 0.3s; position: relative; }
-  .stat + .stat::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--rule); }
-  .stat:hover { background: var(--paper-2); color: inherit; }
-  .stat-n { font-family: var(--f-display); font-size: clamp(2.6rem, 1.6rem + 2.8vw, 4.2rem); line-height: 0.9; color: var(--laterite); font-weight: 340; font-variant-numeric: lining-nums; letter-spacing: -0.03em; }
-  .stat-l { font-family: var(--f-ui); font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); }
+  /* the three sections, lifted over the bottom of the photo */
+  .pillars { position: relative; z-index: 3; margin-top: clamp(-72px, -5vw, -36px); }
+  .pillar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+  .pillar-grid :global(.pl) { box-shadow: var(--shadow-2); }
 
-  .plates-sec { margin-top: var(--sec-gap); }
-  .anchor-alias { display: block; height: 0; }
-  .filters { margin: 0 0 clamp(24px, 3vw, 36px); }
-  .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 30px); }
-  .plate-grid :global(.plate[hidden]) { display: none; }
-
-  .map-teaser {
-    margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center;
-    padding: clamp(28px, 5vw, 72px); background: var(--paper-2); border-radius: var(--r-xl); border: 1px solid var(--rule);
+  /* plan by city: a scrolling rail of city tiles */
+  .cities .sec-head { margin-bottom: clamp(24px, 3vw, 36px); }
+  .city-rail {
+    list-style: none; margin: 0; display: flex; gap: clamp(12px, 1.4vw, 18px); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 18px;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+    scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
   }
-  .mt-text h2 { font-size: clamp(2.2rem, 1.4rem + 2.8vw, 3.8rem); font-weight: 340; letter-spacing: -0.03em; margin: 16px 0 18px; }
-  .mt-text > p:not(.eyebrow) { color: var(--ink-2); max-width: 46ch; }
-  .mt-map { max-width: 440px; width: 100%; justify-self: center; }
-  .log { margin-top: 36px; padding: 20px; border-radius: var(--r-md); background: var(--paper-raised); border: 1px solid var(--rule); max-width: 440px; }
-  .log-line { font-size: 1.15rem; margin: 6px 0 10px; }
-  .log-bar { height: 6px; background: var(--paper-3); border-radius: 999px; overflow: hidden; }
-  .log-bar span { display: block; height: 100%; background: var(--laterite); border-radius: 999px; transition: width 0.8s var(--ease); }
-  .log-note { font-family: var(--f-ui); font-size: 0.8rem; color: var(--ink-3); margin: 10px 0 0; }
+  .city-rail :global(.ht) { flex: 0 0 clamp(170px, 17vw, 220px); scroll-snap-align: start; }
+  .city-rail :global(.ht a) { aspect-ratio: 3 / 4; }
+  .city-rail :global(.ht-name) { font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.75rem); }
+  .city-rail :global(.ht-copy) { padding: 14px 16px 16px; }
+  .cities .sec-foot { margin-top: 6px; }
+  .rail-arrows { display: flex; gap: 8px; }
+  .rail-arrow {
+    appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--paper-raised);
+    color: var(--ink); cursor: pointer; font-family: var(--f-ui); font-size: 1rem; transition: background 0.2s, color 0.2s;
+  }
+  .rail-arrow:hover { background: var(--ink); color: var(--paper); }
 
-  .begin { margin-top: var(--sec-gap); }
-  .begin-card { padding: clamp(28px, 5vw, 72px); border-radius: var(--r-xl); background: var(--paper-raised); border: 1px solid var(--rule); box-shadow: var(--shadow-1); }
+  .plate-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+
+  .begin-card { margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 4.5vw, 64px); border-radius: var(--r-xl); background: var(--paper-raised); border: 1px solid var(--rule); box-shadow: var(--shadow-1); }
+  .begin-head { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); max-width: 64ch; }
+  .begin-title { font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3.2rem); font-weight: 340; letter-spacing: -0.03em; line-height: 1.05; }
+  :global(html[lang='si']) .begin-title { line-height: 1.3; }
   .begin-more { margin: 28px 0 0; }
 
-  .why { margin-top: var(--sec-gap); }
+  .map-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.85fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center;
+    padding: clamp(24px, 5vw, 72px); background: var(--paper-2); border-radius: var(--r-xl); border: 1px solid var(--rule);
+  }
+  .mt-text .sec-title { margin: 14px 0 18px; }
+  .mt-text > p:not(.eyebrow) { color: var(--ink-2); max-width: 46ch; }
+  .map-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
+  .map-toggle .chip[aria-pressed='true'] { background: var(--paper-raised); color: var(--ink); border-color: color-mix(in srgb, var(--pc) 60%, var(--rule)); box-shadow: var(--shadow-1); }
+  .map-toggle .chip[aria-pressed='false'] { opacity: 0.6; }
+  .map-toggle .chip[aria-pressed='false'] .key { background: transparent; box-shadow: inset 0 0 0 1.5px var(--pc); }
+  .key { width: 11px; height: 11px; background: var(--pc); flex: none; }
+  .key-round { border-radius: 50%; }
+  .key-square { border-radius: 2px; }
+  .key-n { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+  .map-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; }
+  .mt-map { max-width: 440px; width: 100%; justify-self: center; }
+
   .why-orn { margin-bottom: clamp(40px, 6vw, 72px); }
   .why-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
   blockquote { margin: 0; }
@@ -205,73 +241,43 @@ const pins = allPlaces.map((pl) => {
   .why-text h2 { margin-bottom: 18px; }
   .why-text p { color: var(--ink-2); }
 
-  .take { margin-top: var(--sec-gap); }
-
-  @media (max-width: 1000px) {
-    .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stats-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat:nth-child(3)::before { display: none; }
+  @media (max-width: 1100px) {
+    .plate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .plate-grid :global(.plate:nth-child(n + 7)) { display: none; }
+  }
+  @media (max-width: 900px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+    .pillars { margin-top: -40px; }
   }
   @media (max-width: 760px) {
-    .why-grid, .map-teaser { grid-template-columns: 1fr; }
-    .mt-map { max-width: 320px; }
+    .why-grid, .map-card { grid-template-columns: 1fr; }
+    .mt-map { max-width: 340px; }
     .hs-long, .hs-kbd { display: none; }
     .hs-short { display: inline; }
     .hero-search { min-height: 54px; }
-    .hero-links .btn { flex: 1 1 auto; }
-  }
-  .more-plates { display: none; }
-  @media (max-width: 560px) {
+    .rail-arrows { display: none; }
+    .city-rail :global(.ht) { flex-basis: 44vw; }
     .plate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .plate-grid:not(.show-all) :global(.plate:nth-child(n + 9)) { display: none; }
-    .plate-grid:not(.show-all) ~ .more-plates { display: flex; margin: 22px auto 0; }
+    .plate-grid :global(.plate:nth-child(n + 7)) { display: list-item; }
   }
 </style>
 
 <script>
-  import { readLog } from '../scripts/log';
-  // layer filter
-  const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-filter-item]');
-  chips.forEach((c) =>
-    c.addEventListener('click', () => {
-      const f = c.dataset.filter!;
-      if (f !== 'all') document.querySelector('.plate-grid')?.classList.add('show-all');
-      chips.forEach((o) => o.setAttribute('aria-pressed', String(o === c)));
-      items.forEach((it) => {
-        const show = f === 'all' || it.dataset.filterItem === f;
-        it.hidden = !show;
-        if (show) it.classList.add('is-in');
-      });
-    })
-  );
-  document.querySelector('[data-more-plates]')?.addEventListener('click', () => {
-    document.querySelector('.plate-grid')?.classList.add('show-all');
+  // city rail arrows
+  document.querySelectorAll<HTMLElement>('[data-rail-root]').forEach((root) => {
+    const rail = root.querySelector<HTMLElement>('[data-rail]');
+    root.querySelectorAll<HTMLButtonElement>('.rail-arrow').forEach((b) =>
+      b.addEventListener('click', () => rail?.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: 'smooth' }))
+    );
   });
-  // layer tiles and ?layer= links open the details filtered to that layer
-  const pickLayer = (l: string) => document.querySelector<HTMLButtonElement>(`.chip[data-filter="${l}"]`)?.click();
-  const wanted = new URLSearchParams(location.search).get('layer');
-  if (wanted) pickLayer(wanted);
-  // old /#plates links: the empty #plates anchor keeps them landing here; show the new address
-  if (location.hash === '#plates') history.replaceState(null, '', location.pathname + location.search + '#details');
-  document.querySelectorAll<HTMLAnchorElement>('[data-layer-jump]').forEach((a) =>
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      pickLayer(a.dataset.layerJump!);
-      history.replaceState(null, '', `${location.pathname}?layer=${a.dataset.layerJump}#details`);
-      document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' });
+  // map legend doubles as a toggle for each set of pins
+  document.querySelectorAll<HTMLButtonElement>('[data-pin-type]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      document.querySelectorAll<HTMLElement>(`[data-home-map] .pin[data-type="${b.dataset.pinType}"]`).forEach((p) => (p.hidden = !on));
     })
   );
-  // field log summary
-  const log = readLog();
-  const n = Object.values(log).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0);
-  const p = Object.values(log).filter((v) => Array.isArray(v) && v.length).length;
-  const box = document.querySelector<HTMLElement>('[data-log]');
-  if (box && n > 0) {
-    box.hidden = false;
-    box.querySelector('[data-log-n]')!.textContent = String(n);
-    box.querySelector('[data-log-p]')!.textContent = String(p);
-    const total = Number(box.dataset.total) || 1;
-    requestAnimationFrame(() => ((box.querySelector('[data-log-bar]') as HTMLElement).style.width = `${Math.min(100, (n / total) * 100)}%`));
-  }
+  // old links to /#details or /#plates now go to the details page
+  if (location.hash === '#plates') location.replace(location.pathname.replace(/\/$/, '') + '/details/');
 </script>

@@ -9,7 +9,13 @@ const entries = await getEntries(lang);
 const places = await getLPlaces(lang);
 const hubs = await getHubs(lang);
 // n: shown name, e: English name (also matched on Sinhala pages), k: everything searchable
+const sections = [
+  { href: '/details/', key: 'navDetails' as const, en: 'Details', d: tr('pDetailCount', { n: entries.length }), k: 'details heritage explainers moonstone stupa' },
+  { href: '/where-to-look/', key: 'navPlaces' as const, en: 'Heritage places', d: tr('pHeritageCount', { n: places.length }), k: 'heritage places map temples ruins forts' },
+  { href: '/beautiful-places/', key: 'navNature' as const, en: 'Beautiful places', d: tr('pNatureCount', { n: hubs.reduce((a, h) => a + h.spots.length, 0) }), k: 'beautiful places nature waterfalls hikes beaches' },
+];
 const index = [
+  ...sections.map((x) => ({ t: tr('searchTypeSection'), u: localize(lang, x.href), n: tr(x.key), e: x.en, s: '', d: x.d, k: [tr(x.key), x.en, x.k].join(' ').toLowerCase() })),
   ...entries.map((e) => ({
     t: tr('searchTypeDetail'), u: localize(lang, `/details/${e.id}/`), n: e.data.title, e: e.en.data.title, s: lang === 'si' && e.data.native === e.data.title ? '' : e.data.native,
     d: e.data.kicker,
@@ -38,7 +44,7 @@ const index = [
   <span class="qs-btn-text">{tr('search')}</span>
   <kbd class="qs-kbd">/</kbd>
 </button>
-<dialog class="qs" data-qs aria-label={tr('searchAria')} data-empty={tr('searchEmpty')} data-detail-type={tr('searchTypeDetail')}>
+<dialog class="qs" data-qs aria-label={tr('searchAria')} data-empty={tr('searchEmpty')} data-detail-type={tr('searchTypeDetail')} data-section-type={tr('searchTypeSection')}>
   <div class="qs-box">
     <div class="qs-field">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -98,6 +104,7 @@ const index = [
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const emptyMsg = dlg?.dataset.empty || 'Nothing found for “{q}”.';
   const detailType = dlg?.dataset.detailType || 'Detail';
+  const sectionType = dlg?.dataset.sectionType || 'Section';
   function score(it: Item, q: string) {
     const n = it.n.toLowerCase();
     const e = it.e.toLowerCase();
@@ -108,7 +115,7 @@ const index = [
   function render() {
     if (!list || !input) return;
     const q = input.value.trim().toLowerCase();
-    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : data.filter((d) => d.t === detailType).slice(0, 8);
+    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : [...data.filter((d) => d.t === sectionType), ...data.filter((d) => d.t === detailType).slice(0, 6)];
     sel = 0;
     list.innerHTML = res.length
       ? res.map((it, i) => `<li><a href="${it.u}" role="option" aria-selected="${i === 0}"><span class="qs-t">${it.t}</span><span class="qs-n">${esc(it.n)}<span class="qs-s">${esc(it.s)}</span></span><span class="qs-d">${esc(it.d)}</span></a></li>`).join('')
@@ -129,6 +136,9 @@ const index = [
     input?.select();
   }
   document.querySelectorAll('[data-qs-open]').forEach((b) => b.addEventListener('click', open));
+  // ?q= opens the search with that text (the WebSite SearchAction on the homepage points here)
+  const startQ = new URLSearchParams(location.search).get('q');
+  if (startQ && input) { open(); input.value = startQ; render(); }
   document.querySelector('[data-qs-close]')?.addEventListener('click', () => dlg?.close());
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   input?.addEventListener('input', render);

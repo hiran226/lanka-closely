@@ -1,6 +1,6 @@
 ---
 name: "Nilaveli Beach"
-nativeName: "නිල්වැල්ල වෙරළ"
+nativeName: "නිලාවැලි වෙරළ"
 city: "trincomalee"
 lat: 8.6833
 lon: 81.2000

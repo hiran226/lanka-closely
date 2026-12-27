@@ -61,7 +61,7 @@ const schema = {
 const thumbOf = (pl: { slug: string; photo?: string }) => placeThumbKey(pl, entriesForThumbs, (k) => !!photo(k), plateKeys);
 const totalNo = String(total).padStart(2, '0');
 ---
-<Base title={d.title} description={d.summary} image={share} ogType="article" schema={schema} crumbs={[{ label: tr('navDetails'), href: "/#details" }, { label: d.title }]}>
+<Base title={d.title} description={d.summary} image={share} ogType="article" schema={schema} crumbs={[{ label: tr('navDetails'), href: "/details/" }, { label: d.title }]}>
   <article class="plate-page" data-layer={d.layer} data-plate={entry.id} data-total-cues={d.lookFor.length}>
     {leadPhoto ? (
       <PhotoHero k={lead} size="tall" class="plate-hero" position={isPortrait ? 'center 35%' : 'center'}>

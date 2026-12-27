@@ -35,7 +35,7 @@ const tiles = Object.entries(info)
   <ul class="lt-grid">
     {tiles.map((t, i) => (
       <li class:list={['lt-tile', `lt-${i}`]} data-layer={t.layer}>
-        <a href={localize(lang, `/?layer=${t.layer}#details`)} data-layer-jump={t.layer}>
+        <a href={localize(lang, `/details/?layer=${t.layer}`)}>
           <Image src={t.ph!.img} alt={t.ph!.credit.alt || t.ph!.credit.caption || tr('ltAlt', { layer: layerName(lang, t.layer) })} widths={[400, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} loading="lazy" format="webp" quality={72} />
           <span class="lt-shade" aria-hidden="true"></span>
           <span class="lt-text">

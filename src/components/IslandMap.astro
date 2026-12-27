@@ -2,17 +2,18 @@
 import shapes from './map-shapes.svg.txt?raw';
 import { toPct } from '../lib/places';
 import { langFromUrl, t } from '../i18n/ui';
-export interface Pin { slug: string; name: string; lat: number; lon: number; layers: string[]; count: number; href?: string; region?: string }
-interface Props { pins: Pin[]; label?: string; small?: boolean }
+export interface Pin { slug: string; name: string; lat: number; lon: number; layers: string[]; count: number; href?: string; region?: string; type?: 'heritage' | 'nature' }
+/** pillar: colour pins by section (heritage round, nature square) instead of by layer */
+interface Props { pins: Pin[]; label?: string; small?: boolean; pillar?: boolean }
 const lang = langFromUrl(Astro.url);
-const { pins, label = t(lang, 'mapLabel'), small = false } = Astro.props;
+const { pins, label = t(lang, 'mapLabel'), small = false, pillar = false } = Astro.props;
 // label placement to avoid collisions in the crowded Cultural Triangle; others show on hover
 const side: Record<string, 'l' | 'r'> = {
   jaffna: 'r', tiriyaya: 'r', trincomalee: 'r', anuradhapura: 'l', sigiriya: 'l', polonnaruwa: 'r',
   kandy: 'l', ampitiya: 'l', 'hill-country': 'r', galle: 'r', colombo: 'l', buduruvagala: 'r',
 };
 ---
-<div class:list={['island', { small }]} data-island>
+<div class:list={['island', { small, pillar }]} data-island>
   <svg viewBox="0 0 1013.447 1412.572" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
     <g set:html={shapes} />
   </svg>
@@ -20,7 +21,7 @@ const side: Record<string, 'l' | 'r'> = {
     {pins.map((p) => {
       const { x, y } = toPct(p.lat, p.lon);
       return (
-        <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-region={p.region} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? (x > 58 ? 'l' : 'r')} data-quiet={side[p.slug] ? undefined : ''}>
+        <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-type={p.type} data-region={p.region} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? (x > 58 ? 'l' : 'r')} data-quiet={side[p.slug] ? undefined : ''}>
           <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={p.count ? t(lang, p.count === 1 ? 'pinDetail' : 'pinDetails', { name: p.name, n: p.count }) : p.name}>
             <span class="dot" />
             <span class="pin-label">{p.name.replace(/ \(.+\)$/, '')}</span>
@@ -65,5 +66,11 @@ const side: Record<string, 'l' | 'r'> = {
   .pin.is-dim { opacity: 0.2; }
   .small .pin-label { opacity: 0; transition: opacity 0.2s; }
   .small .pin a:hover .pin-label, .small .pin a:focus-visible .pin-label, .small .pin.is-active .pin-label { opacity: 1; }
+  /* section colours: heritage places round, beautiful places square */
+  .pillar .pin[data-type='heritage'] .dot { background: var(--p-heritage); }
+  .pillar .pin[data-type='nature'] .dot { background: var(--p-nature); border-radius: 3px; width: 11px; height: 11px; }
+  .pillar .pin.is-off { opacity: 0; pointer-events: none; }
+  .pillar .pin[data-type='nature'] .pin-label { opacity: 0; transition: opacity 0.2s; }
+  .pillar .pin[data-type='nature'] a:hover .pin-label, .pillar .pin[data-type='nature'] a:focus-visible .pin-label { opacity: 1; }
   @media (max-width: 600px) { .pin-label { font-size: 0.56rem; } .dot { width: 11px; height: 11px; } }
 </style>

@@ -1,0 +1,70 @@
+---
+/* One of the three sections of the guide (details, heritage places, beautiful places):
+   photo, accent tag with a live count, title, one sentence and a call to action. The whole card is the link. */
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props {
+  pillar: 'detail' | 'heritage' | 'nature';
+  href: string; k: string; title: string; text: string; count: string; cta: string;
+  level?: 'h2' | 'h3'; eager?: boolean; tag?: 'li' | 'div';
+}
+const { pillar, href, k, title, text, count, cta, level = 'h3', eager = false, tag = 'li' } = Astro.props;
+const p = photo(k);
+const H = level;
+const Tag = tag;
+---
+<Tag class="pl" data-pillar={pillar}>
+  <div class="pl-img">
+    {p && <Image src={p.img} alt={p.credit.alt || title} widths={[400, 640, 900]} sizes="(max-width: 760px) 92vw, 30vw" loading={eager ? 'eager' : 'lazy'} format="webp" quality={74} />}
+    <span class="pl-count">{count}</span>
+  </div>
+  <div class="pl-body">
+    <H class="pl-title"><a href={href} class="pl-link">{title}</a></H>
+    <p class="pl-text">{text}</p>
+    <p class="pl-cta" aria-hidden="true">{cta} <span class="pl-arrow">→</span></p>
+  </div>
+</Tag>
+<style>
+  .pl {
+    list-style: none; position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s;
+  }
+  .pl::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--pc); z-index: 2; }
+  .pl:hover, .pl:focus-within { transform: translateY(-5px); box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--pc) 45%, var(--rule)); }
+  .pl-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-3); margin: 8px 8px 0; border-radius: calc(var(--r-lg) - 6px); }
+  .pl-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .pl:hover .pl-img :global(img), .pl:focus-within .pl-img :global(img) { transform: scale(1.05); }
+  .pl-count {
+    position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px;
+    background: rgba(247, 241, 230, 0.95); color: #1d1814; font-family: var(--f-ui); font-size: 0.8rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums;
+  }
+  .pl-count::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
+  [data-pillar='nature'] .pl-count::before { border-radius: 2px; }
+  .pl-body { padding: 18px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .pl-title { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .pl-link { text-decoration: none; color: inherit; }
+  .pl-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); z-index: 3; }
+  .pl-link:focus-visible { outline: none; }
+  .pl:has(.pl-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .pl:hover .pl-title { color: var(--pc-ink); }
+  .pl-text { margin: 10px 0 18px; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+  .pl-cta {
+    margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: var(--f-ui); font-size: 0.9rem; font-weight: 600; color: var(--pc-ink);
+  }
+  .pl-arrow {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--pc) 40%, var(--rule));
+    transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+  }
+  .pl:hover .pl-arrow { background: var(--pc-ink); color: var(--paper); transform: translateX(2px); }
+  :global(html[lang='si']) .pl-title { line-height: 1.3; }
+  @media (min-width: 761px) and (max-width: 899px) {
+    .pl-img { aspect-ratio: 21 / 9; }
+  }
+  @media (max-width: 760px) {
+    .pl-img { aspect-ratio: 16 / 9; }
+    .pl-body { padding: 14px 18px 18px; }
+    .pl-text { margin: 6px 0 14px; }
+  }
+</style>

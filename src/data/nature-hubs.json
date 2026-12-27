@@ -7,7 +7,7 @@
     "lat": 7.2931,
     "lon": 80.635,
     "intro": "Kandy sits in a bowl of green hills where the Mahaweli loops around the city, so forest, tea and mountain views begin within minutes of the lake. It makes an easy base for ridge walks on Hanthana, the quiet Bellwood hills, a famous botanic garden and drives up to the Knuckles.",
-    "introSi": ""
+    "introSi": "මහනුවර පිහිටා ඇත්තේ කොළ පැහැ කඳුවලින් වට වූ තැටියක් වැනි බිමක ය. මහවැලි ගඟ නගරය වටා වංගු වී ගලන බැවින්, වැවේ සිට මිනිත්තු කිහිපයකින්ම වනාන්තර, තේ වතු සහ කඳු දර්ශන ආරම්භ වෙයි. හන්තාන කඳු වැටියේ ඇවිදීම්, නිසංසල බෙල්වුඩ් කඳුකරය, ප්‍රසිද්ධ උද්භිද උද්‍යානයක් සහ නකල්ස් කඳුකරයට රිය ගමන් සඳහා මෙය පහසු කඳවුරකි."
   },
   {
     "slug": "nuwara-eliya",
@@ -17,7 +17,7 @@
     "lat": 6.9667,
     "lon": 80.7667,
     "intro": "Nuwara Eliya is the highest and coolest town of the hill country, set among tea estates below Pidurutalagala, the island's tallest mountain. From here you reach a misty lake, a garden beneath a great rock, small waterfalls in the tea and the high plateau of Horton Plains.",
-    "introSi": ""
+    "introSi": "නුවර එළිය යනු කඳුකරයේ උසම සහ සීතලම නගරයයි. එය දිවයිනේ උසම කන්ද වන පිදුරුතලාගලට පහළින්, තේ වතු මැද පිහිටා ඇත. මෙහි සිට මීදුමෙන් වැසුණු වැවකට, විශාල ගලකට පහළින් ඇති උද්‍යානයකට, තේ වතු අතර ඇති කුඩා දිය ඇලිවලට සහ හෝර්ටන් තැන්නේ උස් සානුවට ළඟා විය හැකිය."
   },
   {
     "slug": "ella",
@@ -27,7 +27,7 @@
     "lat": 6.8753,
     "lon": 81.0383,
     "intro": "Ella is a small hill town at about 1,000 m, perched at the top of the Ella Gap where the highlands fall away towards the southern plains. Easy walks lead from the main street to tea covered peaks, a famous railway viaduct and a roadside waterfall.",
-    "introSi": ""
+    "introSi": "ඇල්ල යනු මීටර් 1,000ක් පමණ උසින්, කඳුකරය දකුණු තැනිතලාව දෙසට පහත් වී යන ඇල්ල කපොල්ලේ මුදුනේ පිහිටි කුඩා කඳුකර නගරයකි. ප්‍රධාන වීදියේ සිට පහසු ඇවිදීම් තේ වගා කළ කඳු මුදුන්වලට, ප්‍රසිද්ධ දුම්රිය පාලමකට සහ පාර අයිනේ ඇති දිය ඇල්ලකට දිව යයි."
   },
   {
     "slug": "haputale",
@@ -37,7 +37,7 @@
     "lat": 6.7678,
     "lon": 80.9586,
     "intro": "Haputale clings to a narrow ridge at the southern edge of the hill country, so on clear mornings it looks over both the highlands and the plains far below. Around it lie Lipton's famous tea estate lookout, misty forest trails and two of the tallest waterfalls on the island.",
-    "introSi": ""
+    "introSi": "හපුතලේ කඳුකරයේ දකුණු අද්දර පටු කඳු වැටියක එල්ලී සිටින්නාක් මෙන් පිහිටා ඇත. එබැවින් පැහැදිලි උදෑසනක එහි සිට කඳුකරයත්, බොහෝ පහළින් ඇති තැනිතලාවත් යන දෙකම දැකිය හැකිය. එය අවට ලිප්ටන්ගේ ප්‍රසිද්ධ තේ වතු දර්ශන ස්ථානය, මීදුමෙන් වැසුණු වනාන්තර අඩිපාරවල් සහ දිවයිනේ උසම දිය ඇලි දෙකක් පිහිටා ඇත."
   },
   {
     "slug": "hatton",
@@ -47,7 +47,7 @@
     "lat": 6.8897,
     "lon": 80.5981,
     "intro": "Hatton is a busy tea town in the heart of the hill country and the usual gateway to the Nallathanniya path up Adam's Peak. The valleys around it hold big tea estates, reservoirs and some of the tallest and widest waterfalls in Sri Lanka.",
-    "introSi": ""
+    "introSi": "හැටන් යනු කඳුකරයේ හදවතේ ඇති කාර්යබහුල තේ නගරයක් වන අතර, ශ්‍රී පාදයට නගින නල්ලතන්නිය මාර්ගයට සාමාන්‍යයෙන් පිවිසෙන දොරටුවයි. එය අවට මිටියාවත්වල විශාල තේ වතු, ජලාශ සහ ශ්‍රී ලංකාවේ උසම සහ පළලම දිය ඇලි කිහිපයක් පිහිටා ඇත."
   },
   {
     "slug": "kitulgala",
@@ -57,7 +57,7 @@
     "lat": 6.9972,
     "lon": 80.4111,
     "intro": "Kitulgala is a small village in a deep, rain soaked valley on the Kelani river, on the road from Colombo to Hatton and Adam's Peak. It is Sri Lanka's white water rafting centre, with lowland rainforest just across the river.",
-    "introSi": ""
+    "introSi": "කිතුල්ගල යනු කොළඹ සිට හැටන් සහ ශ්‍රී පාදය දෙසට යන මාර්ගයේ, කැළණි ගඟ අසල වැසි බහුල ගැඹුරු මිටියාවතක ඇති කුඩා ගමකි. එය ශ්‍රී ලංකාවේ සුදු දිය පහරේ පාරු පැදීමේ කේන්ද්‍රස්ථානය වන අතර, ගඟෙන් එගොඩම පහතරට වැසි වනාන්තරයක් ඇත."
   },
   {
     "slug": "sigiriya",
@@ -67,17 +67,17 @@
     "lat": 7.9569,
     "lon": 80.7597,
     "intro": "The flat dry zone plains around Sigiriya are dotted with huge granite rocks, old irrigation reservoirs and wild jungle. Beyond the famous rock fortress, this is the best base on the island for sunrise rock climbs and for watching wild elephants gather at the tanks.",
-    "introSi": ""
+    "introSi": "සීගිරිය අවට පැතලි වියළි කලාප තැනිතලාව පුරා විශාල ග්‍රැනයිට් පර්වත, පැරණි වාරි ජලාශ සහ ඝන කැලෑ විසිරී ඇත. ප්‍රසිද්ධ පර්වත බලකොටුවෙන් ඔබ්බට, හිරු උදාවේදී ගල් නැගීමටත්, වැව් අසල එක් රැස් වන වල් අලින් නැරඹීමටත් දිවයිනේ හොඳම කඳවුර මෙයයි."
   },
   {
     "slug": "trincomalee",
     "name": "Trincomalee",
-    "nameSi": "ත්‍රිකුණාමළය",
+    "nameSi": "ත්‍රිකුණාමලය",
     "region": "Eastern",
     "lat": 8.5667,
     "lon": 81.2333,
     "intro": "Trincomalee sits on one of the world's great natural harbours, with long pale beaches running north towards Nilaveli. Its calm season, roughly April to September, is the opposite of the south coast, making it the island's summer beach and snorkelling base.",
-    "introSi": ""
+    "introSi": "ත්‍රිකුණාමලය පිහිටා ඇත්තේ ලොව විශිෂ්ටතම ස්වාභාවික වරායන් අතර එකක් අසල ය. උතුරින් නිලාවැලි දෙසට දිගු ලා පැහැති වෙරළ තීරයන් විහිදී යයි. දළ වශයෙන් අප්‍රේල් සිට සැප්තැම්බර් දක්වා වන එහි සන්සුන් සමය දකුණු වෙරළේ සමයට ප්‍රතිවිරුද්ධ බැවින්, එය දිවයිනේ ගිම්හාන වෙරළ සහ ස්නෝකලින් කඳවුර බවට පත් වෙයි."
   },
   {
     "slug": "jaffna",
@@ -87,7 +87,7 @@
     "lat": 9.6647,
     "lon": 80.0167,
     "intro": "Jaffna sits on a flat peninsula at the northern tip of Sri Lanka, surrounded by lagoons, islands joined by causeways and long shallow beaches. Its landscapes feel very different from the south, with palmyra palms, sand dunes, wild horses and baobab trees.",
-    "introSi": ""
+    "introSi": "යාපනය පිහිටා ඇත්තේ ශ්‍රී ලංකාවේ උතුරු කෙළවරේ පැතලි අර්ධද්වීපයක ය. එය වටා කලපු, මංපෙත් මාර්ගවලින් සම්බන්ධ වූ දූපත් සහ දිගු නොගැඹුරු වෙරළ තීරයන් ඇත. තල් ගස්, වැලි කඳු, වල් අශ්වයන් සහ බඕබාබ් ගස් සහිත එහි භූ දර්ශන දකුණට වඩා බෙහෙවින් වෙනස් හැඟීමක් දනවයි."
   },
   {
     "slug": "arugam-bay",
@@ -97,7 +97,7 @@
     "lat": 6.85,
     "lon": 81.833,
     "intro": "Arugam Bay is a laid back surf village on the south east coast, close to the town of Pottuvil. Between May and September it opens onto quiet headlands, mangrove lagoons full of birds and the wild elephant country of Kumana and Lahugala.",
-    "introSi": ""
+    "introSi": "ආරුගම් බොක්ක යනු පොතුවිල් නගරයට ආසන්නව, ගිනිකොන දිග වෙරළේ ඇති නිදහස් ගතියක් ඇති රළ පැදීමේ ගමකි. මැයි සිට සැප්තැම්බර් දක්වා කාලයේදී එය නිසංසල තුඩු, කුරුල්ලන්ගෙන් පිරි කඩොලාන කලපු සහ කුමන සහ ලාහුගල වල් අලි ප්‍රදේශ කරා විවෘත වෙයි."
   },
   {
     "slug": "mirissa",
@@ -107,7 +107,7 @@
     "lat": 5.9458,
     "lon": 80.4597,
     "intro": "Mirissa and Weligama are neighbouring bays on the south coast, a few kilometres apart, known for palm covered headlands, gentle surf and blue whale trips. The sea is calmest from about December to March and turns rough from May to October.",
-    "introSi": ""
+    "introSi": "මිරිස්ස සහ වැලිගම යනු දකුණු වෙරළේ, එකිනෙකට කිලෝමීටර කිහිපයක් දුරින් ඇති අසල්වැසි බොක්ක දෙකකි. පොල් ගස්වලින් වැසුණු තුඩු, මෘදු රළ සහ නිල් තල්මසුන් බැලීමේ ගමන් සඳහා ඒවා ප්‍රසිද්ධය. මුහුද වඩාත්ම සන්සුන් වන්නේ දළ වශයෙන් දෙසැම්බර් සිට මාර්තු දක්වා වන අතර, මැයි සිට ඔක්තෝබර් දක්වා එය රළු වෙයි."
   },
   {
     "slug": "galle",
@@ -117,7 +117,7 @@
     "lat": 6.0328,
     "lon": 80.2156,
     "intro": "Galle is best known for its Dutch fort, yet within half an hour lie sheltered bays, a forest covered headland, a mangrove lake dotted with islands and lowland rainforest. The coast here is calmest from about December to March.",
-    "introSi": ""
+    "introSi": "ගාල්ල වඩාත්ම ප්‍රසිද්ධ එහි ලන්දේසි බලකොටුව නිසා වුවත්, පැය භාගයක් ඇතුළත ආරක්ෂිත බොක්ක, වනයෙන් වැසුණු තුඩුවක්, දූපත් විසිරුණු කඩොලාන විලක් සහ පහතරට වැසි වනාන්තර පිහිටා ඇත. මෙහි වෙරළ වඩාත්ම සන්සුන් වන්නේ දළ වශයෙන් දෙසැම්බර් සිට මාර්තු දක්වා ය."
   },
   {
     "slug": "ratnapura",
@@ -127,7 +127,7 @@
     "lat": 6.6806,
     "lon": 80.4022,
     "intro": "Ratnapura, the city of gems, sits in one of the wettest corners of the island, ringed by rainforest, rivers and waterfalls. It is the northern gateway to Sinharaja, Sri Lanka's best known rainforest, and a fair base for the elephants of Udawalawe to the south east.",
-    "introSi": ""
+    "introSi": "මැණික් නගරය වන රත්නපුරය දිවයිනේ වැසි බහුලම කොන් අතර එකක පිහිටා ඇති අතර, වැසි වනාන්තර, ගංගා සහ දිය ඇලිවලින් වට වී ඇත. එය ශ්‍රී ලංකාවේ වඩාත්ම ප්‍රසිද්ධ වැසි වනාන්තරය වන සිංහරාජයට ඇති උතුරු දොරටුව වන අතර, ගිනිකොන දෙසින් ඇති උඩවලවේ අලින් නැරඹීමටද සුදුසු කඳවුරකි."
   },
   {
     "slug": "colombo",
@@ -137,6 +137,6 @@
     "lat": 6.9344,
     "lon": 79.8428,
     "intro": "Colombo is a busy capital, yet it keeps a surprising ring of wetlands, parks and seafront where water birds, monitor lizards and even rare monkeys live within reach of the traffic. These make easy, restful outings for the first or last day of a trip.",
-    "introSi": ""
+    "introSi": "කොළඹ කාර්යබහුල අගනුවරක් වුවත්, එය වටා පුදුම සහගත තෙත්බිම්, උද්‍යාන සහ මුහුදුබඩ තීරයක් තවමත් රැකී ඇත. එහි ජල පක්ෂීන්, කබරගොයන් සහ දුර්ලභ වඳුරන් පවා වාහන තදබදයට නුදුරින් ජීවත් වෙති. සංචාරයක පළමු හෝ අවසාන දිනය සඳහා මේවා පහසු, විවේකී චාරිකා වේ."
   }
 ]

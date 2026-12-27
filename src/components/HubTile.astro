@@ -15,7 +15,7 @@ const n = hub.spots.length;
 ---
 <li class="ht">
   <a href={localize(lang, cityPath(hub.slug))} aria-current={active ? 'page' : undefined}>
-    {p ? <Image src={p.img} alt="" widths={[360, 560, 800]} sizes={sizes} loading="lazy" format="webp" quality={72} /> : <span class="ht-empty" aria-hidden="true"></span>}
+    {p ? <Image src={p.img} alt={p.credit.alt || hub.name} widths={[360, 560, 800]} sizes={sizes} loading="lazy" format="webp" quality={72} /> : <span class="ht-empty" aria-hidden="true"></span>}
     <span class="ht-shade" aria-hidden="true"></span>
     <span class="ht-copy">
       <span class="ht-meta">{regionName(lang, hub.region)}{note ? ` · ${note}` : ''}</span>
@@ -40,6 +40,6 @@ const n = hub.spots.length;
   .ht-meta { font-family: var(--f-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-photo-accent); }
   .ht-name { font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); line-height: 1.05; letter-spacing: -0.02em; }
   .ht-count { font-family: var(--f-ui); font-size: 0.86rem; color: var(--on-photo-2); }
-  .ht a[aria-current='page'] { outline: 3px solid var(--laterite); outline-offset: 3px; }
+  .ht a[aria-current='page'] { outline: 3px solid var(--p-nature); outline-offset: 3px; }
   :global(html[lang='si']) .ht-meta { letter-spacing: 0; text-transform: none; }
 </style>

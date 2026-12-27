@@ -22,6 +22,14 @@
   --on-photo-2: rgba(247, 241, 230, 0.86);
   --on-photo-accent: #f2ac88;
 
+  /* the three sections of the guide: details (ochre), heritage places (laterite), beautiful places (leaf green) */
+  --p-detail: #b98222;
+  --p-detail-ink: #8a5f12;
+  --p-heritage: #9e4326;
+  --p-heritage-ink: #8a3a20;
+  --p-nature: #4f7a3a;
+  --p-nature-ink: #3c6229;
+
   --layer-buddhist: #a7741c;
   --layer-hindu: #b23a48;
   --layer-muslim: #1d7a55;
@@ -71,13 +79,18 @@
     --indigo: #9fb0d6;
     --night: #0e0c0a;
     --focus: #ec9673;
+    --p-detail: #d9a74b;
+    --p-detail-ink: #e2b663;
+    --p-heritage: #e4875f;
+    --p-heritage-ink: #ec9673;
+    --p-nature: #8dbb6e;
+    --p-nature-ink: #a3cc86;
     --layer-buddhist: #d9a74b;
     --layer-hindu: #e06b78;
     --layer-muslim: #5cc29a;
     --layer-royal: #95a8d8;
     --layer-water: #6fb7b3;
     --layer-colonial: #b3a99b;
-  --layer-christian: #cf9ec2;
     --layer-christian: #cf9ec2;
     --layer-plantation: #98ba72;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
@@ -103,6 +116,12 @@
   --indigo: #9fb0d6;
   --night: #0e0c0a;
   --focus: #ec9673;
+  --p-detail: #d9a74b;
+  --p-detail-ink: #e2b663;
+  --p-heritage: #e4875f;
+  --p-heritage-ink: #ec9673;
+  --p-nature: #8dbb6e;
+  --p-nature-ink: #a3cc86;
   --layer-buddhist: #d9a74b;
   --layer-hindu: #e06b78;
   --layer-muslim: #5cc29a;
@@ -348,3 +367,31 @@ html:lang(si) :is(.btn, .chip, .text-link) { line-height: 1.4; }
 html:lang(si) .chip { min-height: 38px; }
 /* English text shown on a Sinhala page keeps the English rhythm */
 html:lang(si) [lang='en'] .prose, html:lang(si) .prose[lang='en'] { line-height: 1.72; }
+
+/* ---------- the three sections ----------
+   data-pillar sets --pc / --pc-ink to that section's accent, for labels, chips, pins and hover states. */
+[data-pillar='detail'] { --pc: var(--p-detail); --pc-ink: var(--p-detail-ink); }
+[data-pillar='heritage'] { --pc: var(--p-heritage); --pc-ink: var(--p-heritage-ink); }
+[data-pillar='nature'] { --pc: var(--p-nature); --pc-ink: var(--p-nature-ink); }
+.pillar-tag {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  font-family: var(--f-ui); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4;
+  color: var(--pc-ink, var(--laterite-ink));
+}
+.pillar-tag::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--pc, var(--laterite)); flex: none; }
+[data-pillar] > .sec-head .eyebrow, [data-pillar] .page-eyebrow { color: var(--pc-ink); }
+html:lang(si) .pillar-tag { font-size: 0.8rem; line-height: 1.6; }
+
+/* one section rhythm for every page */
+.sec { margin-top: var(--sec-gap); }
+.sec-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: clamp(24px, 3vw, 36px); }
+.btn-pillar { background: var(--ink); color: var(--paper); }
+.btn-pillar:hover { background: var(--pc-ink, var(--laterite)); color: var(--paper); }
+[data-pillar] .text-link { color: var(--pc-ink); }
+
+/* page heading used by section index pages */
+.page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: clamp(28px, 4vw, 44px); }
+.page-title { font-size: clamp(2.8rem, 1.4rem + 5.4vw, 6.4rem); font-weight: 330; letter-spacing: -0.04em; margin-top: 16px; line-height: 0.95; }
+.page-title em { color: var(--pc, var(--laterite)); }
+.page-intro { max-width: 56ch; color: var(--ink-2); font-size: 1.15rem; margin: 20px 0 0; }
+html:lang(si) .page-title { font-size: clamp(2.3rem, 1.2rem + 4vw, 5rem); line-height: 1.2; }
