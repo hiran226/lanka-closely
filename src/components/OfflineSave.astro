@@ -1,19 +1,27 @@
 ---
 interface Props { variant?: 'block' | 'inline' }
+import { langFromUrl, useT, localize } from '../i18n/ui';
 const { variant = 'block' } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+// status messages for the client script, in the page's language
+const msgs = {
+  unsupported: tr('offUnsupported'), saved: tr('offSaved'), blocked: tr('offBlocked'),
+  saving: tr('offSaving'), done: tr('offDone'), fail: tr('offFail'),
+};
 ---
-<div class:list={['offline', variant]} data-offline>
+<div class:list={['offline', variant]} data-offline data-offline-list={localize(lang, '/offline.json')} data-offline-lang={lang} data-msgs={JSON.stringify(msgs)}>
   {variant === 'block' && (
     <div class="off-text">
-      <p class="eyebrow">Take it with you</p>
-      <h2>Phone signal fades at the ruins. <em>This guide doesn't have to.</em></h2>
-      <p>Save every detail page, the map and the etiquette notes to this phone before you set off. It takes a few megabytes, and you can still tick off what you spot when you're offline.</p>
+      <p class="eyebrow">{tr('offEyebrow')}</p>
+      <h2 set:html={tr('offTitleHtml')} />
+      <p>{tr('offText')}</p>
     </div>
   )}
   <div class="off-action">
     <button type="button" class="off-btn">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Save for offline
+      {tr('offBtn')}
     </button>
     <p class="off-status" data-offline-status aria-live="polite"></p>
   </div>
@@ -30,7 +38,7 @@ const { variant = 'block' } = Astro.props;
   }
   .offline.block .eyebrow { color: #e9bd6a; }
   .off-text h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); font-weight: 340; letter-spacing: -0.025em; margin: 14px 0 16px; }
-  .off-text h2 em { color: #e9bd6a; }
+  .off-text h2 :global(em) { color: #e9bd6a; }
   .off-text p:last-child { margin: 0; color: rgba(244, 238, 227, 0.84); max-width: 50ch; }
   .off-btn {
     appearance: none; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; min-height: 46px;

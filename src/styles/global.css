@@ -326,3 +326,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
 html { overflow-x: clip; }
+
+/* ---------- Sinhala pages ----------
+   Sinhala glyphs come from Noto Serif Sinhala (reading text, headings) and Noto Sans Sinhala (UI).
+   Letter-spacing and uppercase transforms break Sinhala conjuncts, and Sinhala needs more line height. */
+:root:lang(si) {
+  --f-display: 'Newsreader Variable', 'Newsreader', 'Noto Serif Sinhala', 'Iskoola Pota', Georgia, serif;
+  --f-body: 'Newsreader Variable', 'Newsreader', 'Noto Serif Sinhala', 'Iskoola Pota', Georgia, serif;
+  --f-ui: 'Instrument Sans Variable', 'Instrument Sans', 'Noto Sans Sinhala', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-synthesis: weight; /* no fake italics for Sinhala, which has none */
+}
+html:lang(si) body { line-height: 1.8; }
+html:lang(si) :not(:lang(en)), html:lang(si) :not(:lang(en))::before, html:lang(si) :not(:lang(en))::after { letter-spacing: normal !important; text-transform: none !important; }
+html:lang(si) :is(h1, h2, h3, h4) { line-height: 1.3; overflow-wrap: break-word; }
+html:lang(si) .sec-title { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.4rem); line-height: 1.3; }
+html:lang(si) :is(.label, .mono, .eyebrow) { font-size: 0.8rem; line-height: 1.6; }
+html:lang(si) .prose { line-height: 1.9; }
+html:lang(si) .prose h2 { line-height: 1.35; }
+html:lang(si) .prose > p:first-of-type::first-letter { float: none; font-size: inherit; line-height: inherit; padding: 0; color: inherit; font-family: inherit; }
+html:lang(si) :is(.btn, .chip, .text-link) { line-height: 1.4; }
+html:lang(si) .chip { min-height: 38px; }
+/* English text shown on a Sinhala page keeps the English rhythm */
+html:lang(si) [lang='en'] .prose, html:lang(si) .prose[lang='en'] { line-height: 1.72; }

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { langFromUrl, localize, useT } from '../i18n/ui';
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+---
+<Base title={tr('nfTitle')} noindex>
+  <section class="wrap" style="padding-block: clamp(60px,12vw,160px)">
+    <p class="eyebrow">{tr('nfEyebrow')}</p>
+    <h1 class="nf-h">{tr('nfHeading')}</h1>
+    <p style="max-width:44ch;color:var(--ink-2)" set:html={tr('nfTextHtml', { details: localize(lang, '/'), map: localize(lang, '/where-to-look/') })} />
+  </section>
+</Base>
+<style>
+  .nf-h { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.6rem); font-weight: 330; letter-spacing: -0.035em; margin: 16px 0 20px; }
+  :global(html[lang='si']) .nf-h { font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.4rem); line-height: 1.25; }
+</style>

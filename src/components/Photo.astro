@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { photo } from '../lib/photos';
+import { langFromUrl, t } from '../i18n/ui';
 interface Props { k: string; sizes?: string; eager?: boolean; class?: string; caption?: boolean; widths?: number[] }
 const { k, sizes = '(max-width: 760px) 100vw, 60vw', eager = false, class: cls, caption = true, widths = [480, 800, 1200, 1600] } = Astro.props;
 const p = photo(k);
@@ -14,7 +15,7 @@ const p = photo(k);
       <figcaption>
         <span class="cap">{p.credit.caption}</span>
         {p.credit.author && <span class="credit">
-          Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author},{' '}
+          {`${t(langFromUrl(Astro.url), 'photo')} `}{p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author},{' '}
           {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} target="_blank" rel="license noopener">{p.credit.license}</a> : p.credit.license}
         </span>}
       </figcaption>

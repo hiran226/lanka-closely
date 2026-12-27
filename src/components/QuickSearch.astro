@@ -1,33 +1,39 @@
 ---
 /* Site-wide quick search over details and places. Opens with the search button, "/" or Ctrl+K. */
-import { getCollection } from 'astro:content';
-const entries = await getCollection('entries');
-const places = await getCollection('places');
+import { getEntries, getLPlaces } from '../i18n/content';
+import { langFromUrl, localize, useT, provinceName, layerName } from '../i18n/ui';
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const entries = await getEntries(lang);
+const places = await getLPlaces(lang);
+// n: shown name, e: English name (also matched on Sinhala pages), k: everything searchable
 const index = [
   ...entries.map((e) => ({
-    t: 'Detail', u: `/details/${e.id}/`, n: e.data.title, s: e.data.native,
-    d: e.data.kicker, k: `${e.data.title} ${e.data.romanised} ${e.data.layer} ${e.data.summary}`.toLowerCase(),
+    t: tr('searchTypeDetail'), u: localize(lang, `/details/${e.id}/`), n: e.data.title, e: e.en.data.title, s: lang === 'si' && e.data.native === e.data.title ? '' : e.data.native,
+    d: e.data.kicker,
+    k: [e.data.title, e.en.data.title, e.data.native, e.data.romanised, e.data.layer, layerName(lang, e.data.layer), e.data.summary].join(' ').toLowerCase(),
   })),
   ...places.map((p) => ({
-    t: 'Place', u: `/places/${p.id}/`, n: p.data.name, s: p.data.nativeName,
-    d: `${p.data.region} province · ${p.data.kind}`, k: `${p.data.name} ${p.data.kind} ${p.data.region} ${p.data.blurb}`.toLowerCase(),
+    t: tr('searchTypePlace'), u: localize(lang, `/places/${p.id}/`), n: p.data.name, e: p.en.data.name, s: lang === 'si' && p.data.nativeName === p.data.name ? '' : p.data.nativeName,
+    d: `${provinceName(lang, p.data.region)} · ${p.data.kind}`,
+    k: [p.data.name, p.en.data.name, p.data.nativeName, p.data.kind, p.data.region, provinceName(lang, p.data.region), p.data.blurb].join(' ').toLowerCase(),
   })),
 ];
 ---
-<button type="button" class="qs-btn" data-qs-open aria-label="Search details and places" title="Search (press /)">
+<button type="button" class="qs-btn" data-qs-open aria-label={tr('searchAria')} title={tr('searchTitle')}>
   <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-  <span class="qs-btn-text">Search</span>
+  <span class="qs-btn-text">{tr('search')}</span>
   <kbd class="qs-kbd">/</kbd>
 </button>
-<dialog class="qs" data-qs aria-label="Search details and places">
+<dialog class="qs" data-qs aria-label={tr('searchAria')} data-empty={tr('searchEmpty')} data-detail-type={tr('searchTypeDetail')}>
   <div class="qs-box">
     <div class="qs-field">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <input type="search" data-qs-input placeholder="Search details and places: moonstone, Kandy, fort…" autocomplete="off" aria-controls="qs-results" />
-      <button type="button" class="qs-close" data-qs-close aria-label="Close search">Esc</button>
+      <input type="search" data-qs-input placeholder={tr('searchPlaceholder')} autocomplete="off" aria-controls="qs-results" />
+      <button type="button" class="qs-close" data-qs-close aria-label={tr('searchClose')}>Esc</button>
     </div>
     <ul class="qs-results" id="qs-results" data-qs-results role="listbox"></ul>
-    <p class="qs-foot mono"><span>↑ ↓ to move</span><span>Enter to open</span></p>
+    <p class="qs-foot mono"><span>{tr('searchMove')}</span><span>{tr('searchOpen')}</span></p>
   </div>
 </dialog>
 <script type="application/json" id="qs-index" set:html={JSON.stringify(index)} />
@@ -70,27 +76,30 @@ const index = [
 </style>
 
 <script>
-  type Item = { t: string; u: string; n: string; s: string; d: string; k: string };
+  type Item = { t: string; u: string; n: string; e: string; s: string; d: string; k: string };
   const dlg = document.querySelector<HTMLDialogElement>('[data-qs]');
   const input = document.querySelector<HTMLInputElement>('[data-qs-input]');
   const list = document.querySelector<HTMLUListElement>('[data-qs-results]');
   const data: Item[] = JSON.parse(document.getElementById('qs-index')?.textContent || '[]');
   let sel = 0;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const emptyMsg = dlg?.dataset.empty || 'Nothing found for “{q}”.';
+  const detailType = dlg?.dataset.detailType || 'Detail';
   function score(it: Item, q: string) {
     const n = it.n.toLowerCase();
-    if (n.startsWith(q)) return 3;
-    if (n.includes(q)) return 2;
+    const e = it.e.toLowerCase();
+    if (n.startsWith(q) || e.startsWith(q)) return 3;
+    if (n.includes(q) || e.includes(q)) return 2;
     return q.split(/\s+/).every((w) => it.k.includes(w)) ? 1 : 0;
   }
   function render() {
     if (!list || !input) return;
     const q = input.value.trim().toLowerCase();
-    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : data.filter((d) => d.t === 'Detail').slice(0, 8);
+    const res = q ? data.map((it) => ({ it, s: score(it, q) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((r) => r.it) : data.filter((d) => d.t === detailType).slice(0, 8);
     sel = 0;
     list.innerHTML = res.length
       ? res.map((it, i) => `<li><a href="${it.u}" role="option" aria-selected="${i === 0}"><span class="qs-t">${it.t}</span><span class="qs-n">${esc(it.n)}<span class="qs-s">${esc(it.s)}</span></span><span class="qs-d">${esc(it.d)}</span></a></li>`).join('')
-      : `<li class="qs-empty">Nothing found for “${esc(input.value)}”. Try a place name or a detail like stupa or fort.</li>`;
+      : `<li class="qs-empty">${esc(emptyMsg).replace('{q}', esc(input.value))}</li>`;
   }
   function move(d: number) {
     const links = [...(list?.querySelectorAll('a') ?? [])];

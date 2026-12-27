@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { allCredits, mapCredit } from '../lib/photos';
+import { Image } from 'astro:assets';
+import maker from '../assets/about/maker.jpg';
+import { getCollection } from 'astro:content';
+import { langFromUrl, localize } from '../i18n/ui';
+const lang = langFromUrl(Astro.url);
+const si = lang === 'si';
+const L = (p: string) => localize(lang, p);
+const detailCount = (await getCollection('entries')).length;
+const placeCount = (await getCollection('places')).length;
+---
+{si ? (
+<Base crumbs={[{ label: 'පිළිබඳව' }]} title="පිළිබඳව සහ මූලාශ්‍ර" description="Sri Lanka in Detail නිර්මාණය වූයේ ඇයි, එය පර්යේෂණය කළේ කෙසේද, සහ සෑම ඡායාරූපයකම හිමිකම් විස්තර.">
+  <header class="wrap page-head">
+    <p class="eyebrow">පිළිබඳව</p>
+    <h1><em>නිරීක්ෂණය</em> සඳහා මාර්ගෝපදේශයක්.</h1>
+  </header>
+  <section class="wrap maker" aria-labelledby="maker-h">
+    <figure class="maker-photo">
+      <Image src={maker} alt="Sri Lanka in Detail නිර්මාණය කළ හිරාන්, රතු ගඩොල් බිත්තියක් ඉදිරිපිට ලී මේසයක් අසල හිඳගෙන" widths={[360, 600, 900]} sizes="(max-width: 760px) 70vw, 340px" format="webp" quality={80} />
+    </figure>
+    <div class="maker-text">
+      <p class="eyebrow">මෙය නිර්මාණය කළේ කවුද</p>
+      <h2 id="maker-h">ආයුබෝවන්, මම <em>හිරාන්</em>.</h2>
+      <p class="maker-lede">මම ශ්‍රී ලංකාවේ සයිබර් ආරක්ෂණ උපාධිධාරියෙක්. Sri Lanka in Detail මගේ පුද්ගලික අත්හදා බැලීමකි: මගේම දිවයින ගැන කුඩා, සැලකිල්ලෙන් සැකසූ මාර්ගෝපදේශයක්.</p>
+      <p>බොහෝ සංචාරකයෝ සඳකඩ පහණක් හෝ මුරගලක් ඡායාරූපයට ගෙන ඉදිරියට යති. ඔවුන්ටත්, ශ්‍රී ලාංකිකයන්ටත් මඳක් නැවතී තමන් බලන්නේ කුමක්දැයි තේරුම් ගැනීමට උදව් වන දෙයක් නිර්මාණය කිරීමට මට අවශ්‍ය විය: එය තැනුවේ කවුද, එහි අරුත කුමක් වීද, එය අදටත් වැදගත් වන්නේ ඇයි.</p>
+      <p>මෙය ව්‍යාපාරයක් නොව, අතුරු ව්‍යාපෘතියකි. මෙහි දැන්වීම් හෝ වෙන්කිරීම් නැත. Google Analytics ක්‍රියාත්මක වන්නේ ඔබ එකඟ වුවහොත් පමණි (<a href={L('/privacy/')}>රහස්‍යතාව</a> බලන්න). ඇත්තේ සැලකිල්ලෙන් ලියා, මූලාශ්‍ර සමඟ සසඳා බැලූ විස්තර පමණි.</p>
+    </div>
+  </section>
+  <div class="wrap about-grid">
+    <div class="prose">
+      <h2>හිඩැස</h2>
+      <p>නිල සංචාරක ද්වාරය ආශ්වාදය සඳහාත්, Atlas Obscura කුතුහලය දනවන දේ සඳහාත්, මාර්ගෝපදේශ පොත් ගමන් කටයුතු සැලසුම් කිරීම සඳහාත්, Reddit මේ සතියේ සිදුවන දේ දැන ගැනීම සඳහාත් හොඳය. ඒ සියල්ලම පාහේ සකසා ඇත්තේ <em>ස්ථාන</em> අනුවය. නටබුනක් "ගඩොල් සහ ගල්" පමණක් නොව ඔබට තේරෙන දෙයක් බවට පත් කරන්නේ එම ස්ථාන අතර පොදු වූ දෘශ්‍ය වචන මාලාවයි. එය විසිරී ඇත්තේ ශාස්ත්‍රීය ලිපි, එක් ස්ථානයක් ගැන පමණක් ලියූ බ්ලොග් සටහන් සහ හොඳ දේශීය මඟපෙන්වන්නන්ගේ මතකය අතරය.</p>
+      <p>Sri Lanka in Detail එම වචන මාලාව එක් වරකට එක් විස්තරය බැගින් එකතු කරයි. සෑම පිටුවක්ම එක් විස්තරයක් ආවරණය කරයි: එය හඳුනාගන්නේ කෙසේද, එහි අරුත කුමක් වීද, එය වෙනස් වූයේ කෙසේද, සුලභ වැරදි අර්ථකථන සහ හොඳම උදාහරණ ඇති තැන්. මෙය ස්ථානයේදී මඟපෙන්වන්නෙකුට ආදේශකයක් නොවේ. මඟපෙන්වන්නෙකු සිටින විට ඔබව වඩා හොඳ ශ්‍රාවකයෙකු කිරීමත්, නැති විට වඩා තියුණු නිරීක්ෂකයෙකු කිරීමත් එහි අරමුණයි.</p>
+      <h2>එය සකස් කළ ආකාරය</h2>
+      <p>පර්යේෂණය ආරම්භ වූයේ දැනට පවතින ශ්‍රී ලංකා සංචාරක වෙබ් අඩවි සහ ඒවායේ අඩුපාඩු ගැන අමුත්තන් පවසන දේ සමඟය. ඉන්පසු මධ්‍යම සංස්කෘතික අරමුදල, යුනෙස්කෝ, FAO, විකිපීඩියා, සෙනරත් පරණවිතාන ඇතුළු අයගේ පුරාවිද්‍යා ලේඛන සහ ශ්‍රී ලාංකේය උරුම ප්‍රකාශන වැනි මූලාශ්‍රවලින් එක් එක් විස්තරය සඳහා කරුණු එකතු කෙරිණි. සෑම විස්තර පිටුවකම එහි මූලාශ්‍ර දක්වා ඇත.</p>
+      <p>විද්වතුන් එකඟ නොවන තැන්වලදී (සඳකඩ පහණේ සංකේතවාදය, වටදාගෙවල මුල් වහල, අහිමි වූ සීගිරි සිතුවම් ගණන), එක් කතාවක් තෝරා ගැනීම වෙනුවට පිටුවල එය එලෙසම සඳහන් වේ. ඔබ වැරැද්දක් දුටුවහොත්, පිටුව ක්ෂේත්‍ර සටහනක් ලෙස සලකා, සඳහන් කළ මූලාශ්‍රය සමඟ සසඳා බලන්න.</p>
+      <h2>මෙය නොවන දේ</h2>
+      <p>මෙය වෙන්කිරීම් අඩවියක් නොවේ. විවෘත වේලාවන් හෝ ප්‍රවේශ පත්‍ර මිල ගණන් මෙහි ආවරණය නොවේ (ඒවා නිවැරදිව තබා ගත නොහැකි තරම් නිතර වෙනස් වේ). තවද මෙය සම්පූර්ණ ද නොවේ. දැනට මෙහි විස්තර {detailCount}ක් සහ ස්ථාන {placeCount}ක් ආවරණය වේ. කෝවිල් උත්සව රථ, යාපනයේ තල් ගස් පිරි භූ දර්ශනය සහ වැදි ගල් කලාව තවමත් තමන්ගේ පිටු එනතුරු බලා සිටී.</p>
+    </div>
+    <section id="credits" class="credits" aria-labelledby="cred-h">
+      <h2 id="cred-h" class="label">ඡායාරූප හිමිකම්</h2>
+      <p class="cred-intro">බොහෝ ඡායාරූප Wikimedia Commons වෙතින් ලබාගත් ඒවා වන අතර, පෙන්වා ඇති බලපත්‍රය යටතේ භාවිත කෙරේ. ඒවායේ ප්‍රමාණය වෙනස් කළා මිස වෙනත් කිසිදු වෙනසක් කර නැත. ඉතිරි ඡායාරූප අපගේම ය.</p>
+      <ul lang="en">
+        {allCredits.map((c) => (
+          <li>
+            <span class="c-cap">{c.caption}</span>
+            <span class="c-by">{c.sourceUrl ? <a href={c.sourceUrl} target="_blank" rel="noopener">{c.author}</a> : c.author} · {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="license noopener">{c.license}</a> : c.license}</span>
+          </li>
+        ))}
+        {mapCredit && (
+          <li>
+            <span class="c-cap" lang="si">ශ්‍රී ලංකාවේ මූලික සිතියම</span>
+            <span class="c-by"><a href={mapCredit.sourceUrl} target="_blank" rel="noopener">{mapCredit.author}</a> · <a href={mapCredit.licenseUrl} target="_blank" rel="license noopener">{mapCredit.license}</a> · <span lang="si">නැවත වර්ණ ගැන්වූ</span></span>
+          </li>
+        )}
+      </ul>
+      <p class="cred-intro">අකුරු: Newsreader (Production Type), Instrument Sans, Noto Serif Sinhala, Noto Sans Sinhala සහ Noto Serif Tamil. සියල්ල SIL Open Font License යටතේ, මෙම අඩවියේම සත්කාරකත්වයෙන්.</p>
+    </section>
+  </div>
+</Base>
+) : (
+<Base crumbs={[{ label: "About" }]} title="About & sources" description="Why Sri Lanka in Detail exists, how it was researched, and credits for every photograph.">
+  <header class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>A guide to <em>noticing</em>.</h1>
+  </header>
+  <section class="wrap maker" aria-labelledby="maker-h">
+    <figure class="maker-photo">
+      <Image src={maker} alt="Hiran, the maker of Sri Lanka in Detail, seated at a wooden table in front of a red brick wall" widths={[360, 600, 900]} sizes="(max-width: 760px) 70vw, 340px" format="webp" quality={80} />
+    </figure>
+    <div class="maker-text">
+      <p class="eyebrow">Who made this</p>
+      <h2 id="maker-h">Hello, I’m <em>Hiran</em>.</h2>
+      <p class="maker-lede">I’m a cybersecurity graduate from Sri Lanka, and Sri Lanka in Detail is my personal experiment: a small, carefully made guide to my own island.</p>
+      <p>Most visitors photograph a moonstone or a guardstone and walk on. I wanted to make something that helps them, and Sri Lankans too, slow down and understand what they’re looking at: who made it, what it meant, and why it still matters.</p>
+      <p>It’s a side project, not a business. There are no ads and no bookings, and Google Analytics only runs if you agree to it (see <a href="/privacy/">Privacy</a>). Just the details, written with care and checked against their sources.</p>
+    </div>
+  </section>
+  <div class="wrap about-grid">
+    <div class="prose">
+      <h2>The gap</h2>
+      <p>The official tourism portal is good for inspiration, Atlas Obscura for curiosities, guidebooks for logistics and Reddit for what's happening this week. Almost all of them are organised by <em>place</em>. The thing that turns a ruin from "brick and stone" into something you understand is the visual vocabulary those places share, and it is scattered across academic papers, single-site blog posts and the heads of good local guides.</p>
+      <p>Sri Lanka in Detail collects that vocabulary one detail at a time. Each page covers a single detail, how to recognise it, what it meant, how it changed, the usual misreadings, and where the best examples are. It isn't a replacement for a guide on site. It's meant to make you a better listener when you have one, and a sharper observer when you don't.</p>
+      <h2>How it was made</h2>
+      <p>The research started with the existing Sri Lanka travel sites and with what visitors say is missing from them. It then gathered facts for each detail from sources including the Central Cultural Fund, UNESCO, FAO, Wikipedia, archaeological writing by Senarath Paranavitana and others, and Sri Lankan heritage publications. Each detail page lists its sources.</p>
+      <p>Where scholars disagree (the symbolism of the moonstone, the original roofs of the vatadages, the number of lost Sigiriya paintings), the pages say so rather than picking a story. If you spot an error, treat the page as a field note and check it against the cited source.</p>
+      <h2>What it isn't</h2>
+      <p>It isn't a booking site, it doesn't cover opening times or ticket prices (they change too often to keep honest), and it isn't complete. It now covers {detailCount} details and {placeCount} places. Kovil festival cars, Jaffna's palmyra landscape and Vedda rock art are still waiting for theirs.</p>
+    </div>
+    <section id="credits" class="credits" aria-labelledby="cred-h">
+      <h2 id="cred-h" class="label">Image credits</h2>
+      <p class="cred-intro">Most photographs come from Wikimedia Commons and are used under the licence shown, resized but not otherwise altered. The rest are our own.</p>
+      <ul>
+        {allCredits.map((c) => (
+          <li>
+            <span class="c-cap">{c.caption}</span>
+            <span class="c-by">{c.sourceUrl ? <a href={c.sourceUrl} target="_blank" rel="noopener">{c.author}</a> : c.author} · {c.licenseUrl ? <a href={c.licenseUrl} target="_blank" rel="license noopener">{c.license}</a> : c.license}</span>
+          </li>
+        ))}
+        {mapCredit && (
+          <li>
+            <span class="c-cap">Base map of Sri Lanka</span>
+            <span class="c-by"><a href={mapCredit.sourceUrl} target="_blank" rel="noopener">{mapCredit.author}</a> · <a href={mapCredit.licenseUrl} target="_blank" rel="license noopener">{mapCredit.license}</a> · recoloured</span>
+          </li>
+        )}
+      </ul>
+      <p class="cred-intro">Type: Newsreader (Production Type), Instrument Sans, Noto Serif Sinhala, Noto Sans Sinhala and Noto Serif Tamil, all under the SIL Open Font License and hosted on this site.</p>
+    </section>
+  </div>
+</Base>
+)}
+<style>
+  .page-head { padding-top: clamp(32px, 6vw, 80px); padding-bottom: 40px; }
+  h1 { font-size: clamp(2.8rem, 1.4rem + 5vw, 6rem); font-weight: 330; letter-spacing: -0.04em; margin-top: 16px; }
+  h1 em { color: var(--laterite); }
+  :global(html[lang='si']) h1 { font-size: clamp(2.3rem, 1.2rem + 3.8vw, 4.6rem); line-height: 1.25; }
+  :global(html[lang='si']) .maker-text h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); line-height: 1.3; }
+  .maker {
+    display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center;
+    padding-bottom: clamp(48px, 7vw, 88px); margin-bottom: clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--rule-strong);
+  }
+  .maker-photo { margin: 0; background: var(--paper-3); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-2); }
+  .maker-photo :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .maker-text h2 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); font-weight: 340; margin: 10px 0 20px; }
+  .maker-text h2 em { color: var(--laterite); }
+  .maker-text p:not(.label) { color: var(--ink-2); max-width: 54ch; font-size: 1.08rem; }
+  .maker-text p.maker-lede { color: var(--ink); font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem); line-height: 1.4; }
+  @media (max-width: 760px) {
+    .maker { grid-template-columns: 1fr; }
+    .maker-photo { max-width: 300px; }
+  }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .credits { padding: clamp(22px, 3vw, 32px); background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--r-lg); }
+  .credits ul { list-style: none; margin: 14px 0 20px; padding: 0; }
+  .credits li { padding: 10px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
+  .c-cap { font-style: italic; }
+  .c-by { color: var(--ink-3); font-family: var(--f-ui); font-size: 0.78rem; }
+  .c-by a { color: inherit; }
+  .cred-intro { color: var(--ink-2); font-size: 0.92rem; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+</style>

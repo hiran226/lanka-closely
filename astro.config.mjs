@@ -1,6 +1,23 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { rename, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+// Cloudflare serves the nearest 404.html for a missing page, so the Sinhala
+// not-found page must sit at /si/404.html rather than /si/404/index.html.
+const sinhala404 = {
+  name: 'sinhala-404',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const out = fileURLToPath(dir);
+      try {
+        await rename(`${out}si/404/index.html`, `${out}si/404.html`);
+        await rm(`${out}si/404`, { recursive: true, force: true });
+      } catch {}
+    },
+  },
+};
 
 const buildDate = new Date().toISOString();
 
@@ -9,10 +26,14 @@ export default defineConfig({
   site: 'https://srilankaindetail.com',
   trailingSlash: 'ignore',
   integrations: [
+    sinhala404,
     sitemap({
       filter: (page) => !page.includes('/404'),
+      // English at /, Sinhala at /si/: each URL lists its other-language version
+      i18n: { defaultLocale: 'en', locales: { en: 'en', si: 'si' } },
       serialize(item) {
-        const path = new URL(item.url).pathname;
+        // priorities follow the page type, whatever the language
+        const path = new URL(item.url).pathname.replace(/^\/si(?=\/)/, '');
         item.lastmod = buildDate;
         if (path === '/') { item.changefreq = 'weekly'; item.priority = 1.0; }
         else if (path.startsWith('/details/') || path === '/where-to-look/') { item.changefreq = 'monthly'; item.priority = 0.8; }

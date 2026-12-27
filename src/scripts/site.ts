@@ -30,6 +30,14 @@ if ('IntersectionObserver' in window) {
   els.forEach((el) => el.classList.add('is-in'));
 }
 
+// Language switch: keep the visitor's filters (?province=, ?layer=) and place in the page
+document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) =>
+  a.addEventListener('click', () => {
+    const base = a.getAttribute('href')!.split(/[?#]/)[0];
+    a.href = base + location.search + location.hash;
+  })
+);
+
 // Offline support
 import { registerSW, initOfflineButtons } from './offline';
 registerSW();

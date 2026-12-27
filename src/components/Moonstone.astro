@@ -2,8 +2,11 @@
 // An engraved, interactive moonstone (sandakada pahana), drawn procedurally.
 // Rings are read from the outside in. Interpretation follows Senarath Paranavitana,
 // presented as one reading among several.
+import { langFromUrl, useT } from '../i18n/ui';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
 
 const W = 600, H = 316, cx = 300, cy = 306;
 const f = (n: number) => n.toFixed(1);
@@ -92,7 +95,7 @@ const petals: string[] = [];
   }
 }
 
-const rings = [
+const ringsEn = [
   { id: 'flames', n: 1, name: 'Flames', si: 'ගිනිදැල්', r0: 250, r1: 296,
     reading: 'The outer edge burns. In Paranavitana’s reading these are the fires of saṃsāra, the cycle of birth, death and rebirth that every visitor steps across first.' },
   { id: 'beasts', n: 2, name: 'The four beasts', si: 'සිව්පාවුන්', r0: 202, r1: 250,
@@ -104,10 +107,19 @@ const rings = [
   { id: 'lotus', n: 5, name: 'The lotus', si: 'පියුම', r0: 0, r1: 118,
     reading: 'At the centre, a half-lotus: purity and release. It sits exactly where your foot meets the first step into the shrine.' },
 ];
+// Sinhala readings: the Sinhala name is the heading, so no second Sinhala line is shown
+const siReadings: Record<string, string> = {
+  flames: 'පිටත දාරය දැවෙයි. පරණවිතානගේ අර්ථකථනයට අනුව මේවා සංසාරයේ ගිනි ය, එනම් ඉපදීම, මරණය සහ නැවත ඉපදීමේ චක්‍රයයි. සෑම අමුත්තෙකුම මුලින්ම පසු කරන්නේ මෙයයි.',
+  beasts: 'ඇතා, සිංහයා, අශ්වයා සහ ගවයා වළල්ල වටා එකිනෙකා පසුපස හඹා යන නමුත් කිසිදා ළඟා නොවෙති. මේවා සතර දුක ලෙස කියවේ: ඉපදීම, ජරාව, ව්‍යාධිය සහ මරණය.',
+  creeper: 'දඟර ගැසෙමින් නැවත තමා වෙතටම හැරෙන ලියවැලකි. එය තණ්හාව සංකේතවත් කරයි, එනම් චක්‍රය දිගටම කරකවන ආශාවයි.',
+  geese: 'හංසයන්ට කිරි සහ වතුර වෙන් කළ හැකි යැයි කියනු ලැබිණි. මෙහිදී ඔවුන් විචාර බුද්ධිය සංකේතවත් කරති, එනම් හොඳ සහ නරක වෙන්කර හඳුනාගැනීමේ හැකියාවයි.',
+  lotus: 'මැද අඩ පියුමකි: පාරිශුද්ධත්වය සහ විමුක්තිය. එය පිහිටා ඇත්තේ හරියටම සිද්ධස්ථානයට නගින පළමු පඩියට ඔබේ පාදය තබන තැනයි.',
+};
+const rings = lang === 'si' ? ringsEn.map((r) => ({ ...r, name: r.si, reading: siReadings[r.id], si: '' })) : ringsEn;
 ---
 <figure class:list={['moonstone', { compact }]} data-moonstone>
   <div class="ms-art">
-    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Interactive moonstone diagram. Choose a ring to read its meaning.">
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={tr('msAria')}>
       <defs>
         <clipPath id="ms-clip"><path d={sector(0, 298)} /></clipPath>
       </defs>
@@ -149,7 +161,7 @@ const rings = [
       <path class="ms-base" d={`M${cx - 298} ${cy} H${cx + 298}`} />
     </svg>
 
-    <div class="ms-keys" role="tablist" aria-label="Moonstone rings, outside in">
+    <div class="ms-keys" role="tablist" aria-label={tr('msKeysAria')}>
       {rings.map((r, i) => (
         <button
           type="button"
@@ -170,15 +182,15 @@ const rings = [
   <figcaption class="ms-panel" id="ms-panel" role="tabpanel" aria-live="polite">
     {rings.map((r, i) => (
       <div class="ms-read" data-read={r.id} hidden={i !== 0}>
-        <p class="label">Ring {r.n} of 5 · outside in</p>
-        <h3>{r.name} <span class="si" lang="si">{r.si}</span></h3>
+        <p class="label">{tr('msRingOf', { n: r.n })}</p>
+        <h3>{r.name} {r.si && <span class="si" lang="si">{r.si}</span>}</h3>
         <p>{r.reading}</p>
       </div>
     ))}
     <div class="ms-nav">
-      <button type="button" class="ms-step" data-step="-1" aria-label="Previous ring">←</button>
-      <button type="button" class="ms-step" data-step="1" aria-label="Next ring">→</button>
-      <p class="ms-caveat">After Senarath Paranavitana. It is the best-known reading, not a settled one. Other scholars see only auspicious ornament.</p>
+      <button type="button" class="ms-step" data-step="-1" aria-label={tr('msPrev')}>←</button>
+      <button type="button" class="ms-step" data-step="1" aria-label={tr('msNext')}>→</button>
+      <p class="ms-caveat">{tr('msCaveat')}</p>
     </div>
   </figcaption>
 </figure>

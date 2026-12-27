@@ -1,0 +1,6 @@
+---
+import Detail from '../../../views/Detail.astro';
+import { detailPaths } from '../../../i18n/paths';
+export const getStaticPaths = () => detailPaths('si');
+---
+<Detail {...Astro.props} />

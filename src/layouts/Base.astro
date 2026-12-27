@@ -4,12 +4,16 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/noto-serif-sinhala/sinhala-400.css';
 import '@fontsource/noto-serif-sinhala/sinhala-600.css';
+import '@fontsource/noto-sans-sinhala/sinhala-400.css';
+import '@fontsource/noto-sans-sinhala/sinhala-600.css';
 import '@fontsource/noto-serif-tamil/tamil-400.css';
 import '@fontsource/noto-serif-tamil/tamil-600.css';
 import '../styles/global.css';
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import sansLatin from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import { getCollection } from 'astro:content';
+import { getEntries } from '../i18n/content';
+import { getPlaces } from '../lib/places';
+import { langFromUrl, localize, alternates, useT, regionName, htmlLang, hreflang, ogLocale, REGIONS } from '../i18n/ui';
 import OfflineSave from '../components/OfflineSave.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LogoMark from '../components/LogoMark.astro';
@@ -28,9 +32,12 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
   overlay?: boolean;
 }
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const L = (p: string) => localize(lang, p);
 const {
   title,
-  description: rawDescription = "A field guide to the details of Sri Lanka's places: the moonstones, guardstones, stupas, tanks, gopurams, mosques and gateways that make them mean something.",
+  description: rawDescription = tr('defaultDescription'),
   image,
   noindex = false,
   crumbs,
@@ -41,43 +48,52 @@ const {
 const description = metaDescription(rawDescription);
 const share: ShareImage | undefined =
   typeof image === 'string' ? { url: abs(image), width: 0, height: 0 } : image ?? (await shareImage('hero'));
-const fullTitle = title ? `${title} · Sri Lanka in Detail` : "Sri Lanka in Detail: a field guide to the island's heritage";
+const fullTitle = title ? `${title} · ${SITE_NAME}` : tr('defaultTitle');
 const path = Astro.url.pathname;
+// every page exists in both languages at mirrored paths
+const alt = /^\/(si\/)?404/.test(path) ? { en: '/', si: '/si/' } : alternates(path);
+const basePath = alternates(path).en; // the page path without the language prefix
+const otherLang = lang === 'si' ? 'en' : 'si';
 const nav = [
-  { href: '/', label: 'Details', match: (p: string) => p === '/' || p.startsWith('/details') },
-  { href: '/where-to-look/', label: 'Places', match: (p: string) => p.startsWith('/where-to-look') || p.startsWith('/places') },
-  { href: '/how-to-look/', label: 'Cultural Etiquette', match: (p: string) => p.startsWith('/how-to-look') },
-  { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
+  { href: '/', label: tr('navDetails'), match: (p: string) => p === '/' || p.startsWith('/details') },
+  { href: '/where-to-look/', label: tr('navPlaces'), match: (p: string) => p.startsWith('/where-to-look') || p.startsWith('/places') },
+  { href: '/how-to-look/', label: tr('navEtiquette'), match: (p: string) => p.startsWith('/how-to-look') },
+  { href: '/about/', label: tr('navAbout'), match: (p: string) => p.startsWith('/about') },
 ];
 const canonical = new URL(path, Astro.site).toString();
+const altUrl = (l: 'en' | 'si') => new URL(alt[l], Astro.site).toString();
 const ldBlocks = [
-  ...(path === '/' ? [
-    { '@type': 'WebSite', name: SITE_NAME, alternateName: 'srilankaindetail.com', url: 'https://srilankaindetail.com/' },
+  ...(basePath === '/' ? [
+    { '@type': 'WebSite', name: SITE_NAME, alternateName: 'srilankaindetail.com', url: abs(L('/')), inLanguage: htmlLang[lang] },
     ORG,
   ] : []),
   ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
 ].map((b) => ({ '@context': 'https://schema.org', ...b }));
 
 // footer and menu links: every province filter and every detail
-const plates = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
-const placeRegions = new Set((await getCollection('places')).map((p) => p.data.region));
-const provinces = ['Northern', 'North Central', 'North Western', 'Eastern', 'Central', 'Uva', 'Sabaragamuwa', 'Western', 'Southern'].filter((r) => placeRegions.has(r as any));
-const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r)}`;
+const plates = await getEntries(lang);
+const placeRegions = new Set((await getPlaces(lang)).map((p) => p.region));
+const provinces = REGIONS.filter((r) => placeRegions.has(r));
+const provHref = (r: string) => L(`/where-to-look/?province=${encodeURIComponent(r)}`);
 ---
 <!doctype html>
-<html lang="en-GB" class="no-js">
+<html lang={htmlLang[lang]} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang={hreflang.en} href={altUrl('en')} />}
+    {!noindex && <link rel="alternate" hreflang={hreflang.si} href={altUrl('si')} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={altUrl('en')} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Sri Lanka in Detail" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {!noindex && <meta property="og:locale:alternate" content={ogLocale[otherLang]} />}
     {share && <meta property="og:image" content={share.url} />}
     {share && share.width > 0 && <meta property="og:image:width" content={String(share.width)} />}
     {share && share.height > 0 && <meta property="og:image:height" content={String(share.height)} />}
@@ -108,44 +124,51 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
     </script>
   </head>
   <body class:list={[overlay && 'has-overlay']}>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{tr('skip')}</a>
     <header class="site-head" data-top={overlay ? '' : undefined}>
       <div class="head-shell">
         <div class="head-bar">
-          <a href="/" class="brand" aria-label="Sri Lanka in Detail home page">
+          <a href={L('/')} class="brand" aria-label={tr('homeAria')}>
             <LogoMark class="brand-mark" />
-            <span class="brand-word">Sri Lanka <em>in Detail</em></span>
+            <span class="brand-word" lang="en">Sri Lanka <em>in Detail</em></span>
           </a>
-          <nav aria-label="Main" class="nav">
+          <nav aria-label={tr('navMain')} class="nav">
             <ul>
               {nav.map((n) => (
                 <li>
-                  <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>
+                  <a href={L(n.href)} aria-current={n.match(basePath) ? 'page' : undefined}>{n.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
           <div class="head-actions">
+            <a class="lang-btn" href={alt[otherLang]} hreflang={hreflang[otherLang]} lang={htmlLang[otherLang]} aria-label={tr('langSwitchAria')} data-lang-switch>{tr('langSwitch')}</a>
             <QuickSearch />
-            <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+            <button class="icon-btn theme-btn" type="button" aria-label={tr('theme')} title={tr('theme')}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4Z" fill="currentColor"/></svg>
             </button>
             <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>
-              <span class="visually-hidden">Menu</span>
+              <span class="visually-hidden">{tr('menu')}</span>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path class="mb-a" d="M3.5 6.5h13" /><path class="mb-b" d="M3.5 13.5h13" /></svg>
             </button>
           </div>
         </div>
         <div class="menu-panel" id="site-menu" data-menu hidden>
-          <nav aria-label="Menu">
+          <nav aria-label={tr('menuNav')}>
             <ul class="menu-main">
               {nav.map((n) => (
-                <li><a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a></li>
+                <li><a href={L(n.href)} aria-current={n.match(basePath) ? 'page' : undefined}>{n.label}</a></li>
               ))}
             </ul>
-            <p class="label menu-sub">Places by province</p>
+            <p class="menu-lang">
+              <a href={alt[otherLang]} hreflang={hreflang[otherLang]} lang={htmlLang[otherLang]} data-lang-switch>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 10h14.4M10 2.8c2.2 2.3 2.2 12.1 0 14.4M10 2.8c-2.2 2.3-2.2 12.1 0 14.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                {tr('langSwitch')}
+              </a>
+            </p>
+            <p class="label menu-sub">{tr('placesByProvince')}</p>
             <ul class="menu-prov">
-              {provinces.map((r) => <li><a href={provHref(r)}>{r}</a></li>)}
+              {provinces.map((r) => <li><a href={provHref(r)}>{regionName(lang, r)}</a></li>)}
             </ul>
           </nav>
         </div>
@@ -153,19 +176,19 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
     </header>
 
     {crumbs && crumbs.length > 0 && (
-      <nav class="crumbbar" aria-label="Breadcrumb">
+      <nav class="crumbbar" aria-label={tr('breadcrumb')}>
         <ol class="wrap crumb-list">
-          <li><a href="/" class="crumb-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.8l6.5 5.4M5.5 8v8h3.6v-4.6h1.8V16h3.6V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a></li>
+          <li><a href={L('/')} class="crumb-home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.8l6.5 5.4M5.5 8v8h3.6v-4.6h1.8V16h3.6V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>{tr('home')}</span></a></li>
           {crumbs.map((c, i) => (
             <li>
               <svg class="crumb-sep" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              {c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+              {c.href && i < crumbs.length - 1 ? <a href={L(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
             </li>
           ))}
         </ol>
         <script type="application/ld+json" set:html={JSON.stringify({
           '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-          itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href ?? path, Astro.site).toString() })),
+          itemListElement: [{ label: tr('home'), href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href ? L(c.href) : path, Astro.site).toString() })),
         })} />
       </nav>
     )}
@@ -177,41 +200,38 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
     <footer class="site-foot">
       <div class="wrap foot-top">
         <div class="foot-brand">
-          <p class="foot-title"><LogoMark class="foot-mark" /><span>Sri Lanka <em>in Detail</em></span></p>
-          <p class="foot-line">A field guide to the details that make Sri Lanka's places legible. Look through it before you go; open it when you're standing there.</p>
+          <p class="foot-title"><LogoMark class="foot-mark" /><span lang="en">Sri Lanka <em>in Detail</em></span></p>
+          <p class="foot-line">{tr('footLine')}</p>
           <OfflineSave variant="inline" />
         </div>
-        <nav class="foot-nav" aria-label="Footer">
+        <nav class="foot-nav" aria-label={tr('footNav')}>
           <div class="foot-col">
-            <p class="foot-h">Explore</p>
+            <p class="foot-h">{tr('footExplore')}</p>
             <ul>
-              <li><a href="/">The details</a></li>
-              <li><a href="/where-to-look/">Places and map</a></li>
-              <li><a href="/how-to-look/">Cultural etiquette</a></li>
-              <li><a href="/about/">About &amp; sources</a></li>
-              <li><a href="/about/#credits">Image credits</a></li>
+              <li><a href={L('/')}>{tr('footDetails')}</a></li>
+              <li><a href={L('/where-to-look/')}>{tr('footPlaces')}</a></li>
+              <li><a href={L('/how-to-look/')}>{tr('footEtiquette')}</a></li>
+              <li><a href={L('/about/')}>{tr('footAbout')}</a></li>
+              <li><a href={L('/about/#credits')}>{tr('footCredits')}</a></li>
             </ul>
           </div>
           <div class="foot-col">
-            <p class="foot-h">Provinces</p>
+            <p class="foot-h">{tr('footProvinces')}</p>
             <ul>
-              {provinces.map((r) => <li><a href={provHref(r)}>{r}</a></li>)}
+              {provinces.map((r) => <li><a href={provHref(r)}>{regionName(lang, r)}</a></li>)}
             </ul>
           </div>
           <div class="foot-col foot-plates">
-            <p class="foot-h">Details</p>
+            <p class="foot-h">{tr('footDetailsH')}</p>
             <ul>
-              {plates.map((e) => <li><a href={`/details/${e.id}/`}>{e.data.title}</a></li>)}
+              {plates.map((e) => <li><a href={L(`/details/${e.id}/`)} lang={e.translated ? undefined : 'en'}>{e.data.title}</a></li>)}
             </ul>
           </div>
         </nav>
       </div>
       <div class="wrap foot-bottom">
-        <p class="foot-note">
-          A personal, non-commercial project. Most photographs come from Wikimedia Commons under the licences credited on each page; the rest are our own.
-          Facts are sourced; interpretations that scholars dispute are marked as such.
-        </p>
-        <div class="foot-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms of use</a><button type="button" data-consent-reset>Cookie settings</button><a href="#main" class="foot-top-link">Back to top <span aria-hidden="true">↑</span></a></div>
+        <p class="foot-note">{tr('footNote')}</p>
+        <div class="foot-links"><a href={L('/privacy/')}>{tr('privacy')}</a><a href={L('/terms/')}>{tr('terms')}</a><button type="button" data-consent-reset>{tr('cookieSettings')}</button><a href="#main" class="foot-top-link">{tr('backToTop')} <span aria-hidden="true">↑</span></a></div>
       </div>
     </footer>
 
@@ -259,6 +279,20 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
   }
   .icon-btn svg { width: 17px; height: 17px; }
   .icon-btn:hover { color: var(--ink); border-color: var(--rule-strong); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .lang-btn {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--rule);
+    font-family: var(--f-ui); font-size: 0.86rem; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; flex: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .lang-btn:lang(si) { font-family: 'Noto Sans Sinhala', var(--f-ui); font-weight: 500; letter-spacing: 0; }
+  .lang-btn:hover { color: var(--ink); border-color: var(--rule-strong); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .menu-lang { margin: 16px 0 0; }
+  .menu-lang a {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--rule-strong);
+    font-family: var(--f-ui); font-size: 0.95rem; font-weight: 600; text-decoration: none; color: var(--ink); background: var(--paper);
+  }
+  .menu-lang a:lang(si) { font-family: 'Noto Sans Sinhala', var(--f-ui); font-weight: 500; }
+  .menu-lang svg { width: 18px; height: 18px; color: var(--laterite); }
   .menu-btn { display: none; }
   .menu-btn svg path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform 0.3s var(--ease); transform-origin: 10px 10px; }
   .menu-btn[aria-expanded='true'] .mb-a { transform: translateY(3.5px) rotate(45deg); }
@@ -298,6 +332,8 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
     .icon-btn { width: 38px; height: 38px; }
     .head-actions { gap: 4px; }
   }
+  /* small phones: the switch lives in the menu instead */
+  @media (max-width: 560px) { .lang-btn { display: none; } }
   @media (min-width: 941px) { .menu-panel { display: none; } }
 
   /* homepage: header floats over the photo until you scroll */
@@ -307,9 +343,11 @@ const provHref = (r: string) => `/where-to-look/?province=${encodeURIComponent(r
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .brand,
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a,
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .icon-btn,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .lang-btn,
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) :global(.qs-btn) { color: var(--on-photo); }
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .brand :global(.brand-mark) { color: var(--on-photo-accent); }
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .icon-btn,
+  :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .lang-btn,
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) :global(.qs-btn) { border-color: rgba(247, 241, 230, 0.35); background: rgba(20, 16, 12, 0.15); }
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a:hover { background: rgba(247, 241, 230, 0.14); }
   :global(.overlay-ready) .site-head[data-top]:not(.menu-open) .nav a[aria-current='page'] { background: rgba(247, 241, 230, 0.18); }

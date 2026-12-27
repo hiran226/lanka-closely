@@ -1,13 +1,16 @@
 ---
 // Google Analytics loads only after the visitor accepts. Cloudflare Web Analytics
 // (cookieless) is added by Cloudflare itself and needs no consent.
+import { langFromUrl, useT, localize } from '../i18n/ui';
 const GA_ID = 'G-MV5DXHNVBG';
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
 ---
-<div class="consent" data-consent hidden role="dialog" aria-live="polite" aria-label="Cookie choice">
-  <p>Can we use Google Analytics cookies to see which pages help people most? Nothing loads unless you agree. <a href="/privacy/">Privacy</a></p>
+<div class="consent" data-consent hidden role="dialog" aria-live="polite" aria-label={tr('consentAria')}>
+  <p>{tr('consentText')} <a href={localize(lang, '/privacy/')}>{tr('privacy')}</a></p>
   <div class="consent-btns">
-    <button type="button" class="c-no" data-consent-choice="denied">Decline</button>
-    <button type="button" class="c-yes" data-consent-choice="granted">Accept</button>
+    <button type="button" class="c-no" data-consent-choice="denied">{tr('consentDecline')}</button>
+    <button type="button" class="c-yes" data-consent-choice="granted">{tr('consentAccept')}</button>
   </div>
 </div>
 <script is:inline define:vars={{ GA_ID }}>

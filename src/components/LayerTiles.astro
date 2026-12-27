@@ -1,18 +1,21 @@
 ---
 /* Bento grid: one photo tile per layer of history, each opening the details for that layer. */
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import { photo, plateKeys } from '../lib/photos';
+import { getEntries } from '../i18n/content';
+import { langFromUrl, localize, useT, layerName } from '../i18n/ui';
 
-const entries = (await getCollection('entries')).sort((a, b) => a.data.number - b.data.number);
+const lang = langFromUrl(Astro.url);
+const tr = useT(lang);
+const entries = await getEntries(lang);
 const info: Record<string, { line: string; pick: string }> = {
-  Buddhist: { line: 'Stupas, moonstones, image houses and painted caves.', pick: 'stupa' },
-  Royal: { line: 'Citadels, audience halls and the art of kings.', pick: 'kandyan-roof' },
-  Water: { line: 'Tanks and pools that fed a civilisation.', pick: 'wewa' },
-  Hindu: { line: 'Kovils and towering gateways to the gods.', pick: 'gopuram' },
-  Muslim: { line: 'Mosques of the coast and the old trade routes.', pick: 'mosque' },
-  Colonial: { line: 'Forts, gates and churches of three empires.', pick: 'voc-gate' },
-  Plantation: { line: 'Tea country and the people who made it.', pick: 'line-rooms' },
+  Buddhist: { line: tr('ltBuddhist'), pick: 'stupa' },
+  Royal: { line: tr('ltRoyal'), pick: 'kandyan-roof' },
+  Water: { line: tr('ltWater'), pick: 'wewa' },
+  Hindu: { line: tr('ltHindu'), pick: 'gopuram' },
+  Muslim: { line: tr('ltMuslim'), pick: 'mosque' },
+  Colonial: { line: tr('ltColonial'), pick: 'voc-gate' },
+  Plantation: { line: tr('ltPlantation'), pick: 'line-rooms' },
 };
 const tiles = Object.entries(info)
   .map(([layer, v]) => {
@@ -25,19 +28,19 @@ const tiles = Object.entries(info)
 ---
 <section class="wrap lt" aria-labelledby="lt-h">
   <div class="sec-head">
-    <p class="eyebrow">Ways in</p>
-    <h2 id="lt-h" class="sec-title">{tiles.length} layers of history, <em>one island.</em></h2>
-    <p class="sec-intro">Choose a layer to see the details that belong to it.</p>
+    <p class="eyebrow">{tr('ltEyebrow')}</p>
+    <h2 id="lt-h" class="sec-title" set:html={tr('ltTitleHtml', { n: tiles.length })} />
+    <p class="sec-intro">{tr('ltIntro')}</p>
   </div>
   <ul class="lt-grid">
     {tiles.map((t, i) => (
       <li class:list={['lt-tile', `lt-${i}`]} data-layer={t.layer}>
-        <a href={`/?layer=${t.layer}#details`} data-layer-jump={t.layer}>
-          <Image src={t.ph!.img} alt={t.ph!.credit.alt || t.ph!.credit.caption || `${t.layer} heritage in Sri Lanka`} widths={[400, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} loading="lazy" format="webp" quality={72} />
+        <a href={localize(lang, `/?layer=${t.layer}#details`)} data-layer-jump={t.layer}>
+          <Image src={t.ph!.img} alt={t.ph!.credit.alt || t.ph!.credit.caption || tr('ltAlt', { layer: layerName(lang, t.layer) })} widths={[400, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} loading="lazy" format="webp" quality={72} />
           <span class="lt-shade" aria-hidden="true"></span>
           <span class="lt-text">
-            <span class="lt-count">{t.count} detail{t.count === 1 ? '' : 's'}</span>
-            <span class="lt-name">{t.layer}</span>
+            <span class="lt-count">{t.count === 1 ? tr('ltCount1') : tr('ltCountN', { n: t.count })}</span>
+            <span class="lt-name">{layerName(lang, t.layer)}</span>
             <span class="lt-line">{t.line}</span>
           </span>
           <span class="lt-arrow" aria-hidden="true">→</span>

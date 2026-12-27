@@ -1,0 +1,6 @@
+---
+import Place from '../../../views/Place.astro';
+import { placePaths } from '../../../i18n/paths';
+export const getStaticPaths = () => placePaths('si');
+---
+<Place {...Astro.props} />

@@ -12,7 +12,7 @@ blurb: "The cave temple where, tradition says, monks first wrote the Buddha's te
 highlights:
   - "The Sangayana cave, with its painting of arahants writing the Tripitaka on talipot palm leaves."
   - "A reclining Buddha about ten metres long beneath a lotus-painted ceiling."
-  - "Jataka murals, including the Dahamsonda and Huridatta stories, and an image of Maitreya Bodhisattva."
+  - "Jataka murals, including the Dahamsonda and Bhuridatta stories, and an image of Maitreya Bodhisattva."
   - "Old inscriptions cut into the caves, tucked among towering boulders."
 tips:
   - "This is a working monastery: cover shoulders and knees, and take off shoes and hats."
@@ -40,4 +40,4 @@ The caves sit among huge rock formations near Matale, and some carry ancient ins
 
 The temple tells its own founding story in paint. In the Sangayana cave, look for the arahants bent over their palm leaves, writing. It is a picture of the event that made the place famous, painted many centuries later.
 
-Elsewhere, the caves hold seated, standing and reclining [Buddha images](/details/buddha-image/), among them a reclining figure about ten metres long. Above it, check the ceiling for painted lotuses, and on the walls look for Jataka tales such as the Dahamsonda and Huridatta stories.
+Elsewhere, the caves hold seated, standing and reclining [Buddha images](/details/buddha-image/), among them a reclining figure about ten metres long. Above it, check the ceiling for painted lotuses, and on the walls look for Jataka tales such as the Dahamsonda and Bhuridatta stories.

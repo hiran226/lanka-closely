@@ -1,19 +1,23 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getLPlaces } from '../i18n/content';
+import type { Lang } from '../i18n/ui';
 
 export type PlaceEntry = CollectionEntry<'places'>;
-export interface Place { slug: string; name: string; nativeName: string; region: string; lat: number; lon: number; blurb: string; kind: string; layers: string[]; period: string; unesco: boolean; photo?: string }
+export interface Place { slug: string; name: string; nameEn: string; nativeName: string; region: string; lat: number; lon: number; blurb: string; kind: string; layers: string[]; period: string; unesco: boolean; photo?: string }
 
-let cache: Place[] | undefined;
-/** All places, north to south. */
-export async function getPlaces(): Promise<Place[]> {
-  if (!cache) {
-    const all = await getCollection('places');
-    cache = all.map((p) => ({ slug: p.id, ...p.data })).sort((a, b) => b.lat - a.lat);
+const cache = new Map<Lang, Place[]>();
+/** All places in the given language, north to south. */
+export async function getPlaces(lang: Lang = 'en'): Promise<Place[]> {
+  let list = cache.get(lang);
+  if (!list) {
+    const all = await getLPlaces(lang);
+    list = all.map((p) => ({ slug: p.id, ...p.data, nameEn: p.en.data.name })).sort((a, b) => b.lat - a.lat);
+    cache.set(lang, list);
   }
-  return cache;
+  return list;
 }
-export async function placeMap() {
-  return new Map((await getPlaces()).map((p) => [p.slug, p]));
+export async function placeMap(lang: Lang = 'en') {
+  return new Map((await getPlaces(lang)).map((p) => [p.slug, p]));
 }
 
 // Equirectangular bounds of the Commons "Location map Sri Lanka" SVG

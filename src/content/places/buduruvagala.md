@@ -7,7 +7,7 @@ lon: 81.0783
 kind: "Rock-cut figures"
 layers: ["Buddhist"]
 period: "About the 9th to 10th century"
-blurb: "A rock face near Wellawaya carved with seven Mahayana figures around a standing Buddha some 16 metres tall, still showing traces of stucco and paint."
+blurb: "A rock face near Wellawaya carved with seven figures: a standing Buddha some 16 metres tall between six Mahayana figures, still showing traces of stucco and paint."
 highlights:
   - "The standing Buddha: about 16 metres tall, with traces of a stucco robe and an orange streak from when it was painted."
   - "On the Buddha's right: a white-painted Avalokiteshvara, with a thrice-bent female figure thought to be Tara beside him."

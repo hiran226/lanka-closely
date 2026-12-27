@@ -2,6 +2,7 @@
 /* Full-bleed photograph with text laid over a soft dark gradient. Text stays light in both themes. */
 import { Image } from 'astro:assets';
 import { photo } from '../lib/photos';
+import { langFromUrl, t } from '../i18n/ui';
 interface Props { k: string; size?: 'full' | 'tall' | 'mid'; class?: string; position?: string }
 const { k, size = 'mid', class: cls, position = 'center' } = Astro.props;
 const p = photo(k)!;
@@ -15,7 +16,7 @@ const widths = [...ws, Math.min(p.img.width, 2400)];
     <slot />
   </div>
   <p class="ph-credit">
-    {p.credit.caption}{p.credit.author && <Fragment> · Photo: {p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author}, {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} target="_blank" rel="license noopener">{p.credit.license}</a> : p.credit.license}</Fragment>}
+    {p.credit.caption}{p.credit.author && <Fragment> · {`${t(langFromUrl(Astro.url), 'photo')} `}{p.credit.sourceUrl ? <a href={p.credit.sourceUrl} target="_blank" rel="noopener">{p.credit.author}</a> : p.credit.author}, {p.credit.licenseUrl ? <a href={p.credit.licenseUrl} target="_blank" rel="license noopener">{p.credit.license}</a> : p.credit.license}</Fragment>}
   </p>
 </section>
 <style>

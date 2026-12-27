@@ -1,9 +1,11 @@
 ---
 import shapes from './map-shapes.svg.txt?raw';
 import { toPct } from '../lib/places';
+import { langFromUrl, t } from '../i18n/ui';
 export interface Pin { slug: string; name: string; lat: number; lon: number; layers: string[]; count: number; href?: string; region?: string }
 interface Props { pins: Pin[]; label?: string; small?: boolean }
-const { pins, label = 'Map of Sri Lanka showing where to see each detail', small = false } = Astro.props;
+const lang = langFromUrl(Astro.url);
+const { pins, label = t(lang, 'mapLabel'), small = false } = Astro.props;
 // label placement to avoid collisions in the crowded Cultural Triangle; others show on hover
 const side: Record<string, 'l' | 'r'> = {
   jaffna: 'r', tiriyaya: 'r', trincomalee: 'r', anuradhapura: 'l', sigiriya: 'l', polonnaruwa: 'r',
@@ -19,7 +21,7 @@ const side: Record<string, 'l' | 'r'> = {
       const { x, y } = toPct(p.lat, p.lon);
       return (
         <li class="pin" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`} data-pin={p.slug} data-region={p.region} data-layers={p.layers.join(' ')} data-side={side[p.slug] ?? (x > 58 ? 'l' : 'r')} data-quiet={side[p.slug] ? undefined : ''}>
-          <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={p.count ? `${p.name}: ${p.count} detail${p.count === 1 ? '' : 's'}` : p.name}>
+          <a href={p.href ?? `#place-${p.slug}`} data-layer={p.layers[0]} aria-label={p.count ? t(lang, p.count === 1 ? 'pinDetail' : 'pinDetails', { name: p.name, n: p.count }) : p.name}>
             <span class="dot" />
             <span class="pin-label">{p.name.replace(/ \(.+\)$/, '')}</span>
           </a>

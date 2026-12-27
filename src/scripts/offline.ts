@@ -27,8 +27,8 @@ function fontUrls(css: string): string[] {
   return [...css.matchAll(/url\(\s*['"]?(\/[^'")\s]+\.woff2)['"]?\s*\)/g)].map((m) => m[1]);
 }
 
-async function saveAll(onProgress: (done: number, total: number) => void) {
-  const { pages } = await fetch('/offline.json', { cache: 'no-store' }).then((r) => r.json());
+async function saveAll(listUrl: string, onProgress: (done: number, total: number) => void) {
+  const { pages } = await fetch(listUrl, { cache: 'no-store' }).then((r) => r.json());
   const pageCache = await caches.open(PAGES);
   const assetCache = await caches.open(ASSETS);
   const assets = new Set<string>();
@@ -71,15 +71,22 @@ export function initOfflineButtons() {
     const btn = box.querySelector<HTMLButtonElement>('button');
     const status = box.querySelector<HTMLElement>('[data-offline-status]');
     if (!btn || !status) return;
+    // messages come from the page, in its language; English is the fallback
+    let m: Record<string, string> = {};
+    try { m = JSON.parse(box.dataset.msgs || '{}'); } catch {}
+    const msg = (k: string, en: string) => m[k] || en;
+    const listUrl = box.dataset.offlineList || '/offline.json';
+    // each language is saved separately
+    const flag = box.dataset.offlineLang && box.dataset.offlineLang !== 'en' ? `${FLAG}-${box.dataset.offlineLang}` : FLAG;
     if (!supported) {
       btn.disabled = true;
-      status.textContent = 'This browser can’t save pages for offline use.';
+      status.textContent = msg('unsupported', 'This browser can’t save pages for offline use.');
       return;
     }
     let saved = false;
-    try { saved = localStorage.getItem(FLAG) === '1'; } catch {}
+    try { saved = localStorage.getItem(flag) === '1'; } catch {}
     if (saved) {
-      status.textContent = 'Saved on this device. Tap again to refresh it.';
+      status.textContent = msg('saved', 'Saved on this device. Tap again to refresh it.');
       box.classList.add('is-saved');
     }
     btn.addEventListener('click', async () => {
@@ -88,17 +95,17 @@ export function initOfflineButtons() {
       try {
         await navigator.serviceWorker.register('/sw.js');
       } catch {
-        status.textContent = 'This browser won’t let websites work offline (private mode can block it).';
+        status.textContent = msg('blocked', 'This browser won’t let websites work offline (private mode can block it).');
         btn.disabled = false;
         return;
       }
       try {
-        await saveAll((d, t) => (status.textContent = `Saving… ${Math.round((d / t) * 100)}%`));
-        try { localStorage.setItem(FLAG, '1'); } catch {}
-        status.textContent = 'Saved. The whole guide now works without a signal.';
+        await saveAll(listUrl, (d, t) => (status.textContent = msg('saving', 'Saving… {p}%').replace('{p}', String(Math.round((d / t) * 100)))));
+        try { localStorage.setItem(flag, '1'); } catch {}
+        status.textContent = msg('done', 'Saved. The whole guide now works without a signal.');
         box.classList.add('is-saved');
       } catch {
-        status.textContent = 'Couldn’t finish saving. Check your connection and try again.';
+        status.textContent = msg('fail', 'Couldn’t finish saving. Check your connection and try again.');
       } finally {
         btn.disabled = false;
       }
