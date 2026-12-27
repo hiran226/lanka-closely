@@ -7,9 +7,9 @@ lon: 81.0783
 kind: "Rock-cut figures"
 layers: ["Buddhist"]
 period: "About the 9th to 10th century"
-blurb: "A rock face near Wellawaya carved with seven figures: a standing Buddha some 16 metres tall between six Mahayana figures, still showing traces of stucco and paint."
+blurb: "A rock face near Wellawaya carved with seven figures: a standing Buddha some 15 to 16 metres tall between six Mahayana figures, still showing traces of stucco and paint."
 highlights:
-  - "The standing Buddha: about 16 metres tall, with traces of a stucco robe and an orange streak from when it was painted."
+  - "The standing Buddha: about 15 to 16 metres tall, with traces of a stucco robe and an orange streak from when it was painted."
   - "On the Buddha's right: a white-painted Avalokiteshvara, with a thrice-bent female figure thought to be Tara beside him."
   - "On the left: a crowned figure thought to be Maitreya, and Vajrapani holding the vajra, an unusual Tantric example."
   - "The raised hands: several figures hold up a hand with two fingers bent to the palm, read as a beckoning gesture."
@@ -28,7 +28,7 @@ sources:
 
 Buduruvagala, "the rock of Buddha images", lies in Monaragala District about 6 km south-east of Wellawaya. The carvings are Mahayana work of about the 9th to 10th century. Their original name and patron are unknown, and the site is thought to have been a hermitage for monks.
 
-The central Buddha, about 16 metres high, is the tallest on the island. Six figures flank him in two groups of three, the bodhisattvas and attendants of the Mahayana tradition.
+The central Buddha, about 15 to 16 metres (51 feet) high, is usually called the tallest standing rock-cut Buddha on the island. Six figures flank him in two groups of three, the bodhisattvas and attendants of the Mahayana tradition.
 
 ## Look closely
 

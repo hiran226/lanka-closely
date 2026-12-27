@@ -30,7 +30,7 @@ sources:
 
 The Mahavamsa says the Buddha first came to Sri Lanka here, on the east bank of the Mahaweli, nine months after his enlightenment. Saman, a yaksha chief now venerated as a deity, is said to have enshrined a hair relic in a stupa about 10 feet high: the first stupa on the island.
 
-The chronicle then records a long line of builders. Moolabhaya, brother of King Devanampiyatissa, raised it to 30 cubits and added a neck-bone relic. Dutthagamani raised it to 120 feet. Later repairs are credited to Voharika Tissa, Sena II, Vijayabahu I and Kirti Sri Rajasinha. The last great restoration ran from 1953 to 1980 and ended with a new pinnacle.
+The chronicle then records a long line of builders. Uddhachulabhaya, a member of King Devanampiyatissa's family (the Mahavamsa makes him the king's nephew, though he is often called his brother), raised it to 30 cubits around the collarbone relic, often described as a neck bone, that Sarabhu Thera had enshrined. Dutthagamani raised it to 120 feet. Later repairs are credited to Voharika Tissa, Sena II, Vijayabahu I and Kirti Sri Rajasinha. The last great restoration ran from 1953 to 1980 and ended with a new pinnacle.
 
 Mahiyangana is one of the sixteen Solosmasthana, the most sacred Buddhist places in Sri Lanka, and a protected archaeological site.
 
