@@ -152,7 +152,7 @@ const en = {
 
   // homepage
   homeHeroLabel: 'Details · Heritage places · Beautiful places',
-  homeHeroTitleHtml: 'Sri Lanka, <em>seen up close.</em>',
+  homeHeroTitleHtml: 'Explore Sri Lanka, <em>from ancient stupas to misty peaks.</em>',
   homeLede: "Understand the heritage, find the places, and discover the island's most beautiful corners. A free field guide.",
   homeBrowse: 'Browse the details',
   homeExplore: 'Explore the places',
@@ -491,7 +491,7 @@ const si: Record<UIKey, string> = {
   bestOnIslandTitle: 'දිවයිනේ හොඳම උදාහරණය',
 
   homeHeroLabel: 'විස්තර · උරුම ස්ථාන · සුන්දර ස්ථාන',
-  homeHeroTitleHtml: 'ශ්‍රී ලංකාව, <em>සමීපව දකින්න.</em>',
+  homeHeroTitleHtml: 'ශ්‍රී ලංකාව ගවේෂණය කරන්න, <em>පැරණි දාගැබ්වල සිට මීදුම් කඳු මුදුන් දක්වා.</em>',
   homeLede: 'උරුමය තේරුම් ගන්න, ස්ථාන සොයා යන්න, දිවයිනේ වඩාත්ම සුන්දර තැන් සොයා ගන්න. නොමිලේ ලබා දෙන ක්ෂේත්‍ර මාර්ගෝපදේශයක්.',
   homeBrowse: 'විස්තර පිරික්සන්න',
   homeExplore: 'ස්ථාන ගවේෂණය කරන්න',
